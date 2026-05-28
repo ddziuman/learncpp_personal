@@ -1,0 +1,5 @@
+Operator() is also commonly overloaded to implement FUNCTORS (or function objects), 
+which are classes that operate like functions (they are CALLABLE with operator()). 
+
+The advantage of a functor over a normal function is that functors can store data in member variables (since they are classes),
+not only be callable as regular functions.

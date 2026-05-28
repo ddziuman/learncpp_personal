@@ -1,0 +1,11 @@
+Lvalue references can be made eligible for use in constant expressions, by adding 'constexpr' before type qualifier.
+
+'constexpr' lvalue references can only be bound to static duration lvalues.
+    [globals, static local variables]
+Static duration lvalues are the only lvalue objects, whose memory address can be predicted at compile-time, 
+while regular locals are only known since the function is called.
+
+'constexpr' lvalue references can also be either CONST or NON-CONST.
+['constexpr' with references DOES NOT imply 'const'!]
+
+'constexpr' lvalue references, due to their limitations, are pretty rare in use.

@@ -1,0 +1,13 @@
+Variable shadowing -- a mechanism of name hiding for variables that occures when
+-- identifiers have no linkage (local variables specifically) AND
+-- same identifiers happen to be in overlapping blocks / have overlapping scopes but different blocks.
+
+Variable shadowing temporarily puts the inner variable scope in front, 'shadowing' the outer variable with same identifier,
+meaning it becomes inaccessible.
+When the inner block scope ends, 'shadowed' variable bubbles again and is again accessible.
+
+There's no way to access 'shadowed' variable in the inner block scope.
+
+Variable shadowing (both local and global) should generally be avoided (there's even warnings flags in GCC/Clang).
+One of the possible solutions for global variables is to put variables in namespaces.
+For local variables, if names matching is absolutely unavoidable, then at least add some prefixes to identifiers to distinguish them.

@@ -1,0 +1,8 @@
+Functions, 'returning by value', always return it as RVALUE (temporary object)
+Functions, 'returning by reference', always return it as LVALUE (temporary reference to object).
+
+This is also why when non-const references are returned, they can be used as LVALUES, whilst
+const references can only be used as RVALUES (to take value from them).
+
+RVALUES are created in-place and they live not for long, they get destroyed after full expression they are created in ends.
+LVALUES are not bound to the expression they are used in, they most likely have lived before it and will outlive it.

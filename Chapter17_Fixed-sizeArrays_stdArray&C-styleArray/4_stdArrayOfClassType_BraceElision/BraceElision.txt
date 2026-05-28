@@ -1,0 +1,11 @@
+Brace elision -- a compiler interpretive optimization for AGGREGATE types,
+that defines rules for when we can omit multiple braces (like {{}}) 
+when aggregate-initializing compound-type members of the aggregate.
+
+1) Extra braces {} can be omitted, if we explicitly call the constructors (with name of the compound type).
+This way, compiler can deduce that the constructors are actually initializers for the inner members 
+of the compound type member.
+
+2) Extra braces {} can be omitted, if we the initializers are scalar values (like 'int').
+This way, compiler can deduce that these initializers are actually initializers for the inner members
+of the compound type member.

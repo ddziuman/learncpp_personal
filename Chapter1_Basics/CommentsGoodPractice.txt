@@ -1,0 +1,8 @@
+There are 4 good comment writing timings:
+1. For a function/file/library: describe WHAT is it doing, without much details, but explaining the purpose/name
+2. For a complex block of statements: describe HOW is it doing, briefly explaining each meaningful step of the algorithm
+3. For an inline statement: describe WHY is it doing, the purpose of some line (sight = 0 // player drank a potion of blindness)
+4. For explanation of a chosen path to solve a problem (when there are multiple different paths).
+
+Comment your code liberally, and write your comments as if speaking to someone who has no idea what the code does. 
+Don’t assume you’ll remember why you made specific choices.

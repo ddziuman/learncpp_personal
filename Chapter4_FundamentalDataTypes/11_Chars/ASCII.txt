@@ -1,0 +1,11 @@
+ASCII - American Standard Code for Information Interchange
+- a table of both printable and non-printable control characters encoded as
+integers between 0-127.
+
+[0-31; 127] - unprintable chars, used to control peripheral devices, some of them
+    are obsolete
+
+[32-126] - printable chars that include ABC,abc, 123,punctuation, and <space>
+
+The encoded integer number is called "ASCII code" or "code point".
+

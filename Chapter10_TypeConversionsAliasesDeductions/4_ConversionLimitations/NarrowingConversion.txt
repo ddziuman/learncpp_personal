@@ -1,0 +1,17 @@
+Narrowing conversion -- a subset of (lossy+reinterpretive) numeric conversions where the
+destination type may not be able to hold all the values of the source file.
+
+(basically, those lossy conversions that will actually lose some data).
+
+- floating-point to integral (all are considered NARROWING)
+
+- wider floating-point to narrower floating-point 
+(unless converting value is CONSTEXPR and value is IN RANGE of destination, significant digits don't matter)
+
+- integral to floating-point (unless converting value is CONSTEXPR and value will be EQUAL)
+
+- integral to another integral that doesn't match in value range (unless converting value is CONSTEXPR and value will be EQUAL)
+This includes some signed/unsigned (and vice versa) conversions, wider-to-narrower integral conversions.
+
+Implicit narrowing conversions should generally be AVOIDED (compiler may also produce warnings about them).
+Intentional narrowing conversions should be made EXPLICIT ('static_cast').

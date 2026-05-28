@@ -1,0 +1,21 @@
+Operators precedence -- special priority rules that define in which order
+different-level operators are grouped with operands. 
+    (by 'different level', I mean that operator 'A' is more important than operator 'B', 
+    so 'A' will take arguments first, 'B' next, and so on)
+Operands may also be sub-expressions. 
+
+IMPORTANT: PRECEDENCE DOES NOT DEFINE ORDER OF OPERAND EVALUATION. ONLY HOW OPERATORS ARE GROUPED WITH OPERANDS.
+
+Operator precedence is best defined by a precedence-associativity table, which
+consists of multiple (1-17) precedence levels, each grouping 1-to-many different
+operators.
+
+For example, operator+ and operator- have 6th Precedence Level, while
+             operator* and operator/ have 5th Precedence Level,
+5 is higher than 6, therefore '*' and '/' will group their operands first, and only then '+' and '-' will.
+
+We can also use '()' to manually group operands with operators as desired:
+2 + 4 * 9 ==> grouping operands as ==> 2 + (4 * 9), but
+(2 + 4) * 9 ==> grouping operands as ==> (2 + 4) * 9
+
+'()' is not an operator, it's a manual operand grouping tool for other operators.

@@ -1,0 +1,11 @@
+There are multiple alternatives that are generally considered more safe and appropriate for
+container of boools:
+a) 'constexpr std::bitset' for fixed-size, compile-time array:
+    - when size is fixed and known in compile-time, and not very big (~ -64k)
+
+b) 'std::vector<char>' for dynamic, runtime array:
+    - behaves like a normal vector, standard container
+
+c) 3rd-party implementation (if any)
+    - may involve some extra domain-optimizations, for example, boost::dynamic_bitset from C++ Boost library
+    - when using non-standard containers is allowed

@@ -1,0 +1,8 @@
+Remember, that references are actually just "aliases", that seemingly behave like safe pointers, but
+they don't mostly have any memory specifically allocated for them, they are not objects.
+
+Therefore, as they are not objects, they cannot be used to create arrays that imply
+its elements as objects, contiguous in memory.
+
+This would just be "absurd".
+Also, check out dialogue in TCPP 18/03/2026 with "room of oxtrot" and "DXPower" on this topic.

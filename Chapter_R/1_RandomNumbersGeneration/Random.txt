@@ -1,0 +1,11 @@
+'Random' means to choose something of a kind in a seemingly non-predictable way.
+For example, a dropped coin may produce head or tails; a dropped dice may produce 1-6, etc.
+
+Although these events seem 'random', they are actually NOT.
+If we get know every physical variable attached to them
+(every force, such as gravity, friction; temperature, dice/coin fractures and form, radius/size, etc;
+throw direction, force, and target surface...)
+...then we CAN in theory predict what is the result going to be.
+
+Therefore, TRUE 'random' doesn't exist, especialy for digital machines, which are explicitly made to be as predictable as possible.
+Computers can only SIMULATE randomness by applying certain algorithms and state modification.

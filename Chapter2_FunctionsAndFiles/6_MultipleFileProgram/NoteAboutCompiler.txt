@@ -1,0 +1,7 @@
+A C++ COMPILER does isolated compilation for each C++ file, and it needs to
+know the declarations of identifiers beforehand in order to validate them,
+even if these identifiers were previously compiled from another file, it doesn't
+matter.
+
+Then, a LINKER during packaging process and identifier's usage decides,
+what to put in the definitions.

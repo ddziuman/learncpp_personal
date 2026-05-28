@@ -1,0 +1,4 @@
+1) How do I still pass all initializer values, but allow user to skip some of them?
+
+2) If I'm using MIL in constructor, then how/when do I perform validation of initializer values, to
+ensure class invariants? 

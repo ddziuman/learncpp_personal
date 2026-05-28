@@ -1,0 +1,9 @@
+Inline expansion -- a compiler optimization that may expand function calls,
+getting rid of the function call overhead, but increasing the executable size.
+
+Inline expansion may happen automatically when compiler decides it is POSSIBLE and BENEFICIAL.
+
+It is POSSIBLE for functions whose definitions compiler can see within the translation unit
+(it won't expand functions whose defintions are outside of the current translation unit)
+
+It is mostly BENEFICIAL for small functions (a few instructions) and functions within loops.

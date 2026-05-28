@@ -1,0 +1,18 @@
+Internal or external linkage are applied only to GLOBAL identifiers. (но это не точно)
+No matter what linkage does identifier have, wihin a singlular scope region it's required to have 1 definition.
+
+Internal linkage means that same global identifier redeclarations will refer to the different objects across multiple files, but
+a single object within a single file.
+
+All global identifiers, given the way they are declared, have some default linkage settings.
+Const-qualified and compile-time constants have internal linkage by default.
+Any other identifier which has external linkage by default can be explicitly made internal using 'static' (storage class) qualifier.
+or unnamed namespaces (future topic).
+
+Identifiers with internal linkage are often shortly called 'internal'.
+
+
+There are multiple consequences of internal linkage:
+-- identifier's scope is limited to the file
+-- identifier's definition is not accessible anywhere outside the file
+-- identifier is 'invisible' for the linker

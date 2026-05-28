@@ -1,0 +1,21 @@
+There are a lot of impactful things that may affect the objectiveness of the measurements using timers.
+
+- Build target (debug build without optimizations / release build with optimizations)
+If doing actual performance tests, PREFER RELEASE BUILD CONFIGURATION, it may be drastically different from the debug build
+
+- Background OS processing and interrupts, CPU/GPU loading.
+Idle web browsers, games in the background, music player, even IDE, installations, ads, etc. -- all these things
+will pollute the performance score, affecting its variance in a bad way
+
+- Data-dependent algorithms and RNG, "bad" and "good" seeds.
+Some algorithms do better on certain data, and not on the other data.
+Some RNG seeds might show "better" or "worse" performance results.
+This may lead to misleading results -- to prevent this, try testing on multiple different but constant data samples or seeds,
+don't generate a new set or a new seed every time you do a measure.
+
+- User-input timing may be captured and it is redundant. When testing for performance, make sure
+the data is loaded into algorithm beforehand (hardcoded, from a file, generated, etc.), and the timer is not
+waiting for the user.
+
+
+

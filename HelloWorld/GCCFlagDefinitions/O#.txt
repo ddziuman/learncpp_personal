@@ -1,0 +1,9 @@
+-O#
+
+Definition: the -O0 level is no optimizations during build at all. The -O1 are some core optimizations enabled in compiler,
+The -O2 enabling most of the needed optimizations for a production build. The -O3 enabling some specific optimizations that might
+not be beneficial in all cases.
+
+Use cases:
+- to set the level of build optimizations
+- to set the release (production) build configuration

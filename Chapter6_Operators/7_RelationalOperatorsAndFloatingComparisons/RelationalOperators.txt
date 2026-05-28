@@ -1,0 +1,34 @@
+Equality ('==') -- check whether <expr1> value equals <expr2> value and return boolean value (true or false)
+<expr1> == <expr2>
+
+Inequality ('!=') -- check whether <expr1> value NOT equals <expr2> value and return boolean value (true or false)
+<expr1> != <expr2>
+
+Less than ('<') -- check whether <expr1> value is lower than <expr2> value and return boolean value (true or false)
+<expr1> < <expr2>
+
+Less than or equal ('<=') -- check whether <expr1> value is lower than or equals <expr2> value and return boolean value (true or false)
+<expr1> <= <expr2>
+
+Greater than ('>') -- check whether <expr1> value is greater than or equals <expr2> value and return boolean value (true or false)
+<expr1> > <expr2>
+
+Greater than or equal ('>=') -- check whether <expr1> value is greater than or equals <expr2> value and return boolean value (true or false).
+
+
+Relational operators assume they can be applied to their operands. Otherwise we encounter compilation error.
+Relational operators always compute predictably when working with integer numbers.
+
+On the other hand, relational operators, especially eqality/inequality, have lots of pitfalls when working with floating-point numbers
+due to:
+-- rounding errors in IEEE-754 representation of initial numbers
+-- rounding errors arising from floating-point arithmetic operations (+,-,/,*)
+-- rounding errors arising from the nature of numbers (PI, e, g, and other transcedental numbers)
+-- optimal comparing algorithms for them may vary depending on3
+    * magnitude of the numbers
+    * are they close to 0 or not
+    * level of difference between them
+-- a whole bunch of different reserved by format values that need to be handled (NaN, +inf, -inf, +0, -0)
+-- edge cases that need to be handled (or omitted, if the given task permits) 
+    (do the algorithms rightfully comply float_min(), float_max(), overflows)
+

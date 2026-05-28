@@ -1,0 +1,13 @@
+Compound expression -- an expression consisting of multiple operations/operators.
+For example,
+
+(7 + 3) * 2
+x = y = z *= 2
+getInput(), getInput(), getInput()
+
+...etc.
+
+To properly evaluate both simple and compound expressions, 3 things have to be taken into consideration:
+    1. Operator precedence          => in what order DIFFERENT-LEVEL OPERATORS work?
+    2. Operator associativity       => in what order SAME-LEVEL ADJACENT OPERATORS work?
+    3*. Operand evaluation order    => in what order to evaluate operator's operand expressions?

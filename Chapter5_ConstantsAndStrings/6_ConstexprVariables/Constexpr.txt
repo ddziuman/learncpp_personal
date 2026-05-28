@@ -1,0 +1,29 @@
+'Const' is type qualifier that means 
+    "value cannot be changed after initialization".
+
+'Constexpr' is a keyword (not part of type!) that menas 
+    "value cannot be changed after initialization AND can be evaluated at compile-time and used in constant expressions".
+    (most of compile-time evaluatable constant expressions ARE GOING TO BE EVALUATED in compile-time)
+
+'Constexpr' places constant expression requirements on values and throw compilation errors if they are violated.
+Constant expression variable -- a variable that can be used in constant expressions.
+Constant expression function -- a function whose return value can be used in constant expressions.
+
+'Constexpr' applies only to objects or functions.
+Not all object / functions can be 'constexpr' -- especialy when dynamic memory allocation is involved.
+(std::string (-) whereas std::string_view (+))
+(std::vector (-) whereas std::array (+))
+
+Why couldn't just all 'const' valus treated as 'constexpr'?
+Because
+    1. Everytime the compiler would have to check whether all expressions are constant,
+        recursively visiting function definitions, variable definitions, every time
+
+        With 'constexpr' seen, it is easier, just by figuring all this information at the point of 'constexpr' definition, for once.
+        (recursive, more complex compiler checkups VS easier 'constexpr' presence, validated at the point of its definition)
+
+    2. 'const' does not explicitly state that the value would be only used in constant expressions.
+       'const' also doesn't explicitly ask compiler to throw errors if non-constant expressions provided.
+       (vocabulary / implicit meaning  problem)
+
+    3. By C++ standard, 'const' cannot be applied to create non-integral compile-time constants that can be used in constant expressions.

@@ -1,0 +1,9 @@
+A (recursive) Tail call -- a call of the function by itself, that is located at the end ("tail") of the function,
+as last statement.
+
+A tail call optimization -- an optimization that compiler MIGHT DO to
+transform the recursive function into an iterative function (following the "as-if" rule),
+in such case the
+- infinite loop might still be preserved
+- but stack overflow cause would definitely be not the stack frames (there would be only 1 function call)
+

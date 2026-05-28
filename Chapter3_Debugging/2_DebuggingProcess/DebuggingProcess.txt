@@ -1,0 +1,7 @@
+1. Find the root cause (preferrably -- the exact module -> function -> line)
+[this is usually the harderst] Look more about this in the next lesson
+
+2. Understand the problem (WHY the problem is?)
+3. Determine a fix (HOW to fix it?)
+4. Fix the problem
+5. Retest the program

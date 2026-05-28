@@ -1,0 +1,3 @@
+1) No scope created -- global scope (or other inner scope) gets polluted with enumerators
+2) Unscoped enumerators are going to be implicitly converted to integrals, which can lead to semanticly nonsense operations.
+(for example, comparing 2 unscoped enums is possible, but should not be)

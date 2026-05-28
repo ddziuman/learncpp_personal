@@ -1,0 +1,23 @@
+Destructor -- special class type member function that is called right before
+the class type instance is deallocated.
+Destructor's purpose is to clean up after using the object, before it gets actually fully deallocated:
+this includes
+    - freeing dynamically allocated memory
+    - closing network and database connections
+    - logging into files
+    - etc.
+Destructor may be needed for both STACK and HEAP allocated class instances.
+
+The syntax is similar to constructor, but with tilde '~' in the beginning (~ClassType()).
+Destructor:
+    1) has to be only 1
+    2) has 0 parameters
+    3) has no return type
+
+Having a destructor is one of the things that make a type NON-AGGREGATE.
+
+Destructor is one of the Rule-of-3 / Rule-of-5 elements!
+
+* (!) when using std::exit(), destructors are SKIPPED and not called, therefore do not rely on destructor behaviour on
+std::exit and double-check whether they are actually called for other application abort means.
+

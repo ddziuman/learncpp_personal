@@ -1,0 +1,12 @@
+Asserts DO NOT REPLACE error handling.
+Error handling is still needed to be done whenever a runtime error is in theory possible to occur ('expected').
+
+- can use 'assert'-ONLY in places that indicate programming error, and not expected to happen
+under absolutely any circumstances;
+
+- can use error-hadling in places where issues are in theory expected to happen during normal operation of the program
+
+- use both 'assert' AND error-handling in places where some issues are already handled, but some unexpected untested
+issues might occur and we need to immediately debug them. ("silver bullet approach" for fast graceful shutdown if error,
+despite it being already handled).
+'assert' can be treated as fast-easy error-halting mechanism, while error-handling might be of any complexity.

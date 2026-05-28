@@ -1,0 +1,12 @@
+A loop -- control flow construct that allows executing the same code piece multiple times in a row, repeatedly.
+A loop repeats execution if looping condition is true.
+A loop stops repeating if looping condition is no longer true.
+Loops can also be nested in a form of a function call with another loop, or directly a loop within a loop.
+
+In CS, one repetition of a loop is called 'loop iteration'. A loop variable that counts loop iterations and
+participates in a loop condition is called 'counter'.
+An integral loop counter should generally be a SIGNED INTEGRAL TYPE, to avoid any possible unsigned overflow shenanigans.
+An integral loop counter can also be used to execute statements only every 2nd; 3rd; 4th;(etc.) iteration, using remainder operator.
+
+There are 3 main types of loops in C++, and each of them allows creating more complex program logic.
+

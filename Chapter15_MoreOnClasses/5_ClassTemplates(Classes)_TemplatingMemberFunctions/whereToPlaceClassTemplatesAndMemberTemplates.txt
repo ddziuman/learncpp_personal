@@ -1,0 +1,6 @@
+As usual per all templates, compiler needs to see a full definition of the template to be able to instantiate
+it.
+
+Therefore, class (type) templates and specifically those template member function definitions, that are put
+outside of class template, should all be part of the same #include-able HEADER FILE.
+

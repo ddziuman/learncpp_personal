@@ -1,0 +1,17 @@
+1. Console output window (if a program is console-based) - for real-time
+std::cout outputs while debugging
+
+2. Call stack window -- a visual representation of call stack, last-to-first
+call. Also includes the line bookmarks, showing the next executing statement
+in the active functions from call stack.
+
+3. Variables (Local watch) window -- a visual list of all identifiers / variables
+from code which are CURRENTLY IN SCOPE, with their values being tracked and
+evaluated.
+
+4. Watch window -- a visual list of all identifiers / expressions from code
+which are being tracked and evaluated, regardless of current scope.
+Use WATCH to watch changes over time and for expressions.
+
+5. Breakpoints window -- a visual list of all breakpoints in their corresponding
+files.

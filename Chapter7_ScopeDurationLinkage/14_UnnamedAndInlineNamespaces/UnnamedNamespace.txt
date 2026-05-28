@@ -1,0 +1,22 @@
+Unnamed (anonymous) namespace -- a less common type of namespace that 
+doesn't have a name:
+
+namespace { ... }
+
+
+All declarations from within unnamed namespace are simply propagated to the parental namespace in which
+the unnamed namespace is located.
+In this parental namespace, these declarations can be used with unqualified names.
+The key feature of unnamed namespaces is that they make all members INTERNAL, local to the file they are declared in.
+
+There are 2 MAIN PURPOSES of unnamed namespaces:
+1. Each declaration from within unnamed namespace is implicitly MADE INTERNAL (linkage), local to the file they are defined in.
+[works the same as the keyword 'static' applied to globals]
+Therefore, it may be good idea to put them into unnamed namespace instead of using explicit 'static' keyword every time
+
+2. To keep user-defined types local to the file they are defined in.
+[the ONLY way to get such behaviour for types]
+
+
+AVOID using unnamed namespaces in header files:
+https://wiki.sei.cmu.edu/confluence/display/cplusplus/DCL59-CPP.+Do+not+define+an+unnamed+namespace+in+a+header+file

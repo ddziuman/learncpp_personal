@@ -1,0 +1,3 @@
+Incomplete type -- a C++ type that is declared, but not yet defined.
+Therefore, a compiler doesn't know how much memory to allocate.
+Therefore, incomplete types cannot be in object definitions.

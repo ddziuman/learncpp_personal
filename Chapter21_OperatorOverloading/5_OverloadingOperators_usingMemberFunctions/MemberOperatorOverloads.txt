@@ -1,0 +1,8 @@
+When we overload an operator through a member function, the left-most operand of it is always implicit 'this*' object.
+
+There also are operators that REQUIRE TO BE MEMBERS, and do not support 'friend' or non-member overloads:
+    - assignment(operator=)
+    - subscript(indexing) (operator[])
+    - function call (operator())
+    - member selection operator (operator->)
+

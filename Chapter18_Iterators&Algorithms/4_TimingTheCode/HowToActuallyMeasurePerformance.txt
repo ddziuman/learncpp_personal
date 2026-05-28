@@ -1,0 +1,24 @@
+Given the performance is objective enough (see "PerformanceObjectiveness.txt")...
+now
+- do at least 3 measurements per algorithm per dataset.
+    if results are SIMILAR and LOW-TO-NO outliers -- this is probably actual performance
+    otherwise: continue to take measurements until:
+        results are CLUSTERED with LOW VARIANCE (aligned to the similar, repetitive average value)
+        otherwise: no clusters (high variance), -- make sure the OS / hardware is not overloaded and dataset is constant (not RNG each time)
+        then repeat
+
+- apart from "absolute" performance measurements, do actual "stress" perforamnce tests:
+your program is going to be run in real circumstances: opened browsers, loaded CPU/GPU, parallel processes, so you might
+as well test its performance in such, and not "absolute vacuum".
+
+- compare relative (on single machine) performance measurements for different algorithm vairants.
+It is most likely that if on your machine the relative difference is NOTICABLE, then it is also going to be
+NOTICABLE in real circumstances (like 10s vs 8s., etc.)
+
+- before making conclusions for the variants, re-measure the previous variants again, to reasonably conclude
+that measurements were fair and one of the variants is actually better/faster. (3 first -- 3 second -- 3 first again)
+
+
+
+
+    

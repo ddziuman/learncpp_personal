@@ -1,0 +1,21 @@
+Using-directive statement -- a statement that allows aliasing of EVERY
+qualified name from the given namespace as a regular unqualified name.
+
+In block scope, Using-directive is active from the point of directive and until the end of the block.
+In namespace scope, Using-directive is active from the point of directive and until the end of the namespace, wherever it is extended.
+
+Using-directive DOES NOT SOLVE ANY OUTSIDE NAMING CONFLICTS that can occur, like using-declarations do by shadowing names.
+Instead, using-directive throws an "Umbiguous symbol" compilation error.
+
+The more sophisticated conflicts can still be arised with using-directives, check 'whyAvoidingUsingStatements' folder
+
+Syntax:
+using namespace <namespace>;
+
+Using-directives are CONSIDERED BAD PRACTICE AND UNSAFE, because it does not solve conflicts in any way, and it still is
+vulnerable to sophisticated conflicts.
+
+
+Imortant found note (!): functions are considered to have breaking naming conflict only if their parameter list is the same,
+not only the shared name. The function returning type doesn't really matter here, or it's unclear for me yet --maybe there are
+contexts when returning type may also cause naming conflict (?). For now -- supposedly no.

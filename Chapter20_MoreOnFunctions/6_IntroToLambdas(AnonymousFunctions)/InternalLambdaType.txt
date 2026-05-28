@@ -1,0 +1,9 @@
+What type does lambda expression have?
+
+This type is INTERNAL for the C++ implementation, and we cannot explicitly declare or see it, based on the lambda expression value.
+From the COMPILER side, each lambda expression has its uniquely generated type specifically for this lambda.
+
+From the DEVELOPER side, this internal lambda type can be:
+    - deduced by the compiler, based on the lambda expression value (which means we can create 'auto' lambda variables and lambda as template arguments)
+    - be converted to 'std::function' standard polymorphic function wrapper (that supports any type of CALLABLE functor targets)
+    - be converted to function pointer (only if the lambda CAPTURE CLAUSE [] is empty)

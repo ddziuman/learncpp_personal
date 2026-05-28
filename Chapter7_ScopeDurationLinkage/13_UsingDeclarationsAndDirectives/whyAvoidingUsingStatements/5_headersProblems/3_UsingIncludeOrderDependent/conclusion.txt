@@ -1,0 +1,10 @@
+The conclusion about ordering issues is as follows:
+It turns out that the behavior of using-statements is dependent on what identifiers have already been introduced. 
+This makes them order-dependent, as their function/impact may change if the identifiers that have been introduced before them change. (for using namespace).
+Or won't change and fixate on the first matched alias (for using-declarations)
+
+The solution to all ordering issues:
+A) Do not use using statements altogether OR
+B) [if they are used anyway]
+- DO NOT put using-statements in header files altogether (we never know which other header may use it and how it may affect it)
+- DO put every using-statement AFTER EVERY OTHER HEADER getting included in source files

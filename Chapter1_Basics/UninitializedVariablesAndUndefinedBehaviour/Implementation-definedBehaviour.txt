@@ -1,0 +1,6 @@
+Implementation-defined Behaviour -- the result of executing the code whose behaviour definition
+and documentation is DELEGATED TO THE COMPILER (because it might be platform-specific)
+
+Again, Implementation-defined behaviour is
+    1. Defined by compiler
+    2. Documented by compiler [a requirement!]

@@ -1,0 +1,1 @@
+// We can teach extraction operator '>>' how to extract enumator values from strings. (topic 13.5)

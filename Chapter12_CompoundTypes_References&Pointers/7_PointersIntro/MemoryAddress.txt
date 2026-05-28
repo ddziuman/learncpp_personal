@@ -1,0 +1,15 @@
+Each defined object in C++ has some MEMORY ADDRESS, where it is stored in RAM/CPU.
+Each object is stored in the consequtive MEMORY UNITS.
+As we already know, the minimal addressed unit of memory is 1 byte of data, so minimal object is -- 1 byte of data.
+
+Memory unit: [memory address --> unit value contents]
+
+Both objects (int) and references (int&) KNOW their object address.
+'&' unary operator ("address-of") can be used to get the FIRST memory address value of the operand (object/reference),
+wrapped in a form of the pointer object.
+Basically, '&' unary operator returns a pointer to the operand, not the plain address rvalue.
+
+[address literals are not accessible/possible to use in C++]
+
+<<ADDRESS REPRESENTATION>>
+Hexadecimal number of certain digits (similar to 0027FEA0), usually without '0x' prefix.

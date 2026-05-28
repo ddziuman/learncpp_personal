@@ -1,0 +1,17 @@
+When templates are taken into consideration, function call RESOLVE become a little more complex.
+
+
+1)-f<params> Template Arguments are PROVIDED: looking for the exact template / instance match.
+    [+ convert arguments, if needed and possible]
+
+2)-f<>/f() Template Arguments are NOT PROVIDED:
+[suppose there aren't any exactly matching non-template overloads]
+
+- compiler tries to deduce TEMPLATE / TEMPLATE ARGUMENTS based on regular arguments TYPES only
+
+- NO TYPE CONVERSIONS are possible for TYPE template arguments deduction --> compiler looks for exact template matches
+    [compiler WILL NOT convert regular argument types to successfuly deduce type template arguments, 
+     it breaks common sense/illogical]
+
+- if there are multiple matching "exact" templates, then more RESTRICTIVE/CONSTRAINED one has PRECEDENCE over more general ones
+    [for example <T, T> template is more restrictive than <T, U>]

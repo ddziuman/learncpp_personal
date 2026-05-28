@@ -1,0 +1,7 @@
+getline(<stream>, <target>):
+
+1. If buffer already contains any char from user, this means it also contains '\n', ("   \n")
+   'getline' extracts the value up to first '\n' char (Value = "   "), and also extracts '\n' (Buffer = "")
+else
+2. Waits for user input ("    Hello world! Test123     yo  \n")
+3. Extracts the value up to first '\n' char (Value = "    Hello world! Test123     yo  ") and also extracts '\n' (Buffer = "")

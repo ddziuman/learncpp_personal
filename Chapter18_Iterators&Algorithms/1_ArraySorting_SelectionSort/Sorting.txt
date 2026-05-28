@@ -1,0 +1,17 @@
+Sorting -- the process of re-arranging the array elements in a particular "sorted" order.
+This order might be based on numeric value, or alphabetical, or by any other comparison rules.
+While sorting, elements are viewed in "pairs", then compared, and their values might get swapped based on soring criteria. 
+
+The purpose of sorting is to FASTEN UP elements lookup, especially when trying to find N different elements.
+
+Instead of doing element-by-element search, it is sometimes beneficial to SORT the collectin first, and only then
+apply SEARCH algorithms that are able to efficiently search in a sorted collection:
+    - collection is not changed often (new elements inserted rarely)
+    - collection is big enough (1000+ elements)
+    - the search is often (searching N elements regularly)
+
+On the other hand, "sorting" is sometimes ISN'T WORTH IT, especially when collection is
+    - changed often (new elements inserted)
+    - the search is occasional
+
+

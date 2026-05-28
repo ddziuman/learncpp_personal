@@ -1,0 +1,10 @@
+Dependent name -- a name that depends on a class type, that uses a template parameter as its template argument.
+To use dependent names as types, they have to be prefixed with 'typename'.
+
+For example:
+
+<some function template>:
+'for (typename std::vector<T>::size_type i; i < arr.size(); i++) {}', where 
+
+1) 'std::vector<T>' is class type that has T as template argument, while T being template parameter of the function
+2) 'size_type' is name dependent on 'std::vector<T>'

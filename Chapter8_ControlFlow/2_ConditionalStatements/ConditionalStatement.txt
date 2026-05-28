@@ -1,0 +1,14 @@
+Conditional statement -- a type of control flow statement that branches execution
+depending on a given boolean condition.
+
+There are 2 kinds of conditionals: if-else statements and switch statements.
+
+1) If-else statement -- the basic conditional that evaluates 'if' block if the given boolean condition is true,
+or evalutes 'else' block (if present), meaning the condition was false.
+
+The true and false blocks may be represented as a singular statement instruction, not a {}-block compound statement,
+if only one statement is needed to be executed in a branch. Compiler will implicitly wrap such in a block statement.
+
+Each delcarations within these true- or false-statements are block-scope.
+
+Syntax: if (<boolean>) { ... } else if { ... } else { ... } 

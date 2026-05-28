@@ -1,0 +1,22 @@
+Null pointer -- a pointer that has null value (no address).
+Pointers, initialized using value-initialization ('{}') are null pointers.
+
+'nullptr' is a special keyword that is used for null pointer literal.
+'nullptr' can be explicitly used for initilization/assignment of pointers.
+'nullptr' is represented as some specifically reserved memory address in RAM, which
+will semantically mean 'null' address / 'null' value for pointers.
+
+Semantically, 0 and NULL are also other, legacy ways of representing null pointer value.
+0 is the only 'int' that in the context of pointers, will be converted to null value.
+NULL is C-inherited preprocessor macro which holds null value [but not guaranteed to!]
+
+Dereferencing a null pointer produces UNDEFINED BEHAVIOUR (UB), mostly application crashes.
+
+There's a way to test a pointer on whether it is null pointer or non-null, using
+explicit boolean comparison if (ptr == nullptr) or implicit boolean conversion if (ptr).
+static_cast<bool>(<null pointer>) returns     'false',
+static_cast<bool>(<non-null pointer>) returns 'true'
+[similar to how numbers get converted to booleans]
+
+Testing a pointer on null/non-null value is also pre-ASSUMING that pointer is not dangling.
+This is what developer has to ensure beforehand, by avoiding dangling pointers through explicit null pointer assignment.

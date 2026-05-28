@@ -1,0 +1,30 @@
+A template -- a model that is used as a single pattern for creating similar, but different objects.
+
+A template definition (in C++) -- a single function/class definition that is used to create multiple
+overloaded functions / classes, which work similarly, but with different TEMPLATE PARAMETERS (such as types).
+
+There are 3 kinds of template parameters that can be used in template definitions:
+1) "Type" template parameters -- representing an unspecified type [the most common one]
+2) "Non-type" template parameters -- (further topic?)
+3) "Template" template parameters -- representing nested template
+
+The template parameters are UNSPECIFIED, meaning they are not yet known, until usage of the template.
+After the template is used, the compiler GENERATES A FUNCTION / CLASS,
+based on the actual template parameters, known at the moment of usage. (instantiation)
+
+
+<<CREATION OF TEMPLATE>>
+In order to create a template in C++, 2 components need to be provided, in order:
+    1. Template parameters DECLARATION.
+    'template <>' keyword is used to begin the declaration, that is going to be attached to the definition.
+    'typename'/'class'(legacy) is used to provide a type template parameter within the declaration.
+
+    2. Function/class template DEFINITION.
+    Definition is provided similar to function / class definitions, but additionaly
+    the declared template parameters are available to use.
+ 
+ 
+<<NAMING CONVENTIONS FOR TYPE TEMPLATE PARAMS>>
+- Use capital letters T,U,V for obvious parameters
+- Use T-capitalized semantic names, such as TAllegator, TAcumulator, TCompare 
+  for more complex, in some way limited parameters

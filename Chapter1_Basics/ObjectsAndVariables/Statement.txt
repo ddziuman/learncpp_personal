@@ -1,0 +1,38 @@
+Statement -- a type of instruction, that performs some actions.
+Is usually the most of the source code.
+Usually ends in a ";"
+
+UPDATE 04/04/2025: Statements consist of keywords, identifiers
+    or expressions, followed by ";"
+
+UPDATE 02/11/2025: Statements may also be compound {}, and consist of 0+ statements treated by compiler as one.
+
+There are multiple types / sub-types of statements:
+
+- Declaration statement
+    - Definition statement
+        - Variable Definition: tell a compiler that we want a VARIABLE [суміжне з Initialization statement]
+    - Function declaration statement: tell a compiler the function forward declaration
+- Assignment statement
+    - Variable Assignment: tell a compiler that we want to update value of a VARIABLE via "=" operator
+        - Variable Copy-Assignment: tell a compiler that we want to COPY the value on the right-hand side of "="
+- Initialization statement
+    - Variable Initialization: tell a compiler that we want to define a variable with a value initializer [define + value in 1 statement]
+        - Default Initialization: initializer is not explicitly given, the value is usually unpredictable, "garbage", simply the same
+            thing as a variable definition
+        [[Traditional:]]
+        - Copy Initialization (C-style): initializer is the value copied after "="
+        - Direct Initialization: initializer is the value in braces (init)
+        [[Modern:]]
+        - Direct List / Uniform Initialization: initializer is the value in curly braces "{init}"
+            - Value Initialization: initializer is the empty braces "{}"
+                - Zero-Initialization: initializer is the empty braces "{}" and the closest default value is 0 
+        [[A whole lot of other variants...]]
+        - Aggregate Initialization
+        - Copy-List Initialization
+        - Reference Initialization
+        - Static-Initialization
+        - Constant-Initialization
+        - Dynamic-Initialization
+- Directive statement
+    - Using-directive statement: tell a compiler to expand the namespace (identifier access without '::' operator)

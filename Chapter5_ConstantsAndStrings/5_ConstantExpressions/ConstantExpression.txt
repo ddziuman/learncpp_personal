@@ -1,0 +1,58 @@
+Logically, constant expression is the one whose value is not chaneable by any factors (time/arguments/context...)
+           compile-time expression is the one which can be evaluated at compile-time.
+
+BUT C++ STANDARD defines "constant expression" as an expression that can be evaluated at compile-time,
+so these 2 adjectives ('constant' and 'compile-time') are different in meaning, they stand close together specifically 
+in 'constant expressions', but are separate in different contexts.
+
+Like non-constant expressions, constant expression also consists of subexpressions, but each element of a constant expression by itself
+IS a constant expression that must be evaluatable at compile-time.
+Constant expressions INCLUDE:
+- literals (5,true,"Hello world")
+- operators with constant expression operands (5 + 3, x + y when x and y are constant expressions)
+- const-qualified integral variables whose initializer is constant expression (const int a {5};)
+- constant expression variables ('constexpr') (constexpr double b {5.5};)
+- constant expression function calls with constant expression arguments ('constexpr') [topic #F]
+
+(later topics:
+- static_assert assertions
+- non-type template parameters
+- enumerators
+- type traits
+- 'constexpr' lambda function expressions)
+
+Constant expressions DO NOT INCLUDE:
+- non-const variables (int x {};)
+- const-qualified non-integral variables (const double x {2.5};) [logically acceptable, but standard-blocked to popularize 'constexpr']
+- non-'constexpr' functions, even with constant return expressions (int getNumber() {return 1;})
+- function parameters, even with 'constexpr' functions (??)
+- operators with non-constant-expression operands (std::cout << "Hi";) or (x + y, when x or y are not constant expressions)
+- 'new','delete','throw','typeid',',' operators
+
+
+The actual constant expression compile-time evaluation 100% happens only if constant expression is EXPLICITLY REQUIRED in the context:
+
+a) int a {5 + 2}; // although '5 + 2' is constant expression, it may or may not be evaluated, 
+                                      because the context [variable initialization] is not requiring
+
+b) const int b {5 + 2}; // '5 + 2' is guaranteed to be evaluated in compile-time
+
+'X' IS constant expression, if its value CAN BE EVALUATED in compile-time.
+'X' IS USABLE in constant expressions, if its value IS EVALUATED in compile-time:
+
+int five() {
+    return 5; // '5' IS constant expression, but when it comes with 'five()' it IS NOT USABLE in constant expression,
+                 because 'five' is not 'constexpr' function
+}
+
+
+
+
+
+
+
+
+
+** Why all compile-time evaluatable expressions have to be constant?
+    Because if at one time compile-time expression IS constant and can be evaluated, and in another time it CANNOT (changed, depends on user for example),
+    this would add a significant COMPLEXITY to compilation algorithms.

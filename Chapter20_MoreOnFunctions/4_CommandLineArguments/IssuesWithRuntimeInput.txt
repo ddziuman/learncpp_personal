@@ -1,0 +1,19 @@
+Runtime inputting by user has the following issues:
+    1) For large amounts of similar inputs (like filenames), it might be very slow and inconvenient from the user standpoint.
+
+    SOLUTION: it would be better to have another program LOOP THROUGH ALL FILES (in a directory), and call our program
+    to do something with the files (for example, generate a thumbnail FOR EACH file)
+
+    2) For cases when direct user input is not possible (a.k.a., a file downloaded from frontend to the server) needs processing,
+    and we need to somehow choose this specific file from the server, in whatever form server decided to store it 
+    (USER doesn't know about it and doesn't have to).
+
+    SOLUTION: it would be better to set up the SERVER (another program) to work on the specific files downloaded
+    using another program (being called for each such file), for exampel the "Thumbnail" program being called by server
+    automatically, instead of relying on USER to manually input filename from the server, which is absurd.
+  
+SUMMARY: it would be GREAT to have an ability to have inter-process relationship in terms of PASSING INPUT DATA
+by one program to another program: this would be very beneficial FOR USER that is freed from such labour.
+
+(<program 1> --> starts with input A,B,C <program 2>)   -- both are controlled by the OS
+(<program 2> --> returns results back to <program 1>)   -- both are controlled by the OS

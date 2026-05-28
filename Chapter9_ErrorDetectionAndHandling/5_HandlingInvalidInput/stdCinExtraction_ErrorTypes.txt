@@ -1,0 +1,20 @@
+If we choose the 3rd, direct 'std::cin' extraction input handling strategy,
+then there are 4 possible errornous scenarios to be explicitly handled using these standard means:
+
+<<MEANINGLESS>>
+1) Input extraction is valid for 'std::cin', but MEANINGLESS for the program.
+[for example, entering 'k' instead of math operation '+'/ '-' / '*' / '/']
+
+<<FLOOD>>
+2) Input extraction is valid for 'std::cin', meaningful, but 'std::cin' is flooded with extra text
+[for example, entering '* abrakadabra123' instead of '*']
+
+<<INVALID>>
+3) Input extraction is invalid for 'std::cin'
+[for example, entering 'k' when expecting numeric input]
+
+<<OVERFLOW>>
+4) Input extraction is seemingly valid and meaningful, but the numeric overflow is happening
+[for example, entering '40000' for the target 'std::int16_t' value]
+
+Of course, the above error scenarios may sometimes combine with each other (i.e. meaningless + flooded)

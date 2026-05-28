@@ -1,0 +1,15 @@
+Bit mask -- a bit flags sequence that selects which specific bits to operate with bitwise operators by putting 1's, 
+while putting 0's for the unneeded bits.
+
+Usually a bitwise operation includes 3 components:
+data (initial bit sequence of N bits), mask (selection of bits within N), operator (~,|,&,^,>>,<<,).
+
+Length of bit mask always equals to the length of data bits, to represent a whole selection range.
+If data bit flags are 8 bits, then mask is 8 bits.
+If data bit flags are 32 bits, then mask is 32 bits.
+
+When working with bit masks, bitwise operators can be applied to MULTIPLE bits at once, not 
+just single bit .flip(), .set(), .unset() how it was done with pure std::bitset member functions.
+
+Bit masks used in conjunction with bitwise operators implement multiple bit flag set/unset/test/flip.
+The 'multiple' part is done by joining primitive one-bit masks together with bitwise OR (|).

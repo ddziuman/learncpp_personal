@@ -1,0 +1,15 @@
+Since the OS start, it has a determined amount of RAM available for applications, and
+certain memory regions, that are dedicated for certain types of operations:
+
+- CPU registers
+- memory for automatic (storage duration obejcts) and static (storage duration objects) [stack]
+- memory for the code itself (instructions in 011011... format)
+- memory for the application state (keeping tack of function call stack, when to destroy/instantiate global/local variables, etc.)
+- heap (memory region waiting to be manually "requested" for applications or manually "freed" from applications)
+[more detailed in topic 20.2]
+
+The dynamically allocated memory on heap HAS TO BE FREED manually by the developer.
+    - pointers themselves are in stack
+    - they hold ADDRESS to the heap, which we can use to either access or free the allocated memory using operator 'delete'
+
+    

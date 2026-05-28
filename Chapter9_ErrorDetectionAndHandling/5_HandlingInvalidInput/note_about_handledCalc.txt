@@ -1,0 +1,7 @@
+1. Why are we expecting that in 'getDouble()' and 'getOperator()' 'std::cin' is OK and EMPTY?
+I think, we should profilactically 1) clear  2) ignore 3) loop input.
+And not just loop input, assuming everything is initially 'fine'.
+
+2. Ideally, a function should not assume the parameters are always valid, and should validate them as well.
+    Especialy for those functions, which are in a library or are used in multiple different places and have no
+    guarantee to be validated, like 'calculate' which has kind of a guarantee in this little program.

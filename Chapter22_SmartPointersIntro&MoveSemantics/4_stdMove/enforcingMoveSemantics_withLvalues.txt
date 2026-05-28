@@ -1,0 +1,9 @@
+Sometimes, we would LIKE TO USE MOVE SEMANTICS WITH LVALUES, but overload resolution would still prefer
+copy semantics. (because it is still more likely we wanted 'a = b' NOT to modify 'b' as a side effect (move-from it)).
+
+For cases when we DO want to enforce preferring move constructor / move-assignemnt operator=, there's a tool from <utility>
+called 'std::move()' that accepts an lvalue and returns a temporary rvalue reference (which is then treated as rvalue),
+therefore the initial lvalue argument is MOVED FROM (it's state is VALID but INDETERMINATE (we can reuse it, but not the value
+right after moving)).
+
+the mechanics of 'std::move()' is very similar to "static_cast<T&&>(<T lvalue>)" (convert into rvalue reference which is an rvalue itself (because of the cast))

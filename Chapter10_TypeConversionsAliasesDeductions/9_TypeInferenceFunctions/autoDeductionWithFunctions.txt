@@ -1,0 +1,18 @@
+'auto' can also be used in the context of function return types.
+
+There are 2 main uses of 'auto' in the place of a return type:
+a) As a return type deduction tool, based on the return expression value.
+If return expressions have different types -- this is considered ambiguous and produces COMPILATION ERROR
+    - should mostly be avoided [basically, don't support forward declaring and not intuitive with functions]
+    - might still be used for "fragile" return types [function type is modified very often]
+
+b) As part of the TRAILING RETURN TYPE syntax, when the type is provided
+AFTER the function identifier and parameters like this:
+'auto getNameOf(int id) -> std::string'
+    - allows infering return types, based on the function parameter types
+    - allows defining lambda-function (further topic)
+
+
+
+**'auto' can also be used in function parameter types, but this is a different C++ mechanism,
+that is not used for type inference, but for the FUNCTION TEMPLATING (further topic).

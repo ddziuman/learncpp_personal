@@ -1,0 +1,22 @@
+Generally, any recursive algorithm CAN BE REWRITTEN in iterative manner.
+(using 'while' or 'for' loops within a 1 function call, instead of recursive N function calls).
+
+Also, generally, any iterative algorithm is going to be:
+    - faster in terms of performance
+    - more complex
+    - supporting any depth
+    - managing more local data
+
+On the contrary, a recursive algorithm is usually:
+    - more readable and maintainable
+    - easier to implement
+    - prone to stack overflow (so as a prototype - OK, as final solution - better refactor into iterative)
+
+There are a lot of complex iterative algorithms, that DRASTICALLY MORE EASY representable using recursive approach,
+but this has its tradeoffs from the above.
+
+Using recursive function algorithm is OKAY, when:
+    - not performance-critical section of code
+    - recursion depth is not very high and predictable
+    - recursive code is MUCH EASIER to implement (you can change it later anytime, but better it be working at least recursively!)
+ 

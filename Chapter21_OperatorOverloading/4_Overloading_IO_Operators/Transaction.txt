@@ -1,0 +1,32 @@
+Transaction (or transactional operation) -- such an operation that EITHER:
+    - is fully successfuly done
+    - is completely failed
+
+Transaction doesn't have any 'in-between' states, it either succeeds or fails.
+If transaction SUCCEDS, both parties should reflect the changes.
+If transaction FAILS, any of the changes that were done during the process, must be reverted/undone/prevented due to immutability.
+
+It is recommended to implement such operator overloads, as input (operator>>) in a TRANSACTIONAL way.
+
+Transaction will usually contain 2 states of the data: the "actual stored" state, and the "transaction" state.
+"transaction" state is usually represented in a sequence of SUB-OPERATIONS (or just a trivial transaction state).
+
+There are different strategies how we can handle these states in a transaction:
+    * Alter on success.
+    Because of this distinction, the "actual state" remains IMMUTABLE the whole transaction, up to its end (success),
+    when the "transaction" state (sub-operations results) gets reflected into "actual stored" state.
+
+    * Restore on failure.
+    The "opposite" approach is to initially COPY "actual stored" state -- and then restore it back on FAILURE
+    This way, data is MUTABLE, but RESTORABLE.
+
+    * Rollback on failure.
+    If any sub-operation during transaction fails, then each prior successful sub-operation is REVERSED
+    using the oppsoite sub-operation, in the opposite order of them.
+    This approach is what is used for BIG CHUNKS OF DATA (hard to store/backup) and when the result of sub-operations is
+    not directly storable in app. (i.e., databases)
+
+
+Technically, standard 'std::cin' with fundamental types, zero-assigns the lvalue argument, which technically
+makes it non-transactional (data is mutated). This is not always the desired behaviour, and this is why
+having one of the above 3 strategies is beneficial.

@@ -1,0 +1,3 @@
+If we are planning to REUSE lambda or make it MORE READABLE, we are able to
+store lambda expression in a local function variable, as regular function pointers to named functions.
+

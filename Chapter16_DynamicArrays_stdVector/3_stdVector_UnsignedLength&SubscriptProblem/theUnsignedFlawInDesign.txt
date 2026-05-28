@@ -1,0 +1,5 @@
+C++ has a flaw in standard library design: it holds container's LENGTH and expecting INDEX PARAMETERS as
+UNSIGNED values, meaning there are always possible shenanigans of unexpected modulo-wrapping of
+signed integers, and constant implicit numeric conversions between them.
+
+[as most of the integers in programs are usually 'signed' by default].

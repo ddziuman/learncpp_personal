@@ -1,0 +1,4 @@
+The problem of raw/"dumb" pointers is that they have ABSOLUTELY NO INHERENT MECHANISM of
+automatically managing the lifetime of the pointed objects.
+
+The develoepr always has a chance to FORGET TO DELETE the pointer, which will lead to MEMORY LEAK (lost allocated dynamic memory).

@@ -1,0 +1,7 @@
+If just a reference to the object is what you need 
+    -- use reference parameters and pass arguments by reference.
+In complex cases, where pointer logic is needed (address change, strong typing, delayed address assignment etc.) 
+-- use pointer parameters and pass arguments by address.
+
+In general, prefere REFERENCES over POINTERS, wherever possible, because they are generally safer, easier to use, more adaptive
+to types.

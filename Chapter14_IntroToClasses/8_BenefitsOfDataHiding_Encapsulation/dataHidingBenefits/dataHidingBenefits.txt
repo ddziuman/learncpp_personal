@@ -1,0 +1,36 @@
+In programming, DATA HIDING is a technique used to enforce the separation of 
+INTERFACE and IMPLEMENTATION by hiding (making inaccessible) the implementation of a program-defined data type 
+from users.
+
+1) You don't have to care about implementation -- you can assume the public interface does everything right and
+as expected ('std::string_view.length()' -- you don't care how view is implemented nor how it counts length)
+[reduced complxity --]
+[reduced mistakes  --]
+
+2) When implementation is hidden, public interface can ENSURE the class invariants are NOT going to be violated.
+[valid object state +]
+[class invariants   +]
+
+3) With data hiding, if invariants do get violated, (using public interface) we can gracefully handle
+the issue in any desirable way:
+    a) ignore the request
+    b) assert out
+    c) throw exceptions
+    d) etc. [other error handling strategies]
+[better error handling +]
+
+4) With data hiding, we can update inner implementation, without any effect on the public interface,
+users of the encapsulated class are NOT AFFECTED.
+[better implementation updates +]
+
+5) With data hiding, most of the data is only changed at 1 single function.
+Therefore, if happens that data gets the "wrong" value, based on expected result / class invariant,
+it is much easier to debug the one-place-for-all.
+[debugging ++]
+
+
+
+<<ABOUT ORDER OF DECLARING MEMBERS>>
+Prefer declaring 'public' members first, then 'protected', and finally 'private'.
+This emphazises the public interface FIRST, and only then introduces the implementation.
+

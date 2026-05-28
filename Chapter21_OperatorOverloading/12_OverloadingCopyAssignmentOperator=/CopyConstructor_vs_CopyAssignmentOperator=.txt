@@ -1,0 +1,5 @@
+1) The Copy Constructor is used when INITIALIZING a new object from an existing object of the same type.
+(a new variable, pass by value, return by value)
+
+2) The Copy Assignment operator= is used to ASSIGN/COPY value from an existing object to another already existing object.
+(no new objects are created, only inners are changed)

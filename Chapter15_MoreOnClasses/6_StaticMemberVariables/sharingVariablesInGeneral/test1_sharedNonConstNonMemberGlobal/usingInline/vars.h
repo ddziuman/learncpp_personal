@@ -1,0 +1,1 @@
+inline int x {10}; // inline non-const global

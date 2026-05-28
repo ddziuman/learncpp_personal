@@ -1,0 +1,27 @@
+Inline function -- a (external linkage) function that is BY DEFAULT or BY EXPLICIT KEYWORD 'inline' allowed
+to be defined in multiple translation units, bypassing/violating ODR rules.
+
+[internal linkage functions just don't NEED the 'inline' keyword effects]
+
+<< OPTIMIZATION PURPOSE >>
+The purpose of inline functions is to make them eligible for automatic INLINE EXPANSION optimization by compiler.
+(the main requirement for this optimization -- compiler needs to see a full function defintion within a translation unit,
+and this becomes problematic for functions that are used in multiple files (ODR rules)).
+
+<< HEADER-ONLY LIBRARIES PURPOSE >>
+Inline functions are primarily what Header-only libraries are made of. The purpose of these libraries is to
+provide easy-included code that doesn't even require any additional source code linking for usage, just the '#include'.
+
+<< DO NOT CONFUSE 'inline' WITH INTERNAL LINKAGE >>
+<< TIME-CONSUMING OPTIMIZATION >>
+'inline' doesn't make a function "internally linkaged" (!), it directly violates ODR and allows duplicating
+(actually REQUIRES identical definitions) of a function, when needed in multiple files. It also means that
+for each file COMPILATION/RE-COMPILATION TIMES GROW, but in final units result compiler would perform
+necessary optimizations + linker will remove all duplicates and save only one original function definition.
+
+<< FUNCTIONS INLINE BY DEFAULT >>:
+- in-class function definitions
+- in-struct function definitions
+- union type functions
+- constexpr / conseval functions
+- template-instanced functions

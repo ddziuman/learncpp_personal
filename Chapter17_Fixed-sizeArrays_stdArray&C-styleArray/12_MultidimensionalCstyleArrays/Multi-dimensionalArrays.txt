@@ -1,0 +1,34 @@
+Single-dimensional array -- an array of 1 dimension (just an array of non-array elements T)
+Multi-dimensional array -- an array of N dimensions, where N >= 2. [an array of arrays (...of arrays...) of element T]
+
+
+C++ supports multi-dimensional arrays. Elements of such arrays are stored in a contiguous ROW-MAJOR order
+(meaning TOP-LEVEL index --> LOW-LEVEL index: an example: [row][column])
+
+Given int arr[3][5], in C++ with ROW-MAJOR memory we have:
+
+[Row-Column Visualiztion, "row" is first dimension (first index), "col" is second dimension (second index)]
+// col 0   col 1   col 2   col 3   col 4
+// [0][0]  [0][1]  [0][2]  [0][3]  [0][4]  row 0
+// [1][0]  [1][1]  [1][2]  [1][3]  [1][4]  row 1
+// [2][0]  [2][1]  [2][2]  [2][3]  [2][4]  row 2
+
+[Actual memory, left-right top-bottom]
+// [0][0]  [0][1]  [0][2]  [0][3]  [0][4] [1][0]  [1][1]  [1][2]  [1][3]  [1][4] [2][0]  [2][1]  [2][2]  [2][3]  [2][4]
+(basically, "take ROWth array and COLth element from it")
+
+
+
+
+
+
+
+
+
+
+
+
+If other languages, like Fortran, the COLUMN-MAJOR layout is used, then it'd look like this:
+[Actual memory, top-bottom left-right]:
+// [0][0]   [1][0]  [2][0]  [0][1]  [1][1]  [2][1]  [0][2]  [1][2]  [2][2]  [0][3]  [1][3]  [2][3]  [0][4]  [1][4]  [2][4]
+(basically: "take COLth element from ROWth array")

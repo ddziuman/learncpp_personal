@@ -1,0 +1,6 @@
+An object has "copy semantics", if it defines the rules, by which this object can be
+copied from another object with the same type.
+
+For example, the copy semantics for classes are usually:  copy constructors and copy-assignment operator!
+
+Copy semantics is applied when returning by value, passing by value, or simply initializing/assigning to an object.

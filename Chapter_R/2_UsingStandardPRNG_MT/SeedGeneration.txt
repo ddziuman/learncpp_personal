@@ -1,0 +1,36 @@
+In order for PRNG to be non-deterministic across multiple program runs, it has to have a randomly generated SEED for its state.
+But how to generate random SEED, if seed in itself -- is an another random number?
+
+The seed we get should not be program-dependent.
+The seed might be something that:
+    1. changes frequently over time, like every nanosecond
+    2. not fully under our control (implementation-defined, OS-defined, etc.)
+
+This includes:
+    - system clock (timestamp being counted since some epoch, usually 01/01/1970)
+    - system random device (what OS itself uses for random numbers, implementation-defined in the scope of C++)
+    - unique process IDs
+    - unique user IDs
+    - unique thread IDs
+    - etc.
+
+SYSTEM CLOCKS are available through <chrono> header as 'std::chrono::steady_clock::now().time_since_epoch().count()' 
+and can be converted to MT result type via 'static_cast<std::mt19937::result_type>()'.
+The drawback of system clock -- it may produce the same seed for runs made quickly in a succession!
+
+SYSTEM RANDOM DEVICE is a fully implementation-defined PRNG used by OS of the machine running the program.
+OS random device is accessible in the C++ scope from <random> header using 'std::random_device {}()' temporary.
+There are 2 main drawbacks of OS random device: they are NOT REQUIRED to be non-deterministic and they might 'run out'
+quicklier because they are shared among all OS software. 
+
+---MERSENNE TWISTER SEED---
+Mersenne Twister requires 2493 bytes of seed to initilize its state to generate at its full potential.
+In reality, we don't have to generate all 624 32-bit values / 312 64-bit values (although it might be the best for quality).
+
+For efficiency, it's enough to use standard seed sequence object, that will adapt to the needed seed size, based on those
+few values passed for its initialization.
+First, 'std::seed_seq' is initialized with, say, 8 random numbers from std::random_device.
+Second, 'std::seed_seq' is passed to the needed PRNG as seed initializer, and therefore it generates the remaining
+624 - 8 = 616 32-bit values / 312 - 8 = 304 64-bit values by mixing 0s and 1s it already got based on those 8 random numbers.
+Algorithmically, it is similar to "normal" distribution of 0s and 1s for remaining values in the 'std::seed_seq' and
+is STILL BETTER than completely omitting the other seed values.

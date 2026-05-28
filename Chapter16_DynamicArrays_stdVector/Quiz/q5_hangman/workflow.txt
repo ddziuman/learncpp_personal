@@ -1,0 +1,4 @@
+Step 1: random word generation: DONE, 'namespace WordList'
+Step 2: draw state of the game (showing word as underscores _, basic input validation): DONE
+Step 3: keep track which letters the user has guessed already, display them, implement basic game loop (no "hp" yet)
+

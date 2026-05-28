@@ -1,0 +1,35 @@
+The (call) stack -- a RAM segment dedicated for tracking all active functions
+and their function state (including bookmarking calls, function params, local variables, etc.).
+"Active" means they have been called, but haven't yet terminated ("functions IN STACK").
+
+Therefore, the call stack primarily pushes the function calls (starting with main() called by the OS).
+When current function call is finished, that function is popped of the call stack (the stack "unwinds").
+
+Monitoring the call stack shows the higher-level execution flow of all the function calls.
+
+
+
+The call stack is FIXED-SIZE, a pre-allocated segment of memory. (imagine a bottom-up "empty slots").
+Function calls pushed into the call stack are "STACK FRAMES" (actual items taking up the memory).
+A dedicated CPU register for stack pointer (SP) or the "marker" holds address of where the top of the call stack currently is.
+Moving the "marker" down, doesn't actually remove any memory: it just "marks" the current top of the stack: if anything gets added again -- it would just override the old.
+
+STACK FRAMES consist of:
+    - the return address (instruction below the function call)
+    - function arguments memory
+    - local variables memory
+    - saved copies of modified registers that need to be restored after return (???)
+
+
+Remembering about call stack mechanisms is especially important for
+* recursion (topic 20.3)
+* debugging (debugger captures call stack info and allows us to follow its state as program executes)
+
+The call stack segment has the following properties:
+    - allocation is relatively FAST
+    - memory stays IN SCOPE as long as it is ON THE STACK (when stack frame is destroyed -- memory stays the same, just the "marker" moves down)
+    - stack size is a COMPILE-TIME CONSTANT (therefore it can be directly accessed through a variable - (where is the relation here?))
+    - stack is relatively SMALL, so do not store memory-intensive structures on it or do expensive copies that eat a lot of space.
+
+General rule of thumb is: prefer stack where it is possible, but prefer heap where it is necessary.
+

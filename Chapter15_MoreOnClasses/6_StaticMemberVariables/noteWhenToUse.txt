@@ -1,0 +1,8 @@
+Static data members (in my opinion) -- have to have SOME KIND OF CONNECTION to the class type.
+[provide something shareable among all objects of the class type].
+Otherwise, it could've been away from the class type entirely.
+
+For example, if class type is TEMPLATED, and one of template arguments is needed to define static data member.
+Another example, if need a unique generated ID specifically for the instances of this class.
+Another example, if need a common-between-objects lookup table [array used to store a set of pre-calculated values], specifically for the class.
+

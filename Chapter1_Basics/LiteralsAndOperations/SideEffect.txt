@@ -1,0 +1,13 @@
+Side-effect -- an observable effect of an operation, besides returning the
+result. For example, we usually use assignment operator= because of
+the SIDE-EFFECT of assigning value to a variable and not for the returning
+value of this operation.
+
+Another examples of usage for side-effects are
+-delete operator
+-insertion operator<<
+-extraction operator>>
+...
+
+'Side-effect' meaning in C++ is applicable for operation and functions, and not
+in the 'traditional' sense of this word

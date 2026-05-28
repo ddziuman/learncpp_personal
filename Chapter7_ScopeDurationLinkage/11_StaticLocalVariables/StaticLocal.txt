@@ -1,0 +1,25 @@
+'static' is a multiple-purpose keyword that can be applied BOTH to global variables and local variables.
+
+When 'static' is applied to defaultly-external globals, it makes them internal.
+When 'static' is applied to defaultly-automatic-storage locals, it makes them static-storage, meaning
+they are now:
+- created at the start of the program (before main())
+- destroyed at the end of the program (after main())
+instead of only existing per function call / function block.
+
+Static local variables can still be either const/constexpr or non-const.
+
+Static local variables BEST USE is to eliminate heavy-reinitializing of common objects for multiple calls of
+the same function. It can be said that 'static' locals extend function's STATE, allowing reusage of already initialized objects.
+Static local variables ALWAYS GET INITIALIZED, even when not having any initializer -- they are going to be
+1) zero-initialized [if no initializer provided]
+2) re-initialized with actual initializer value
+3) no longer re-initialize during any following function calls
+
+
+IT IS BAD PRACTICE to use 'static' local variables to:
+- X  control function flow
+- X  when there's constant need of resetting them from the outside [better create a parameter]
+
+
+

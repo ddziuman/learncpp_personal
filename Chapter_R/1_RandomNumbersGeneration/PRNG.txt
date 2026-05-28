@@ -1,0 +1,41 @@
+PRNG (Pseudo-Random Number Generator) -- a family of algorithms that is used for SIMULATION of
+pseudo-random number generation in cryptography, gamedev, statistics, and any other field that may need randomness.
+
+There are 2 main components of any PRNG:
+1) its State     -- the inter-call-shared modifying data
+The State is shared between calls by being 'static' / global, and is usually modified by some mathematical rules.
+As a result, each PRNG call is unique, with unique modified state that produces the unique resulting number and doesn't require
+any explicit arguments to work (due to 'static'-ness of state).
+
+State sizing determines how many unique values in the sequence (in the current run) can PRNG possibly generate.
+For example, if state is 2^128 bits, then there are 340,282,366,920,938,463,463,374,607,431,768,211,456 possible values per run.
+
+2) its Algorithm -- the generation process itself.
+
+
+Similar to most of algorithms, PRNG is absolutely deterministic if its state is initialized with the same value
+each program call (no seed!). When PRNG is inter-process / inter-program deterministic, it is condidered BAD:
+    -- you need to run the program ONCE, for it to become predictable for every subsequent run for every machine.
+
+In order to fix this, PRNG postpones its determinism, by first introducing the SEED -- specific pre-generated random
+initialization value of PRNG's state (or multiple values for complex state).
+Without seed -- PRNG is deterministic across multiple program runs (always the same)
+With seed    -- PRNG is deterministic across multiple function calls (within 1 run).
+So, with SEED, PRNG is non-deterministic until the seed is defined (at program start).
+
+So, in conclusion, to implement a PRNG, the general steps are:
+1) Define PRNG algorithm
+2) Make PRNG able to access seed generation ('static' seed, or global seed, or access in any other way)
+3) Initialize PRNG state with enough sized seed.
+4) Test algorithm for quality / efficiency / predictability across multiple calls and across multiple program runs.
+
+---WHAT MAKES A GOOD PRNG (GOOD PRNG CRITERIA)---
+    - UNIFORM/NORMAL DISTRIBUTION of generated values (each value has approximately the same generation probability)
+    - sequence SHOULDN'T BE PREDICTABLE by generated numbers (like easy math rows or progressions, predictability problem)
+    - good DIMENSIONAL DISTRIBUTION of values (values range between both low-order and high-order; even and odd; negative and positive, etc.)
+    - long PERIOD (ideally, values repetition period is approximated to state size)
+    Every generation algorithm, no mater how big the seed/state is, will begin repeating itself within a run, in some time.
+    So the longer the repetition period -- the better.
+    - processing efficient
+Of course, there's no "ideal" PRNG algorithm, each has its pros and cons.
+

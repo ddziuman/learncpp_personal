@@ -1,0 +1,46 @@
+Debugger functionality:
+
+0. Point of execution (the next statement to execute is always highlighted,
+the end of function body, returning bookmarks)
+
+1. Stepping (executing program statement by statement)
+    1.1. "Step into" (execute next statement, if function call - enter it) + pause
+    1.2. "Step over" (execute next statement, if function call - jump over it) + pause
+    1.3. "Step out" (execute the remaining function statements, return, pause)
+
+2. Stop debugging (stop debugging process at any point of time)
+
+3. Restart debugging (restart debugging whenever we accidentally skip the 
+destination statement).
+
+4*. [non-standard] Step back (rewind the previous statement state of the program
+to re-debug the program from there). Is not present in VSCode / MS Visual Studio
+Community Edition.
+Is present in VS Enterprise Edition and 'rr' debugger.
+
+5. Run to Cursor (RMB command during debug process to execute everything
+until the cursor selected statement)
+
+6. Jump to Cursor (RMB command during debug process to set next statement,
+possibly skipping any in-between execution). Supports both jumping forwards and
+backwards within a function, DOES NOT REWIND THE STATE OF THE PROGRAM in
+backwards case.
+
+6. Continue debugging (execute everything until the next explicit breakpoint).
+
+7. Start debugging (initiate a debug process, begin execution until the
+next explicit breakpoint. In VSCode, if 'stopAtEntry': true, then the debugger
+will STOP at the start of the program).
+Shortcut: F5.
+Config: 'launch.json'
+
+8. Breakpoints -- boolean flags before statements, that tell a debugger
+to stop execution and give control to the user at this point.
+If 'stopOnEntry': false in VSCode, then a debugger will only stop
+at Breakpoints.
+The "Continue" command stops only at Breakpoints.
+Breakpoints are defined once, and can be re-used every debug process.
+Breakpoints are active each time statement is being executed, not only once!
+Breakpoints support Conditions. Debugger stops at Conditional Breakpoints only
+if the implied condition is true.
+

@@ -1,0 +1,5 @@
+Compiler resolves any expression containing operators and operands like this:
+
+a) If ALL the operands are FUNDAMETAL data types, built-in operators are used (if not found -- compile error)
+
+b) Otherwise, the function overload resolution algorithm (FORA) is used (described in detail in topic 11.3)

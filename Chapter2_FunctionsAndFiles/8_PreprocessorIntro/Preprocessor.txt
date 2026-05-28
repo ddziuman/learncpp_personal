@@ -1,0 +1,8 @@
+Preprocessor is the first translation process actor, usually a separate program
+from a compiler, whose purpose is to
+- temporarily modify the source C++ source file content in some way, one by one
+- pass the temporary modified '.cpp' source file to the compiler as
+'translation unit' [which is then being compiled]
+
+The developer can control the actions of preprocessor (besides ones its doing
+automatically), via PREPROCESSOR DIRECTIVES.

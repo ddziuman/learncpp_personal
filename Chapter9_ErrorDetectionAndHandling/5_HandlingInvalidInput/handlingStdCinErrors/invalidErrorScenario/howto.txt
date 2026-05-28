@@ -1,0 +1,9 @@
+When 'std::cin' extraction fails, 'std::cin' mode changes to FAILED and any subsequent
+'std::cin' manipulation becomes impossible (>> or .ignore, etc.)
+Extraction fails, if 'std::cin' encounters non-valid character for the expected target value type or the EOF.
+To handle such extraction failures, we do the following:
+1) after extraction, define whether it was SUCCESSFUL or FAILED by 'std::cin.fail()' or 'std::cin' to boolean
+2) if failed, first perform EOF request check (OS request to block input stream). If failure caused by EOF -- exit the program.
+3) if failed by invalid input, set 'std::cin' mode to NORMAL with 'std::cin.clear()'
+3) afterwards, remove all contents from the input buffer by ignoring them ('std::cin.ignore()'),
+    similar to how they are ignored with extra input.

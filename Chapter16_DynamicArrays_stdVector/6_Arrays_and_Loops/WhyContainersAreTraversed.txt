@@ -1,0 +1,6 @@
+Traversal usually is done to perform either:
+a) calculation of some value, based on the existing elements
+b) search for an existing element/elements, based on some condition
+c) operate on each element
+d) reorder elements (usually, sort in ASC/DESC order)
+

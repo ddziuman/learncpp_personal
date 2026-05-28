@@ -1,0 +1,20 @@
+Keywords are RESERVED identifiers in language with some specific functionality
+- CANNOT be used as naming identifiers
+- 98 of keywords (C++23)
+
+<<data types>>
+    int             integral data type, an integer
+    long            integral data type, a long integer
+    bool            integral data type, logical
+
+<<memory>>
+    new
+    delete
+
+<<error handling>>
+    throw
+    catch
+
+<<main status codes>>
+    EXIT_SUCCESS
+    EXIT_FAILURE

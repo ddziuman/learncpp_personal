@@ -1,0 +1,13 @@
+1.  =       assignment operator
+2.  <<      insertion operator, 1 operator is 1 output request
+3.  >>      extraction operator, 1 operataor is 1 input request
+4.  *       multiplication operator
+5.  +       addition operator
+6.  -       subtraction operator
+7.  /       division operator
+8.  new     
+8.  delete  
+9.  throw   [error] throw operator
+10. ?:      conditional operator
+11. ::      scope resolution operator
+12. sizeof  object size operator

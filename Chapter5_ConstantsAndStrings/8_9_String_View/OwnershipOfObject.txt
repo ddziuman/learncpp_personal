@@ -1,0 +1,42 @@
+What is the relation between initializer object and object being instantiated? (allocated + initialized)
+
+std::string str1 { "Test123" };
+std::string str2 { str1 };
+
+It depends on how the instantiated object type handles initialization
+
+AN EXPENSIVE COPY-INSTANTIATION CASE:
+
+In most cases, as for 'std::string',
+a full (expensive) copy of initializer object is made, and now this instantiated
+object HAS NO RESPONSIBILITY / CONTROL over an initializer object at all.
+So, in most cases, THERE ARE NO FURTHER RELATIONSHIPS between the two objects.
+
+On the other hand, the instantiated new object HAS FULL SINGLE OWNERSHIP over its lifecycle,
+meaning it was copied, it is now separately manageable, and it has to be deleted later,
+without affecting the initializer object in any way.
+
+
+A CHEAP VIEW-INSTANTIATION CASE:
+
+In other cases, as for 'std::string_view',
+a cheap view copy of initializer object is made (maybe using 'pointers', further topic),
+meaning this instantiated view object can access, but IS FULLY DEPENDANT on initializer lifecycle,
+whilst initializer object is not.
+
+View object lifecycle doesn't affect initializer object in any way, meaning
+modifying the view object changes the object being viewed, not the initializer object itself;
+deleting the view object removes a view from the initializer, not the initializer object itself.
+Moreover, there can be N different views on the same initializer object.
+
+There are 3 critera questions of whether a full copy is needed, if all 3 are false -- copy is not needed.
+
+1. Can initializer object be destroyed while initialized objct exists?          "Yes" -- a copy is needed
+2. Can initializer object be modified while initialized object exists?          "Yes" -- a copy is needed
+3. Can initialized object unexpectedly change initializer object while exists?  "Yes" -- a copy is needed
+                                                                                "No", "No", "No" -- a copy IS NOT needed, readonly view is enough
+                                                            (future topic (?):) "No", "No", "Yes" -- a reference is needed?
+
+
+
+Keywords for future lessons, to compare things with references: readable, modifable, view (same object), a copy object

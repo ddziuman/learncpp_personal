@@ -1,0 +1,5 @@
+Call stack -- a part of program state, a list of currently active called
+functions, in last-to-first call order.
+
+* Stack is a structure which is characterized by LIFO rule: last in, first out.
+* Active function -- the function which was called, but not done yet.

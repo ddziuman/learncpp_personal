@@ -1,0 +1,5 @@
+We can use 'friend' declaration or non-member function to overload operators, as far as we already know.
+
+But there are operator overloads that REQUIRE TO BE NON-MEMBER/'FRIEND' OVERLOADS:
+    - when directly defining member operator overload is not possible (i.e., standard 'std::cin' and 'std::cout' are strongly fixed)
+    - when the leftmost operand is NOT A CLASS TYPE (i.e. "operator+(int, Cents)" cannot be a member overload, but "operator+(Cents, int) can")

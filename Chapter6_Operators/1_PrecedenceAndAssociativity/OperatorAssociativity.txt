@@ -1,0 +1,16 @@
+Operators associativity -- special priority rules that define in which order
+same-level adjacent operators are grouped with operands.
+There are 2 main sequential associativity directions:
+    L->R [light to right]
+    R->L [right to left]
+
+IMPORTANT! ASSOCIATIVITY DOESN'T DEFINE ORDER OF OPERAND EVALUATION, ONLY HOW ADJACENT SAME-LEVEL OPERATORS ARE GROUPED WITH OPERANDS
+
+The same precedence level operators always share the same associativity.
+
+Operators associativity is best defined by precedence-associativity table, which
+consists of multiple (1-17) precedence levels, each grouping 1-to-many different
+operators. Each precedence level also includes its corresponding associativity direction.
+
+For example, operator+ has 6th Precedence Level and L->R associativity.
+Therefore, 2 + 3 + 4 + 5 ==> grouped arguments as ==> ((2 + 3) + 4) + 5

@@ -1,0 +1,7 @@
+'sizeof' -- an unary operator to dynamically calculate the sizing of a
+data type / variable during runtime.
+
+The returned result is in bytes, and it depends on the machine processor
+architecure, the compiler, the OS, the compiler configurations.
+
+sizeof(void) provokes compilation error.

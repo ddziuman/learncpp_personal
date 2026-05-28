@@ -1,0 +1,12 @@
+Generic programming -- a programming paradigm that focuses more on the logic of algorithms,
+rather than specific types or type checking.
+Generic programming is applied when:
+- no need to focus on type information
+- refactoring SPECIFIC algorithms into broader, GENERIC algorithms for different data.
+- minimizing the code needed to be written/maintained (dev-effective, flexible code)
+
+There are also some trade-offs or drawbacks of generic programming:
+- program takes more time to compile        (compilation times)
+- program is bloated with generic instances (binary size)
+- debugging usually becomes nightmare       (debugging)
+

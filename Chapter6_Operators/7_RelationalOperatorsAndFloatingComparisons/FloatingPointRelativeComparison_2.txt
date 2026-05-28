@@ -1,0 +1,25 @@
+In order to avoid choosing absolute epsilon ε every time we need a floating-point comparison,
+Donald Knuth, a famous computer scientist, suggested the relative floating-point comparison algorithm.
+
+The absolute difference between numbers is still needed, so:
+diff = std::abs(a - b|).
+
+Then, we shall find which number magnitude is higher, by choosing the maximum absolute value:
+
+higherMagnitudeNumber = std::max(std::abs(a), std::abs(b)).
+
+Finally, we shall choose the relative ε which is going to be multiplied by 'higherMagnitudeNumber'.
+The Relative epsilon ε represents percentage (%) of the higher magnitude number, which bounds the absolute difference:
+
+relEps = 0.01;
+return diff <= higherMagnitudeNumber * relEps;
+
+(So, the difference between numbers, in order for them to be considered EQUAL, has to be within 1% of the bigger number).
+
+The advantages of this relative way of comparing two floating-point numbers are:
+-- we are addressing magnitude of the numbers and choosing ε accordingly
+-- '%' is much more consise than 'consider numbers within 0.0000001 equal'
+
+The drawbacks are:
+-- math breaks near 0
+-- requires knowledge of magnitudes to choose epsilon

@@ -1,0 +1,7 @@
+A member function -- a function that was declared within a class.
+A member function is called using '.' operator:
+object.function();
+
+For example, std::string::length() is member function of std::string:
+std::string test {};
+test.length();

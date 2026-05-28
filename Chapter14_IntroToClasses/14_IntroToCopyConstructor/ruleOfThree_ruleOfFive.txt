@@ -1,0 +1,11 @@
+Pre-C++11: "Rule of 3": if a class REQUIRES user-defined copy constructor, destructor or copy-assignment operator,
+then it probably requires all 3 of them. (also check out the topic 21.13 and the topic for destructors for more info on why)
+
+C++11-+: "Rule of 5": if a class REQUIRES user-defined
+a) copy-constructor
+b) destructor
+c) copy-assignment operator=
+d) move constructor
+e) move-assignment operator
+...then it probably requires all 5 of them.
+Otherwise, most likely, the program may malfunction.

@@ -1,0 +1,8 @@
+Array -- a container type that stores elements of type T CONTIGUOSLY
+[each next element is next to the previous in memory].
+[CONTIGUOUS is the stronger word for SEQUENTIAL, meaning (sequential + adjacent)]
+
+Advantages:
+- fast element access
+
+

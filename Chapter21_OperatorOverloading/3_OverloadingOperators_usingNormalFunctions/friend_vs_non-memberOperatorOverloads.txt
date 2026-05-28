@@ -1,0 +1,12 @@
+'friend' non-member operator overload:
+    - has access to class INTERNALS
+    - provides a forward declaration for operator overload
+    - might be defined within the class (OK for trivial definitions)
+
+Simple non-member operator overload:
+    - relies on existing access function (better, but DON'T CREATE THESE FUNCTIONS JUST TO SATISFY AN OPERATOR OVERLOAD)
+    - requires explicit forward declaration, next to the class type definition in the header
+    - might be defined within the header with 'inline', or put in corresponding .cpp file.
+
+Prefer just non-member operator overloads, when you already have useful access functions.
+Prefer 'friend' non-member operator overloads otherwise.

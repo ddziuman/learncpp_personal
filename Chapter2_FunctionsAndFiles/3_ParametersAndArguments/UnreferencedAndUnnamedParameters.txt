@@ -1,0 +1,7 @@
+Unreferenced parameter -- a named parameter that is not used in the function body
+- Will cause warning/error from compiler
+
+Unnamed parameter -- unreferenced parameter without a name
+- Will not cause warnings/errors
+- Has its own use-cases for backwards-compatibility of function calls,
+and some more complex ones

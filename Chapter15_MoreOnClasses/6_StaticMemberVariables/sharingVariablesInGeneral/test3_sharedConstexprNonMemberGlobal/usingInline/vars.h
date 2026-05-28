@@ -1,0 +1,1 @@
+inline constexpr int x {10}; // inline constexpr global

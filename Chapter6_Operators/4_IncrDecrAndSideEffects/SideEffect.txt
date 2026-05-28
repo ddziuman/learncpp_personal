@@ -1,0 +1,14 @@
+A "side effect" in C++ is any observable behaviour/changes that are caused by
+a given operation (i.e. increment, decrement, cout<<, cin>>) or function BESIDES
+returning a value.
+
+For example, 
+x = 1; ==> returned value is x, side effect: x is assigned to equal 1.
+std::cout << "Hello world" ==> returned value 'std::cout', side effect: "Hello world" is printed in console
+x++; ==> returned value is initial x copy before increment, side effect: x increased by 1.
+--x; ==> returned value is x after decrement, side effect: x decreased by 1.
+
+Side effects are especialy DANGEROUS, when for a given operation / function call:
+    1. Order of operand evaluation is unspecified (most of the C++ operators)
+    2. Side effects on a given operand happen and the given operand is reused in the expression (sequencing )
+Unspecified order of operand evaluation combined with side effects that affect other operands are DANGEROUS and cause UB.

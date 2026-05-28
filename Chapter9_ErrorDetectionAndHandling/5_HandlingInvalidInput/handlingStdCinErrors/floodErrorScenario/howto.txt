@@ -1,0 +1,9 @@
+If 'std::cin' considers input valid, and it is meaningful, but input buffer gets
+flooded with some extra characters, apart from '\n', then the general approach is to:
+-- define whether there are any extras in the buffer, besides '\n', using 'std::cin.eof()' and 'std::cin.peek()'
+-- use std::ignore() to ignore the remaining extras in the input buffer for the next extractions
+    (basically 'clear' the buffer from them)
+-- then either
+    a. Ask user to retry (basically 'clear' everything, including the extracted part)
+    b. Don't do anything else, continue the program
+    [if not doing anything, then checking for extras can be skipped entirely]

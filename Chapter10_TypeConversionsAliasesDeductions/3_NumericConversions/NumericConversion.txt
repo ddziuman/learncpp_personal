@@ -1,0 +1,25 @@
+Numeric conversion -- a type conversion category between numeric types that covers
+all the additional numeric conversions which are NOT PROMOTIONS.
+
+There are 5 basic types of numeric conversions that fall into this category:
+
+1. Any Integral-to-Any Integral type (short->long, unsigned long->unsigned long long, short->char,...) [excluding PROMOTIONS]
+2. Any Floating-point-to-Any Floating-point type (float->long double,...) [excluding PROMOTIONS]
+3. Any Floating-point-to-Integral type (float->int, double->unsigned int, ...)
+4. Any Integral-to-Floating-point type (int->float, short->double, ...)
+5. Any Numeric-to-Boolean type (float->bool, int->bool, short->bool,...)
+
+In contrast to numeric promotions, some numeric conversions are UNSAFE (NOT-VALUE-PRESERVING).
+Generally, in terms of safety, there are 3 subcategories for numeric conversions:
+
+1. Safe conversions, similar to promotions, that always cover full range of values and don't lose any data.
+Safe conversions RETAIN EQUAL VALUE and can be CONVERTED BACK into the same value of initial type.
+(short->long, float->long double)
+
+2. Reinterpretive conversions.
+Reinterpretive conversions may CHANGE THE VALUE, but still can be CONVERTED BACK into the previous value of initial type.
+(all equal signed/unsigned conversions)
+
+3. Lossy conversions.
+Lossy conversions are the most unsafe, they may CHANGE THE VALUE and may NOT BE CONVERTED BACK into the previous value of initial type.
+(double->float, unsigned long->short, double->int, int->bool, ...)

@@ -1,0 +1,5 @@
+Shallow copying -- a default-chosen C++ method of copying data between objects in copy constructors / copy assignment operators,
+it is basically just a memberwise copying of data.
+
+(for dynamic memory as well, just copying the pointers by address, therefore -- SHOULD NOT BE USED WHEN WORKING WITH DYNAMIC MEMORY)
+(shallow copying with raw pointers will most likely lead to having objects with dangling pointers in scope)

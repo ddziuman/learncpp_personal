@@ -1,0 +1,3 @@
+Dimension of the array -- a property that means how many indexing (layers)
+have to be used to retrieve a non-array element from it.
+[supposing that all other layers are ARRAYS]

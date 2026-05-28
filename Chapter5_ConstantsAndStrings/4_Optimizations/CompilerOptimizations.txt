@@ -1,0 +1,31 @@
+A compiler optimizes a program following the 'AS-IF' rule:
+
+AS-IF RULE: "Everything is allowed to be changed for the purpose of optimization, so long
+             the changes do not affect a program's observable behaviour"
+
+
+Compiler optimizations happen during COMPILE-TIME (before the program executable is created)
+Compiler optimizations include such techniques:
+a) Constant folding (pre-solving expressions with constant values)
+b) Constant propagation (replacing constant variables with constant values)
+c) Dead code elimination (removing unnecessary code that won't change behaviour)
+
+All of the compiler optimizations may occur and complement one another, for multiple times.
+
+They may occur more often by explicitly using 'const' keyword on variables, which
+may even get optimized out.
+
+Usually the compiler optimizations are configured in the project build configuration file,
+or simply using the compiler flags.
+Optimizations are either ENABLED (release mode) or DISABLED (debug mode).
+'Release' mode is:
+    - all optimizations included
+    - compilation time is longer
+    - runtime is smoother, faster, more effective on resources
+    - debugging is nearly impossible (variables optimized out)
+
+'Debug' mode is:
+    - nearly without any optimizations
+    - compilation time is faster
+    - runtime is less efective as it could be
+    - debugging is much easier

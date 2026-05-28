@@ -1,0 +1,6 @@
+Some compilers of C++ implement C99 feature called "Variable-length arrays", which
+refers to C-style arrays with NON-constexpr length, as a COMPILER EXTENSION.
+
+VLA are not part of C++ standard, and they are part of compiler extensions, which 
+generally had better be disabled with -pedantic-errors.
+

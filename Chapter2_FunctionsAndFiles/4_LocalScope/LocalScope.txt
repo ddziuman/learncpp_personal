@@ -1,0 +1,29 @@
+Local scope (block scope) -- a curly-braced '{}' zone,
+inside which the identifiers can be defined/accessed/used.
+
+Local variable identifiers have local scope.
+
+Identifiers that have local scope (not only for variables!) are IN SCOPE
+    from the point of their definition
+Identifiers that have local scope are OUT OF SCOPE at the end of the inner-most
+    curly braces containing the identifier
+
+<function>
+{
+    {
+        {
+            {
+                int a;
+            }
+            int b;
+        }
+        int c;
+    }
+}
+
+Temporary objects have no scope at all.
+    (this makes sense, since scope is a property of an identifier, 
+    and temporary objects have no identifier).
+
+(From future overlapping lesson):
+The local scope of caller function WILL NEVER overlap with local scope of callee

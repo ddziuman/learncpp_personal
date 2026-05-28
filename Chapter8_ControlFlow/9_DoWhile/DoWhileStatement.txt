@@ -1,0 +1,11 @@
+Do-while statement -- a type of loop statement that guarantees that at least
+one iteration of the loop is going to be executed, before the loop condition is tested.
+
+Syntax:
+do
+    <statement>
+while (<loop condition>)
+
+Do-while loops help solving logical inaccuracies when writing program logic, such as
+allowing the user to interact with the program first, and only then test some loop condition.
+This also avoids creating extra loop variables and their magic initializer values. 

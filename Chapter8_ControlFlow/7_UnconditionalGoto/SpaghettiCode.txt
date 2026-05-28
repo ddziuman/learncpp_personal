@@ -1,0 +1,13 @@
+"Spaghetti code" -- a state of code that resembles a bowl of spaghetti: all tangled, twisted, unreadable.
+Because of "spaghetti code", control flow is really hard to follow, understand, debug, and modify.
+
+Therefore, the use of such control flow statements as 'goto' is BAD PRACTICE.
+At least, conditional control flow statements are always sequential (or try to be in case of 'switch').
+On the other hand, 'goto' is often unpredictable and dangerous.
+
+Moreover, 'goto' usage -- a structural problem which is just a sign of a bad code structure.
+This is true, because almost any 'goto' could be replaced with the right 'if'/'switch'/loop structure.
+
+
+The only "real" solution 'goto' provides is to JUMP OUT OF OUTER LOOP WHILE BEING IN NESTED LOOP.
+No other control flow statement can provide such functionality.

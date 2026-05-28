@@ -1,0 +1,7 @@
+As any other function, 'main' has a caller, and 'main' is value-returning.
+
+The values returned from 'main' are status codes of the program executed, which
+are then processed by the OS. There are two status codes:
+    1. 0 / EXIT_SUCCESS -- when the program executed successfuly
+    2. non-zero / EXIT_FAILURE -- when the program has failed
+    [for maximum portability use EXIT_SUCCESS/EXIT_FAILURE]

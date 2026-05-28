@@ -1,0 +1,7 @@
+There are a couple of pitfalls regarding common types and their deduction:
+
+- arithmetic conversions with fundamentals follow the "usual arithmetic conversion" common type algorithm (previous topic)
+- it MOSTLY is aligned with comparison conversions (>,<,>=,...) on fundamentals, but I'm not sure
+- 'std::common_type_t' doesn't follow "usual arithmetic conversion" rules when finding common type.
+    It does something else, and it happens to align with arithmetic conversion rules on fundamentals.
+    'std::common_type_t' used for 3+ types is recursive, solved left->right in pairs of types.

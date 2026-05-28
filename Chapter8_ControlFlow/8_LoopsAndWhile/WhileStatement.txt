@@ -1,0 +1,13 @@
+While statement -- one of the 3 loop control flow types, the most basic one.
+
+Syntax:
+while (<loop condition>)
+    <statement>;
+
+While statement executes loop condition, and if it's true, executes the attached stateemnt.
+If block is attached, it's interpreted as block statement.
+
+After executing the statement, control flow returns to the top, to the 'while' condition and re-calculates it.
+The process repeats, until the loop condition is FALSE.
+
+Similar to 'if'-conditionals, 'while' won't even start executing attached statement, if the condition is initially FALSE.

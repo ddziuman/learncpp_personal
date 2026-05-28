@@ -1,0 +1,15 @@
+[Since C++17],
+'constexpr' keyword can also be applied to 'if' statement like this: 'if constexpr (<condition>) <true-statement>'
+
+By doing so, the compiler will REQUIRE condition to be a CONSTANT EXPRESSION (see previous lessons),
+meaning it can be evaluated in COMPILE-TIME.
+
+If compiler encounters a 'constexpr' if statement with constant expression in condition, 
+it WILL COMPLETELY EVALUATE the statement and replace it with the matching true / false statements during COMPILE-TIME.
+
+If compiler encounters a non-constexpr if statement with constant expression in condition,
+it MAY EVALUATE the statement as if it was 'if constexpr'
+
+If compiler encounters a non-constexpr if statement with non-constant expression in condition,
+it will evaluate the conditional statement entirely IN RUNTIME and these statements are going to be
+an established part of the final executable (not compiled-out as 'constexpr' ones).

@@ -1,0 +1,6 @@
+Selection sort -- one of the slow but easy sorting algorithms, that looks like that in pseudo-code:
+    1) N = 0;
+    2) while N < (length - 1) search for min value
+    3) Swap min with value[N]
+    4) Repeat steps 2-4 with N = N + 1
+

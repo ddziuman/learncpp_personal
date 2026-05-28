@@ -1,0 +1,31 @@
+Default arguments -- explicitly provided default values for arguments in functions, 
+in case these arguments are not passed in the function call.
+Basically, default arguments make arguments/parameters 'optional' for the caller.
+
+<<COMPILER PROCESSING>>
+Default arguments are part of syntax, they are not separate expressions/statements and are
+implicitly inserted in function calls by compiler during compile-time, similar to preprocessor replacing directives.
+
+<<ORDERING OF DEFAULT ARGUMENTS>>
+Default arguments must be declared in consequtive RIGHT->LEFT order, because explicitly passed
+arguments are provided in consequtive LEFT->RIGHT order.
+Default arguments should also be declared in SIGNIFICANT->LESS-SIGNIFICANT order, for developer comfort.
+
+<<USE-CASES>>
+- Default arguments are usually used when a semantically accurate value placeholder is needed, but it
+also be explicitly provided by user. For example, playDice(int sides = 6) or openLogFile() with filename="default.log", etc.
+- Default arguments is used as a means to safely add new parameters to the function, already used in multiple places
+[to not break these multiple function calls]
+
+<<WHERE TO DECLARE>>
+Default arguments, as any other thing in C++, have to be previously seen by compiler before any usage in code.
+Default arguments have to be seen ONCE, any multiple occasions of same function default arguments will cause compilation error.
+Therefore, the best places to declare them are, in priority: "in header .h" -> "in forward declaration" -> "in definition".
+
+<<FUNCTION DIFFERENTIATION AND FUNCTION CALL RESOLVE>>
+Default arguments are not part of function type signature, -- therefore, they are not affecting function differentiation.
+Default arguments still can cause ambiguous matches during function call resolve.
+Ambgiuous issues with default arguments are usually solved only by explicit arguments passed.
+
+**This ambiguousness issue can also be quirkly solved by calling functions through function pointers (further topic),
+because function pointer calls do not consider default arguments.

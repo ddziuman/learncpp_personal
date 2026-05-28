@@ -1,0 +1,12 @@
+Generic lambda expression (lambda template) -- a templated lambda expression that either
+    - uses 'auto' in the type of its parameter (C++14 and above)
+    OR
+    - provides an explicit template parameter list in the definition (C++20 and above)
+
+What is interesting, 'auto' parameters for lambdas appeared much EARLIER (C++14), then same 'auto' parameters for regular
+functions (C++20).
+What is also interesting, the template parameters data becomes part of the lambda type as lambdas are OBJECTS, not regular functions.
+Therefore, lambda templates are completly different species than function templates, and are treated differently internally.
+    [the template params of lambda actually propagate to the operator(), making it templated]
+    [the template arguments are deduced based on the lambda calls]
+

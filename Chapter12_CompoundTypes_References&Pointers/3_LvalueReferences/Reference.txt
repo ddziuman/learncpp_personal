@@ -1,0 +1,28 @@
+(In C++) Reference is an alias for an existing object/function.
+Any operation applied to the reference, is applied to the referenced object.
+(access, modifications, freeing, etc.)
+
+Reference is NOT ANOTHER OBJECT, it is just another identity to the referenced object.
+It usually doesn't get allocated like objects. A compiler might even optimize references out with the referant, if possible.
+
+There are 2 types of references (since C++11):
+- lvalue references [referece to existing lvalues, such as variables or functions] -- the most regular, pre-C++11
+- rvalue references [references to rvalues creating temporary objects, future topic, chap.22]
+
+References REQUIRE initialization at the point of definition.
+Reference initialization -- a type of initialization, used to define new references.
+Reference initialization is based on REFERENCE BINDING -- the process of connecting a reference to referenced object ("referant").
+A reference initialized with an object is BOUND to the object.
+
+A reference is initialized ONCE and cannot change its referenced object later. ("reseat")
+An attempt to re-assign the reference ends up assigning new rvalue as new value of the initially referenced object.
+
+<<SCOPE>>
+References scoping and duration follow the same rules as variables.
+
+<<LIFETIME / DURATION>>
+A reference can be destroyed before the referenced object.
+The object being referenced can be destroyed before the reference.
+When a reference is destroyed before the referent, the referent is not impacted.
+When a referant is destroyed before the reference, then DANGLING REFERENCE is left, and
+accessing it is undefined behaviour (UB).

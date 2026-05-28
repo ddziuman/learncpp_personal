@@ -1,0 +1,6 @@
+The Narrowing Conversion rules for indexing std::array are basically the same as any other and the same as
+for 'std::vector'
+
+a) If index passed is constexpr and it can be equally represented: no NC warnings/errors
+b) If index passed is non-constexpr, and aggresive NC warnings are on (-pedantic-errors; -Wsign-conversion), then
+these conversions are considered NC and would require explicit 'static_cast' casting.

@@ -1,0 +1,11 @@
+Scope resolution -- an operation of resolving an identifier FROM a given scope, which is done using '::' operator.
+
+'::' is not bound only to namespaces, it is a GENERAL scope resolution operator for any future scope topics.
+
+Syntax: [<scope>]::<identifier>.
+<scope> operand is OPTIONAL, if omitted -- <identifier> is resolved explicitly from GLOBAL scope.
+
+If '::' resolution operator is omitted ENTIERLY (simply put <identifier>), then compiler:
+    1. Tries resolving identifier from within current scope/namespace
+    2. Goes upper and upper-scope
+    3. Stops its search at global scope

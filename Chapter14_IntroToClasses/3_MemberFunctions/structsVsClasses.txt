@@ -1,0 +1,10 @@
+The creator of C++, when designing 'class' as new feature, and 'struct' as inherited feature from C,
+ultimately decided that both of these class types should have UNIFIED RULESET.
+[you can do with 'class'/'struct' everything that you can do with 'struct'/'class']
+
+Then he stated, that actual usage of 'struct' should be for AGGREGATE types
+    [more simple program-defined types: no constructors, no virtual member functions, no access modifiers]
+
+While 'class' should be for NON-AGGREGATE types, which may include any of the above and
+for general implementation of OOP principles and concepts.
+

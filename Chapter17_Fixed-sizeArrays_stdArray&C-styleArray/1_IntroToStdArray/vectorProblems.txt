@@ -1,0 +1,6 @@
+std::vector is a usual go-to solution for when we need an array, but it also has some 
+trade-offs:
+1) Generally doesn't support 'constexpr' (can't be instantiated in compile-time and used in constant expressions)
+2) Might be less performant, if we actually DON'T NEED dynamic reallocations in runtime
+
+...which can be compensated by FIXED-SIZE array container, such as 'std::array'.

@@ -1,0 +1,23 @@
+Global variables have static duration, meaning they are initialized at the beginning of the program.
+The initialization process has 2 stages: "static initialization" for those with constant expression initializers.
+                                         "dynamic initialization" for those with non-constexpr initializers
+
+The order in which static objects are initialized within 1 translation unit is top-bottom left-right, as usual.
+The order in which static objects are initialized across different translation units (aka. files) is ambiguous, BUT
+"static initialization" is ALWAYS COMPLETED before "dynamic initialization", no matter which file went first.
+
+SIOF (Static [in a sense of "duration"] Initialization Order Fiasco) -- a problem that occurs
+when initialization of global variables from 2 (or more) files depends on each other and at least 1 of them are
+initialized during the "dynamic initialization" stage.
+C++ cannot in any way guarantee the ordering of such initialization, so it becomes linker-dependent and may cause 'fiasco'.
+
+Depending on the complexity of the objects (constructors/no-constructors) and whether static objects have any 'default'
+initialization values, SIOF can either lead to unspecified behaviour (linker implementation), 
+fall back to unexpected zero-values or crash the program.
+
+
+
+SIOF does not happen at "static initialization" stage 
+
+Then, when program starts initialization stage, between 1 or 2 file, there's 50%-or-less chance for it to not break
+and complete the right order of globals initialization.

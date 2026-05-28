@@ -1,0 +1,8 @@
+Short circuit evaluation -- a compiler optimization that is applied to logical OR/AND operations to avoid
+redundant evaluations.
+
+A && B
+Short-circuiting for logical AND (&&) means: if A is false, then A && B is false, so B IS NOT EVALUATED.
+
+A || B
+Short-circuiting for logical OR (||) means: if A is true, then A || B is true, so B IS NOT EVALUATED.

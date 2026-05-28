@@ -1,0 +1,9 @@
+Programs are either INTERACTIVE or NON-INTERACTIVE.
+
+INTERACTIVE programs expect interaction with user to operate (games, music apps, most of the software).
+
+NON-INTERACTIVE programs do not require user interaction to operate. 
+Their output is usually transitioned to other programs.
+NON-INTERACTIVE programs are generally of 2 categories:
+ - tools
+ - services

@@ -1,0 +1,11 @@
+Mersenne Twister (MT) -- the best variant of standard PRNGs, based on C++20.
+MT is accessible from <random> header of standard library as
+- 'std::mt19937'    (32-bit unsigned)
+- 'std::mt19937_64' (64-bit unsigned)
+
+MT 'engine' is instantiated as any other variable.
+MT is initialized by simple value-initialization {}, expecting a singular seed object.
+MT is used to generate next random number in a sequence by using operator(), like with functions.
+
+MT state requires 2493 bytes (19937 bits): 624 32-bit integers for 'mt19937' / 312 64-bit integers for 'mt1997_64'.
+Therefore, ideally a seed must also be 2493 bytes. Such seed sequence may be provided by 'std::seed_seq' (look 'SeedGeneration').

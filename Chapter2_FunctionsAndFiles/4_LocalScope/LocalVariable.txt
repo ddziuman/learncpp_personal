@@ -1,0 +1,14 @@
+Local (function) variable -- a variable that is defined / accessible only within
+a function local scope.
+
+It is DEFINED at the point of definition
+(statement within a function local scope '{}' or function parameters).
+After this point, variable is accessible and valid, IN SCOPE
+
+It is DESTROYED at the end of the function local scope
+('}')
+After this point, variable becomes inaccessible and invalid, OUT OF SCOPE
+
+The lifetime of a local variable is the time between DEFINITION and DESTRUCTION.
+At some point of time, the object variable was pointing is also DEALLOCATED
+(the memory is freed for reuse)

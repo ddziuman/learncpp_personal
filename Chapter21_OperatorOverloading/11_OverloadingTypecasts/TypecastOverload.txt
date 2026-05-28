@@ -1,0 +1,14 @@
+What types can be converted INTO class type is defined by the CONVERTING CONSTRUCTORS (topic 14.16).
+(i.e., int -> Cents)
+
+But compiler can't convert in opposite direction: FROM the class type (destination) into the source type.
+(i.e., Cents -> int)
+For such things, typecasting operators have to be overloaded.
+
+Typecast operator overloading is done like this:
+
+<no return type> operator T() const                 [member function of the user-defined class, recommended to be 'const']
+
+st like single-parameter converting constructors should be marked as EXPLICIT, typecasts should also be marked as EXPLICIT, 
+except in cases where the type to be converted to is essentially synonymous with the destination type. (like cents<->dollars)
+

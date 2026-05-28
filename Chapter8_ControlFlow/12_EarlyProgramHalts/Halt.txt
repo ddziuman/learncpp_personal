@@ -1,0 +1,47 @@
+Halt -- a control flow statement that terminates the program early, before its natural end
+via 'return'/end of main function.
+
+The program end/termination is considered NATURAL when 'return'ed from main function or by its end.
+Any other explicit program termination using halts is considered MANUAL or FORCED.
+
+WHAT HAPPENS WHEN PROGRAM ENDS NATURALLY?
+- all 'main' locals get destroyed
+- implicit 'std::exit()' is called with status code from 'return'/ 0:
+    - static duration objects get destroyed
+    - file cleanup (if any unclosed)
+    - status code and control are given to OS
+
+There are 3 types of halts that explicitly cause program to end. All of them are from <cstdlib> header.
+1) 'std::exit(<status>)' is a NORMAL TERMINATION halt, which means it is acceptable, expected and part of our program logic,
+no matter what status code is being returned.
+NORMAL TERMINATION by explicit 'std::exit()' includes almost everything that is done during NATURAL termination, except
+from the local variables destruction. Locals are not getting cleaned up in any function from the current function stack!
+
+Example: User has entered wrong filename, and he had only 1 attempt by program logic. 
+         Now it's forcefully ended with 'std::exit()'.
+
+    Apart from the default cleanup performed by standard halts, any extra cleanup necessary can be done.
+    'std::exit' is the easy-to-go variant for such case, because it has built-in subscriber function that allows to
+    subscribe any number of cleanup functions (for ONCE) that are going to be called before any explicit exit with 'std::exit'.
+    This subscriber function is 'std::atexit(<cleanup>)'.
+    [in case there were no such subscriber function, we'd have to manually do cleanup() calls before each 'std::exit' call]
+    Extra cleanup may be:
+    - closing network connections with services / databases
+    - logging issues to the file
+    - flushing non-empty buffers to a file
+    - clearing allocated memory
+
+2) 'std::terminate()' is an EXCEPTIONAL TERMINATION halt that happens when there's an unhandled exception of a known type.
+By default, 'std::terminate' calls 'std::abort'. 
+Mostly, 'std::terminate' DOES NOT PERFORM ANY DEFAULT CLEANUP.
+'std::terminate' is usually called implicitly and is strongly used in conjunction with exceptions handling.
+'std::terminate' has subscriber function that allows setting the terminate handler function ('std::terminate_handler').
+One should prefer using 'std::terminate' with exceptions if there's a strong need of unhandled exception termination handler.
+Otherwise, direct 'std::abort' is more suitable (it'll save binary size a bit).
+
+3) 'std::abort()' is an ABNORMAL TERMINATION halt that happens when there's some unhandled, unusual runtime error,
+after which the program couldn't continue to run. 'std::abort' does NOT PERFORM ANY DEFAULT CLEANUP.
+'std::abort' is usually called implicitly, because it is abnormal.
+
+Examples: An unhandled assertion has failed and the program couldn't continue to run;
+         A division by zero occured, and the program couldn't continue to run.

@@ -1,0 +1,8 @@
+Identifier names can either be QUALIFIED or UNQUALIFIED.
+
+QUALIFIED name includes the associated scope the name has come from using
+access operators such as '::' (scope resolution), '.' (class member resolution), '->' (pointers)
+For example, "::fromGlobal"; "std::cout"; "obj.member"; "obj->end".
+
+UNQUALIFIED name doesn't include any associated scope.
+For example, "a"; "cout"; "b".

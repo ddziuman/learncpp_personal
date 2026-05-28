@@ -1,0 +1,8 @@
+In most program. languages '^' is exponentiation operator, but in C++ this is bitwise XOR.
+C++ does not include exponentiation operation in a form of operator.
+
+Instead, C++ provides a 'std::pow(num, exponent)' function from <cmath> header to do floating-point exponentiation
+Floating-point exponentiation is constrained by precision/exponent limitations, and may not work maximum-precisely for integer values.
+
+Therefore, for 'integer exponentiation', it's best to define custom function [num >=0, exponent >= 0] to obtain maximum precision
+[my take: although 'double exponentiation' may be better for integers of very high range]

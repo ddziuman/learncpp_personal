@@ -1,0 +1,6 @@
+When talking about dynamic memory allocation (DMA), it is important to have this distinction in mind about NULL POINTERS:
+
+NULL POINTER (a pointer set to 'nullptr') is just a "pointer that doesn't point to anything right now".
+NULL POINTER does not necesserily mean that "what it was pointing at got 100% deleted", 
+    it might have just switched "conceptual ownership" to other pointer or just memory leaked.
+

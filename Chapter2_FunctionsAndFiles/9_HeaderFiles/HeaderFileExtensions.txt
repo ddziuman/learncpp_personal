@@ -1,0 +1,32 @@
+There are 2 major ways of extension for Standard C++ Header Files:
+WITH '.h' extension or WITHOUT any extention.
+
+Both of these 2 ways consist of 2 sets of header files:
+1. C++-specific header files
+2. C compatibility header files
+
+Therefore, in general, there are 4 sets of header files.
+
+--C++-specific header files WITH extension '.h'-- (<xxx.h>)
+These files were used in old C++ versions (before namespaces) and identifiers 
+from these files are declared in GLOBAL namespace
+
+--C compatibility header files WITH extension '.h'-- (<stdxxx.h>)
+These files were used in old C++ versions (before namespaces) and identifiers
+from these files and mostly declared in GLOBAL namespace, but some of them
+may be also be in 'std' namespace.
+AVOID using these identifiers in new projects!
+
+--C++-specific header files WITHOUT extensions-- (<xxx>)
+These files are used in new C++ versions and identifiers from these files are
+declared in 'std' namespace
+
+--C compatibility header files WITHOUT extensions-- (<cxxx>)
+These files are used in new C++ versions and identifiers from these files are
+declared mostly in 'std' namespace, but some of them may also be declared in
+GLOBAL namespace.
+AVOID using these identifiers in new projects!
+
+
+
+User-defined header files should still be using '.h' extension.

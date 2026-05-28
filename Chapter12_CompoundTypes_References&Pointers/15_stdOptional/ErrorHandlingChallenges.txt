@@ -1,0 +1,24 @@
+There are errors in functions, that are cumbersome to handle.
+For example, 'divideByZero(int x, int y)' function has an error case, when y = 0.
+Remembering error handling strategies that were introduced eariler in Chapter 9, we could see that:
+    - halting program is DEFINITELY not applicable
+    - retrying until success is applicable, but causes unnecessary side effects
+        [why would arithmetic function for calculation -- ask something from user? modularity issues]
+    - throwing exceptions is applicable, but OVERKILL
+        [performance cost overhead for exception handling is higher then function overhead itself in this case!]
+    - return to the caller via SENTINEL VALUES is semi-applicable:
+        [there are no real exclusions to return type, so we would have to choose some rare value that wouldn't occur,
+        such as 'std::numeric_limits<int>::lowest()]
+        But still,
+        a) This result WOULD OCCUR, if function was called as 'divideByZero(std::numeric_limits<int>::lowest(), 1)
+            [semipredicate problem of the sentitel value]
+        b) The caller would have to check for 'std::numeric_limits<int>::lowest()' everywhere the function is called,
+            [which is cumbersome]
+    
+The most applicable approach here would be to:
+    - return to the caller via user-defined COMPOUND TYPE, that somehow includes the possibly evaluated value and
+      is able to tell caller whether it was successful/failed.
+      [using a pointer, or some bool+int user-defined compound type]
+
+Out of such compound types, since C++17 there's a specific standard-defined class type 'std::optional' that
+is used to implement an OPTIONAL VALUE.

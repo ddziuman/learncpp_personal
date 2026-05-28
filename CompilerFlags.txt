@@ -1,0 +1,2 @@
+-pedantic-errors -- disables compiler extensions, that might modify how ISO-standard is interpreted.
+-Wsign-conversion -- [GNU/Clang] treat warnings for narrowing converions aggresively

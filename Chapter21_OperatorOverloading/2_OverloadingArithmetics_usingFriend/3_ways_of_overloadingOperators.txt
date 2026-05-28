@@ -1,0 +1,9 @@
+There are 3 ways of overloading operators in C++:
+1) using friend operator declarations in user-defined types ("friend <return_type> operator<operator>(...);")
+    - (for some reason?)
+      this is method is more intuitive for BINARY operators.
+
+
+2) using non-member operator overload.
+
+3) using member operator overload.

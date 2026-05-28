@@ -1,0 +1,14 @@
+Global variable -- a variable defined outside of any function, at the top-level of the file in the global namespace.
+Despite such variables are considered to have 'global scope' / 'global namespace scope', their SCOPE property is actually
+limited by the FILE.
+So global variables have file scope, and when said 'global scope' it is actually meant to be file scope but shared across multiple
+files in some way.
+
+
+Variables defined within a user-defined namespace are also considered global, because such namespace is within global namespace,
+but this is BETTER, because it uniquelly holds global variables within 'safe' name space avoiding any naming collisions, but
+requiring to use namespace prefix to access these variables.
+
+Global variables may be const-qualified / constexpr as usual local variables.
+For non-const variables, their explicit initialization is OPTIONAL, in case of no initialization global variables get
+zero-initialized automatically, so there can be no garbage values in global variables. 

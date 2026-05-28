@@ -1,0 +1,11 @@
+There are some non-obvious problems while debugging, that may occur and
+can be solved as follows:
+
+1. std::cout outputs might not be visually transported to the device
+IMMEDIATELY, because of the buffer optimization [output buffering]
+
+Solution: the statement "std::cout << std::unitbuf;" at the start of the 'main'
+completely disables the output buffering. [REMOVE THIS after debugging is done]
+To automize the process and not change source code over and over, use
+#define <macro and #ifdef/#endif
+

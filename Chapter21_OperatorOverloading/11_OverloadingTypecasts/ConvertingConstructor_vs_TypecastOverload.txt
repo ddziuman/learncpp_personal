@@ -1,0 +1,26 @@
+When should I use a converting constructor vs a typecast overload?
+
+When you need to define how convert type A to type B:
+
+a) If B is a class type you can modify, prefer using a converting constructor to create B from A.
+b) Otherwise, if A is a class type you can modify, use an overloaded typecast to convert A to B.
+c) Otherwise use a non-member function to convert A to B.
+
+Avoid defining BOTH converting constructor in B from A AND typecast overload in A to B: this
+might lead to ambiguous compilation errors and unexpected results, depending on the types of initialization used.
+
+
+<<WHEN TYPECAST OVERLOAD IS USUALLY PREFERRED>>
+There are a few cases where an overloaded typecast should be used instead:
+
+a) when providing a conversion to a fundamental type (since you can’t define constructors for these types). 
+(for example, a conversion to 'bool')
+
+b) when the conversion returns a reference or const reference.
+
+c) when the target type is not modifiable, but the typecasting type IS modifiable.
+
+d) when you do not want the type being constructed to be aware of the type being converted from. 
+This can be helpful for avoiding circular dependencies. (for example, 'std::string' defines BOTH converting constructor
+to 'std::string_view' AND typecast overload std::string_view() to be converted into 'std::string_view'. Otherwise it would be
+a circular dependency)

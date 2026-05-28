@@ -1,0 +1,9 @@
+A "dangling pointer" -- a pointer, holding an address of the already deleted object.
+(similar to "dangling reference", referencing the deleted object)
+
+Dereferncing a dangling pointer produces UNDEFINED BEHAVIOUR (UB), mostly application crashes.
+Any other operation on dangling pointer address value (assignments, increments) are implementation-defined.
+
+There is no conventient way to test a pointer on whether it is DANGLING or NOT. (pointing to a valid object or deleted/invalid)
+The best approach is to AVOID DANGLING POINTERS, by
+    - explicitly assigning null value to the dangling pointers, right after they become dangling.

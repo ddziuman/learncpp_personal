@@ -1,0 +1,7 @@
+'*' dereference operator is the opposite of '&' address-of unary operator.
+
+While '&' is unary operator, expecting the object (lvalue) to produce its address,
+
+      '*' is another unary operator, expecting ADDRESS as operand (pointer value), and producing
+        the object stored by this address (lvalue).
+

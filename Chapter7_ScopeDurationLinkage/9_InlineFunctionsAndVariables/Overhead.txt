@@ -1,0 +1,6 @@
+Overhead -- all the extra actions a CPU has to do in order to facilitate, execute and cleanse a C++ function call.
+Overhead includes:
+- remembering the last execution point (bookmarking)
+- initializing/destructing function params
+- return value copying back to the caller (for value-returning functions)
+- some other implicit memory registers for function metadata (scope?)

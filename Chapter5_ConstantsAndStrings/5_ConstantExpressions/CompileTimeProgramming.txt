@@ -1,0 +1,21 @@
+Compile-time programming -- explicit usage of language (C++) constant expression
+features to mark the desired compile-time evaluated expressions.
+
+Remembering compiler's AS-IF rule, any Constant expression --> Compile-time evaluated expression,
+and compiler DO may perform optimizations, BUT:
+- not reliable from compiler to compiler
+- not reliable from version to  version
+- not reliable to detect all 100% of constant expressions
+- not reliable from platform to platform,
+- not reliable from today to tomorrow
+
+So in order to explicitly help compiler perform the compile-time evaluation, C++
+provides a set of different tools that GUARANTEE constant expressions to become
+compile-time evaluated (where it is required*) or throw a compilation error otherwise.
+
+These C++ compile-time programming features include:
+1. 'constexpr' variables
+2. 'constexpr' functions
+3. Templates
+4. static_assert
+, and all are based on constant expressions -- expressions that can be evaluated in compile-time (this definition is from C++ standard).

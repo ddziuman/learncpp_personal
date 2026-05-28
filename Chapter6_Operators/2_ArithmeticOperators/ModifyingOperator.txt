@@ -1,0 +1,8 @@
+It is known that operator resolves to some operation with the given operands to return a value.
+Apart from that, operator ALSO MAY CHANGE VALUE OF ITS LEFT OPERAND.
+
+Non-modifying operator -- a usual operator that is only returning a value of operation.
+(+,-,*,/...)
+
+Modifying operator -- an operator that besides returning a value of operation, also changes the left operand value (if possible)
+(assignments =,+=,/=, increment/decrement ++,--)

@@ -1,0 +1,14 @@
+If parameter type of a function is const lvalue reference, then it is said that
+arguments are 'passed by const (lvalue) reference'
+
+Passing by const lvalue reference should be PREFERRED over non-const reference, because it's much more
+flexible (can accept lvalues of matching type, convertable rvalues, convertable lvalues; both const and non-const), while
+non-const lvalue references require exactly matching by type, non-const arguments.
+    [When initializing parameters with arguments, 'passed by const reference', all the binding cases possible were already
+    stated in topic 12.4 -- they are identical to initializing a const reference]
+    
+    Arguments being bound to, have to EXIST before references can be initialized with them, so in the scope of the caller
+    function, REFERANTS MUST EXIST or [for const references] get created and extended in a form of temporaries.
+
+Different lvalue type conversion might be unexpected in some cases, so ensure to provide EXPLICIT CONVERSIONS beforehand, to
+be transparent and not have any unexpected ones.

@@ -1,0 +1,5 @@
+In-out parameter -- a rare case of when the function parameter is BOTH needed for
+    - its initial value for the callee
+    - to update this value for the caller
+
+In-out parameters have the same challenges/drawbacks as Out parameters.

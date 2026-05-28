@@ -1,0 +1,31 @@
+If program has user input, then it has to be handled gracefully.
+There are 3 main strategies for validating user input:
+
+1) Validate input in real-time [do not let user enter invalid input]
+    -- in case of text input, this is done by a validation function that
+       checks input updates in real time, char by char.
+       If validation SUCCED -- user continues input
+       If validation FAILS --  the char is not even shown on screen
+       
+       Unfortunately, char by char input is very LOW-LEVEL and not directly
+       supported by 'std::cin' HIGH-LEVEL buffer abstraction
+    
+2) Validate input as string [let user enter whatever he wants]
+    -- in case of text input, there's still a validation function that
+       checks input as a whole string.
+       If validation SUCCED -- the string is converted to target value type
+       If validation FAILS -- user is asked to retry input
+
+       Is usually done by regular expressions [regex] (my thought). Is universal,
+       but rather complicated and rare.
+
+3) Validate input through 'std::cin' state [let user enter breaking input, then clean]
+    -- in case of text input, the standard 'std::cin' and 'operator>>' are used to directly extract
+       the input string into the target value type by casting it.
+       If 'std::cin' state after extraction is OK, then extraction is successful
+       If 'std::cin' state after extraction is FAILED, then it gets cleaned and user is asked to retry.
+       There are also cases when extraction is OK, but input is considered invalid / half-valid.
+
+       Is the easiest approach, when input is done with standard 'std::cin'. Although, it may not
+       provide any reasoning for why extraction has failed? It also may cause some
+       unexpected errors that arise from input buffering.

@@ -1,0 +1,19 @@
+Infinite loop -- a loop, whose loop condition never becomes false, and so it never ends.
+Infinite loops are used in continuous programs (web servers, games, service web requests)
+
+Infinite loop can be either UNINTENTIONAL or INTENTIONAL.
+
+UNINTENTIONAL infinite loops make the program "hang" and not respond to user actions. It is usually provoked by
+accidently putting extra null-statement ';' after 'while' and such.
+
+INTENTIONAL infinite loops are created to provide continuous flow, and when their loop-exit condition
+cannot be fully represented in a form of a simple compile-time loop condition.
+It can be said that INTENTIONAL infinite loops have their exit-condition CHOSEN during runtime, not compile-time.
+INTENTIONAL infinite loops have one of the following exit-loop conditions:
+- a 'break' statement (get out of the current loop)
+- a 'return' statement (get out of the function)
+- an 'exit' statement (get out of program, halt execution?)
+- a 'goto' statement (unconditional jump outside of the loop)
+- an exception being thrown
+- user breaking the program in some unhandled way / force-exit through system means
+'while' loops are best-suited for INTENTIONAL infinite loops.

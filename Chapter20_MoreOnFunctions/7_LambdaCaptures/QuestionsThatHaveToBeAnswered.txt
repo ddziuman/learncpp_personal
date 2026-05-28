@@ -1,0 +1,41 @@
+// DON'T FORGET TO ASK IN TCPP CHAT ABOUT:
+//  1) why we can create function pointers of lambda expressions in the first place, if lambdas are obejcts, and
+//  therefore they should be pointed at via "pointers to objects", while function pointers are "pointers to functions".
+//  What I want to say is, lambdas are functors (callable objects), and pointers to function should point to function, not functors (in my head)
+//  What am I missing here?
+
+//  [Answer] Yes, I'm missing the fact that initializing a function pointer with lambda, just means lambda is CONVERTED
+//  to a function pointer by a specifically defined conversion overload within the standard lambda definition.
+//  This conversion returns address of a STATIC member 'invoke()', which actually contains the body of the lambda
+//  and also exactly this static 'inoke()' is called on instance's operator() call.
+//  Otherwise, if it wasn't STATIC, then conversion to function pointer wouldn't be possible (it would've been a conversion to pointer-to-member-function, which is entirely different type)  
+//  Also note, that working with pointers-to-members is very inconvenient/weird/forbidden, they are not even internally regular pointers at all.
+
+//  2) Is there such thing as pointer-to-const-function? Or is the 'constness' property only applied to objects?
+//  If there is, then is there such thing as const lambda? Or it won't make any sense because for each lambda
+//  the new type is generated anyway? (so having 'const lambdas' don't provide anything here, because we can say they are like "implicitly const")
+
+//  [Answer] No, 'constness' is only regarding object types, not function types. And yes, 'const lambda' doesn't make sense.
+
+//  3) Can I return lambda from a function and specifically capture some function parameters (basically creating a closure)?
+
+//  [Answer] Yes, look at the 'exampleOfReturningLambdaClosure.cpp' file, it is basically what happens after syntactical sugar of lambdas is removed 
+//           Will work with lambdas just like a charm, but, technically, a little different from how JS handles this
+
+//  4) What is the 'canonical' and readable way of passing lambdas to functions?
+//  I'm inclined to believe that it is the templated way (like 'const auto& fn'), I'm also aware of the
+//  function pointer way (for captureless lambdas) and the 'std::function' way.
+
+//  'std::function' might be tricky, when passing mutable lambdas (it's going to create copies, so we'd have to
+//   either wrap lambdas with 'std::ref', or we'd have to store them as 'std::function' in the first place, or we'd have to
+//   revert to using plain 'const auto& fn' way of accepting lambda arguments to avoid all this overhead.)
+//   What'd you suggest, which approach is better and why?
+//   To me, right now, it seems that the most 'type-safe' and 'readable' approach is using 'std::function' with occasional 'std::ref', but
+//   on the other hand: there's still 'type-safe' but 'un-readable' approach with less overhead of using direct lambda types
+//   via 'auto' in function params (or explicit templates, whatever). 
+//   This is going to be tough to remember each time I need
+//   to pass a lambda, of which exact type it was, especially like, in a week or in a month, seems un-maintainable.
+//   Especially for those, who just read a function accepting lambda, not writing it.
+
+
+

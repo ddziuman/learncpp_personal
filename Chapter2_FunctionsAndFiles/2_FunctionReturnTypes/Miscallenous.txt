@@ -1,0 +1,14 @@
+1. Function 'main' will implicitly return 0 if no return statement specified.
+
+2. Functions can only return one value at a time
+(can be worked around in future)
+
+3. Function author decides what is the MEANING of a function return value
+(a status code, some expression result, or no value at all)
+
+4. The essence of modular programming is the ability ("DRY"-concept)
+    to write a function, 
+    test it, 
+    ensure that it works,
+    and then know that we can reuse it as many times as we want
+    and it will continue to work

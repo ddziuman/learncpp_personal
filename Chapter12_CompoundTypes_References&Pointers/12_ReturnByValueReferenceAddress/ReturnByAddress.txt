@@ -1,0 +1,18 @@
+Function can also 'return by address', if the return type is a pointer.
+Similar to references, the copied temporary pointer in the caller will be interpreted as LVALUE.
+    [remember, copy may also be elided due to optimizations!]
+
+Pointed Objects returned by address must OUTLIVE the scope of the function returning the pointer,
+    or a DANGLING POINTER will result.
+
+Most of the rules and ways of preserving the pointed object for functions 'returning by address', are THE SAME as
+for functions 'returning by reference'.
+
+They key reason why 'return by address' is used, is for those cases, when function
+    - may return a valid object [pointer to this object]
+    - may return nothing        [pointer to null]
+For example, search-in-a-list function that may or may not find the searched element in the list passed.
+This also introduces danger: caller should expect 'nullptr' to be returned and always null-check the result.
+This functionality can be tedious, and is usually encapsulated by some type, for example 'std::optional', which is then
+passed by value.
+

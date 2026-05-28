@@ -1,0 +1,11 @@
+Between making globals/namespaces VS full static classes VS non-static instantiable classes, the usual path is this:
+
+I. pure globals/namespaces
+[not desirable, dangerous, no access controls]
+
+II. pure-static classes
+[provides data hiding, but not instantiable -- therefore might be complex when unique instances are needed]
+
+III. non-static class instance, but single and globally accessible via some namespace (static data is made non-static)
+[provides data hiding, can still instntiate for unique local contexts, which reduces implementation complexity]
+

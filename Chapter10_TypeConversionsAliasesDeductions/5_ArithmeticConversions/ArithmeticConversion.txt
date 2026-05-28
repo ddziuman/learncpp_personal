@@ -1,0 +1,13 @@
+Arithmetic conversion -- a type conversion that is done for the operator
+to be able to perform an operation, when both of the operands have different types.
+
+As an operation result, operator can only produce value of ONE TYPE, therefore
+to perform an operation both operands have to share a COMMON TYPE (otherwise the result is ambiguous).
+
+When operands differ in type and operator requires a common type, USUAL ARITHMERIC CONVERSION RULES are applied. These work for:
+- binary arithmetic operators (+, -, *, /, %)
+- binary relational operators (<,>,<=,>=,==,!=)
+- binary bitwise operators (&,^,|)
+- the conditional operator (for return-true and return-false operands)
+
+**If using an overloaded operator (future topicS), the usual arithmetic conversion rules ARE NOT APPLIED.

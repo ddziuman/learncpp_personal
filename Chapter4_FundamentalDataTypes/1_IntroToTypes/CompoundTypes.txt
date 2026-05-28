@@ -1,0 +1,7 @@
+Compound types -- more complex types, which may consist of more than one
+value OR even more than one type at once.
+
+Compound types are STRUCTURED in some way in memory, in contrary to the primitives,
+and always treated as a structure.
+
+Compound types include standard and user-defined types, whose definition is possible in C++.

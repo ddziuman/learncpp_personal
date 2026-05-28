@@ -1,0 +1,28 @@
+Comma operator ',' is the lowest-precedence operator that can be used for
+sequential execution of multiple expressions in places, where only 1 expression is expected.
+
+<expr1>,<expr2>
+',' evaluates <expr1>, then evaluates <expr2>, and returns value of <expr2>
+
+',' has L->R associtivity, so multiple commas are getting resolved like this:
+a,b,c --> (a,b),c
+
+',' has defined order of operand evaluation, so <expr1> is always evaluated before <expr2>.
+Also, the sequence of side effects is the same: side effects from <expr1> will be applied before <expr2> starts.
+
+MAN PURPOSE OF USE:
+-- subexpressions within 'for' loops
+
+
+IMPORTANT! DO NOT CONFUSE COMMA OPERATOR ',' WITH COMMA SEPARATOR ','.
+Comma separator -- a delimiting syntax, like '()' for grouping operands or ';' for statements,
+    which is used for enumeration of function params, function args, initializing vars, etc.
+
+Comma operator -- a binary operator, expecting 2 subexpressions, 
+    which has defined precedence, associativity, evaluation, sequencing rules.
+
+Example:
+
+x, y; -- comma operator for expressions x, y.
+func(x, y) -- comma separator for arguments x, y. Function call operator rules applied here
+int x {}, y {}; -- comma separator. No operators here, just an initialization statement for 2 variables.

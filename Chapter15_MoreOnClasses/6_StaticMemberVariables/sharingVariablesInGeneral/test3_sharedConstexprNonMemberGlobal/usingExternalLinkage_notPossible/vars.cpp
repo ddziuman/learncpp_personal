@@ -1,0 +1,1 @@
+extern constexpr int x {10};

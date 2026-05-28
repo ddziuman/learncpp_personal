@@ -1,0 +1,18 @@
+R-value reference -- a reference to an rvalue (a literal, a temporary object, etc.), that extends the lifetime of
+the rvalue to the lifetime of the reference (which is block-scoped). For literals, they get implicitly converted to temporary
+objects for rvalue references to bind to them.
+As lvalue references, rvalue references avoid creating any copies when (passed / returned (not recommended)) (to / from) a function
+
+Similar to lvalue references, rvalue references can be to CONST or to NON-CONST.
+Both of them are designed to BE BOUND TO RVALUES only (a literal or a temporary), lvalues are not allowed for initialization AT ALL.
+
+Syntax: <reference-type>&& <identifier> {<r-value of reference-type>};
+
+RVALUE REFERENCE TO NON-CONST allows modifying the value of the referenced rvalue, while
+RVALUE REFERENCE TO CONST does not allow modifying the rvalue.
+
+<<PURPOSE>>
+1) The main purpose and use-case of rvalue references is to DISTINGUISH which kind of value is passed as an argument
+to the function (lvalue / rvalue), and based on it -- change the behaviour due to having separate function overloads.
+
+2) As a consequence of 1), this distinguishing is useful to separate MOVE SEMANTICS from the COPY SEMANTICS. (topic 22.3)

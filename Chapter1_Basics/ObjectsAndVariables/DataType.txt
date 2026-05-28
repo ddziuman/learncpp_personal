@@ -1,0 +1,4 @@
+Data type (type) -- what kind of value the object will store after creation
+The data type of an object must be known at compile-time (so the compiler knows how much memory that object requires).
+
+(In C++): there's a way to create custom types

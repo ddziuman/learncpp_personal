@@ -1,0 +1,13 @@
+'continue' statement -- a jumping control flow statement that is used to skip
+current loop iteration without terminating the entire loop.
+
+Basically 'continue' forces execution flow to jump to the bottom of the loop.
+
+In case of for-loop, end-expression is still executing AFTER 'continue' and BEFORE next iteration.
+In case of while/do-while loop, 'continue' should be used with caution, in order to not accidentally make an infinite loop,
+skipping the loop variable modifications.
+
+'break' and 'continue' best usage in loops is to flatten loop complexity, make it less blocky/nested and more readable,
+make it use less conditional variables, based on some condition to perform these jumps.
+
+[Use 'break', 'continue' and early returns when suitable to simplify loop logic]

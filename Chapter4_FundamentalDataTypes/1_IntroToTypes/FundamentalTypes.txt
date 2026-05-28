@@ -1,0 +1,17 @@
+Fundamental types -- the most basic primitive types, such as integers,
+floating-point numbers, booleans, std::nullptr_t, chars.
+
+The key charactersitc of fundamental types is that they are UNSTRUCTURED, just
+a raw sequence of bytes of a singular type.
+
+
+
+Regarding fundamental types which are integer-like, there are 2 categories these
+types fall and there's a subtle difference between them:
+1. Standard Integer types (short, int, long, long long int, ...)
+-- these are STORED as integers and TREATED as integers
+
+2. Integral types (char, bool, ...)
+-- these are STORED as integers, but TREATED NOT COMPLETELY like integers,
+depends on the type. They may be outputted differently or treated differently
+based on circumstances.

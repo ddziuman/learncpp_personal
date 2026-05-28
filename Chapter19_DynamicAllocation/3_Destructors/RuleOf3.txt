@@ -1,0 +1,12 @@
+Rule-of-3 -- a concept that states that generally, if we have either ONE out of the THREE defined:
+- a destructor
+- a copy constructor
+- a copy-assignment operator= overload
+...then we most likely also need to define the OTHER TWO (or at least remove them via "= delete;").
+
+Destructor --> meams there's likely a dynamic memory allocated in a member pointer.
+If there's dynamic memory allocated --> then if we might have COPIES made, we might create a "shallow" copy of the pointer,
+meaning it might get DANGLING at any point of time when the original is destroyed (or vice versa)
+
+Therefore, a COPY CONSTRUCTOR should be defined --> to actually allocate new dynamic memory and not just copy the member pointer address (avoids potential dangling pointers).
+Same for COPY-ASSIGNMENT= --> we need to explicitly deallocate the previous memory and only afterwards: assign the new value to the pointer (avoids memory leaks).

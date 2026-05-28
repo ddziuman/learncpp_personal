@@ -1,0 +1,12 @@
+'[]' means short-circuited (not executed)
+
+a) (true && true) || false => true || [false] => true
+
+b) (false && [true]) || true => false || true => true
+
+c) (false && [true]) || false || true => (false || false) || true => false || true => true
+
+d) (5 > 6 || 4 > 3) && (7 > 8) => (false || 4 > 3) && (7 > 8) => (false || true) && (7 > 8) => true && (7 > 8) => true && false => false
+
+e) !(7 > 6 || 3 > 4) => !(true || [3 > 4]) => !true => false
+

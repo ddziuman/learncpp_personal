@@ -1,0 +1,31 @@
+case 1:
+including headers by name, when header files are within CWD/headers sub-folder.
+
+RESULT: preprocessor does not recursively search any SUB-folders of CWD for
+the .cpp file.
+
+case 2:
+including headers with relative path to 'headers' subfolder, when some of the 
+files are within CWD and others are withing CWD/headers subfolder:
+
+RESULT: preprocessor is looking STRICTLY in the relative path provided, those
+files which are in CWD were not found
+
+case 3:
+including headers with '-I' g++ argument (depth: 1 folder, "-I./headers")
+
+RESULT: no relative path needed, and headers are successfuly found in the
+provided include directory using just a header file name
+
+case 4:
+including headers with '-I' g++ argument (depth: -1 folder, "-I../headers").
+('-I' argument works relative to the current working directory for the running
+g++ command)
+
+RESULT: no relative path needed, and headers are successfuly found in the
+provided include directory using just a header file name
+
+case 5*: including both with '-I' g++ argument in one place, and using
+relative path in other place
+
+RESULT: TBD

@@ -1,0 +1,58 @@
+FUNCTION OVERLOAD REQUIREMENTS for it to compile:
+1) Have a differentiating factor in declaration/prototype
+2) Have overload function calls that can be RESOLVED and not ambiguous
+
+The 1 requirement is overall function signature requirements,
+for compiler + linker to DIFFERENTIATE FUNCTION DEFINITIONS.
+
+The 2 requirement is needed, for OVERLOADED function calls to be uniquely resolved (matched with the
+appropriate definition). Function resolve in calls is more cumbersome, because it also incorporates
+any argument type that can theoretically be passed in the function call.
+Needed for compiler + linker to differentiate (RESOLVE) FUNCTION CALLS.
+
+There is a specific, recursive, algorithm that compiler uses in order to resolve the function call to
+the matching function. With overloads, it may also resolve to multiple matches (which means 'ambiguousness').
+Resolve Algorithm consists of 6 recursive steps that recur if a step caused some conversion of an argument:
+
+Step 1: exact matches
+1.1. Try finding EXACT MATCH
+[foo(5) --> 'int foo(int)']
+
+1.2. Try TRIVIAL CONVERSIONS to arguments and then try finding EXACT MATCH
+
+
+Step 2: promotions
+2.   Try to numericly promote arguments
+[foo('a') --> foo(int) --> 'int foo(int)'] char -> int promotion
+
+
+Step 3: conversions
+3.   Try to numericly convert arguments [based on possibility, not data preservance which is unimportant here]
+[foo(3.12345) --> foo(int) --> 'int foo(int)'] double -> int conversion
+
+
+Step 4: user-defined conversions
+4.   Try to find a user-defined conversion for arguments
+[class X { ... }
+ foo(X) --> foo(int) --> 'int foo(int)'] X -> int conversion
+
+
+Step 5: ellipsis
+5.   Try to find function that accepts arguments as ellipsis '...', based on argument position
+[foo(3, 'a') --> foo(int, ...)]
+
+
+Step 6: no matches
+If up until this point compiler hasn't found any matches, then function call cannot be matched with any.
+[compilation error]
+
+
+In each step, starting from 2, there's a chance to find AMBIGUOUS MATCHES, based on different argument conversions. 
+    [compilation error]
+If step action is applied, algorithm recursively comes back and tries steps again (1-6) to see if an exact match is found or
+    if any further conversions are possible.
+For multiple-argument functions, arguments are stepped through in left-to-right order.
+    [left-argument conversions have PRECEDENCE over right-argument convertions]
+
+**Directly defined types have PRECEDENCE over templated types and therefore cause no ambiguous errors
+for template-VS-non-templated matches.

@@ -1,0 +1,5 @@
+'return' statement -- type of jump control statement that is used to break out of
+the function and return to the next statement after its call in the caller function.
+
+'return' statement, whenever it is used, exits a function. (loops/ifs/switch/separate statement).
+'return' statement which is not the last function statement in code is considered EARLY RETURN.

@@ -1,0 +1,6 @@
+Translation -- the entire process of preoprocessing + compiling + linking.
+There are 3 phases of translation: preprocessing, compiling and linking.
+They are divided by 7 stages:
+Phase 1: preprocessing      [stages 1-4]
+Phase 2: compiling          [stages 5-7]
+Phase 3: linking            [stages 8-9]

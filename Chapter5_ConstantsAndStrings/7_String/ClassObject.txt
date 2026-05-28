@@ -1,0 +1,3 @@
+A class object -- a non-primitive object that's created as an instance of a class.
+(1, true, 'S', -3 => primitives)
+(std::string, std::view => classes)

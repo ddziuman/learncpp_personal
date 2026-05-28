@@ -1,0 +1,23 @@
+There are 3 types of memory allocation for objects in C++:
+
+1) Static memory allocation (process) --> static storage duration (property of object):
+    - globals
+    - static locals
+* instantiated at the start of the program and freed at the end of the program, automatically!
+* for variables and arrays (std::array, c-style array), size must be known at compile-time
+* using small-but-fast STACK as memory storage (~1MB in size)
+
+2) Automatic memory allocation (process) --> automatic storage duration (property of object):
+    - non-static locals
+    - function parameters
+* memory is allocated at the block entry (initialized at the declaration), and freed after going out of the block, automatically!
+* for variables and arrays (std::array, c-style array), size must be known at compile-time 
+* using small-but-fast STACK as memory storage
+
+3) DYNAMIC MEMORY allocation (process) --> dynamic storage duration (property of object):
+    - objects, allocated in runtime at certain point of execution and freed at certain point of execution, 
+    using provided dynamic allocation tools OR at the program end.
+* it's called "dynamic", because it is actually manually controlled by the developer
+* for any container, size can be known either at compile-time or runtime (which ENABLES defining it from user/file/net input)
+* may cause memory leaks
+* using big-but-slower HEAP as memory storage (gigabytes in size)

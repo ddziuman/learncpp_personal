@@ -1,0 +1,11 @@
+A (variable) storage duration -- rules that govern how and when (variable) will be created and destroyed.
+
+Storage duration -- a compile-time thing, pre-defined in the set of compiler rules, similar to scopes which is also compile-time defined.
+Storage duration often directly corresponds to variable lifetime.
+Lifetime -- a runtime thing, an actual variable stored and accessible during program execution.
+
+Local variables have AUTOMATIC storage duration, meaning they instantly get stored in memory upon definition and
+get destroyed at the end of the block they are defined in.
+
+TAKEAWAY 1: accessibility and storage in memory are 2 different properties of a variable, but usually they are interconnected.
+TAKEAWAY 2: local variables have automatic storage duration.

@@ -1,0 +1,18 @@
+There are 3 main concepts that have to be taken into consideration when
+working with floating-point numbers, except their explicit C++ API ('float', 'double', 'long double').
+
+These concepts influence the way 
+* arithmetic works
+* rounding works
+* formatted output works
+* floats comparison works
+
+These are:
+1) Formatting
+    1.a) on the binary RAM level (technically, IEEE-754 + byte sizing for a given type)
+    1.b) on the representation level (say, what std::cout does to floats, how comparison works, etc.)
+2) Value range
+3) Precision (#-significant digits for a given type, implementation-specific,
+                the 'float' minimum is 6 significant digits after a point;
+                the 'double' minimum is 15, more often 16 significant digits
+                the 'long double' minimum is 18/33 depending on chosen IEEE format)

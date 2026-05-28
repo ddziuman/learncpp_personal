@@ -1,0 +1,12 @@
+<From basics/literals_and_operations/>
+
+Operation -- a value evaluation process, involving 0+ input operands.
+Operand -- a sub-expression/value which is used to compute a given operation as an argument.
+Operator -- a symbolic or reserved keyword used to identify and parse certain operations
+
+2 + 3
+Operation: mathematical addition
+Operator: +
+Operands: 2, 3
+
+

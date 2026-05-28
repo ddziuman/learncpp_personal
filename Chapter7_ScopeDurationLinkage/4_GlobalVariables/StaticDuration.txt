@@ -1,0 +1,9 @@
+Global variables have STATIC duration, meaning they are 'created' (instantiated) at the start of the program (before main()) and
+'destroyed' (memory freed and non-accessible) at the end of the program. (somewhat similar to c-style string literals?).
+
+Variables with static duration are sometimes prefixed as 'static variables'.
+Static duration doesn't mean variables declaration. Declaration is a compile-time requirement before any usage that is done
+BEFORE the usage. But in practice, in runtime, when program starts, then before anything else such variables are going to be created.
+
+This is why in code we are explicitly required to declare global variables (and any other identifiers) before usage, 
+despite their static duration.

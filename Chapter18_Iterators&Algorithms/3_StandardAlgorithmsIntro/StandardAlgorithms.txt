@@ -1,0 +1,25 @@
+A lot of standard algorithms that are done on containers exist in <algorithm> header.
+
+These include both MODIFYING and NON-MODIFYING operations, by container modifications.
+These can also be classified as
+- Inspectors   -- functional for viewing the data in a container (searching, counting, etc.)
+- Mutators     -- functional for modifying the data in a container (sorting, shuffling, replacing, generating, filling, etc.)
+- Facilitators -- functional for generating a singular (new) result based on the data in a container (multiplies, sorting ordering, etc.)
+
+Iterator practical usage is done:
+- explicitly (.begin(), .end() or std::begin(), std::end())
+- in custom RANGE-BASED FOR LOOPS
+- in all of the <algorithm> standard algorithms (both modifying and non-modifying)
+
+https://en.cppreference.com/w/cpp/algorithm.html
+
+Mostly, if a thing can be done using standard algorithms, such as std::for_each(), it should be
+(it might be more performant, parallelized, with lower overhead and redundancy)
+[internally modified iterators >> customly written (ranged-based) for-loops]
+Before choosing the standard algorithm, be sure that it GUARANTEES the desired performance or order of execution (if any).
+For example, such algorithms as 'std::for_each', 'std::copy', 'std::move' -- guarantee the FORWRADS SEQUENTIAL order of elements access
+
+
+
+A VIDEO TO WATCH ABOUT PRACTICAL ADVICE ON STL <algorithm>
+https://www.youtube.com/watch?v=2olsGf6JIkU

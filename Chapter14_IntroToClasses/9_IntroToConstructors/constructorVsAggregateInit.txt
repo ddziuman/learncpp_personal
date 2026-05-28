@@ -1,0 +1,11 @@
+Aggregate initialization is only possible on aggregate class types
+(that don't have data hiding, nor any defined constructors, no virtual functions).
+Aggregate initialization is intended to be simple, direct initialization of values for public members,
+no extra steps, no error-checking or value validations.
+
+Constructors are member functions that are specifically used for non-aggregate types initialization,
+while being able to 
+    1. valiate initializing values to conform class invariant
+    2. perform any extra setup beyond just initialization: opening file, logging, setting database connection, etc.
+
+For non-aggregate types with  data, compiler tries to find constructors, if no found -- compilation error. 

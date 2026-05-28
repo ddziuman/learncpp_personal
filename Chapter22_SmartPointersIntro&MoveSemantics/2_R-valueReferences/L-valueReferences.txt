@@ -1,0 +1,17 @@
+Prior to C++11: there were only "references" (referring to 'lvalue references').
+(reminder from chapter 12: 'lvalue' means an identifiable object, with a long lifetime, usually tied to a block
+(say, a variable, or a reference, or a function)).
+
+Since C++11: they were called "lvalue references", because there were also added the RVALUE REFERENCES.
+(reminder from chapter 12: 'rvalue' means a non-identifiable object that lives short by the end of the full expression it
+was created in.)
+(say, a literal, a temporary returned from function, a casted value, etc.)
+
+Lvalue references to NON-CONST can be initialized with
+- non-const lvalues of the type. (AND NOTHING ELSE)
+
+Lvalue references to CONST can be initialized with
+- non-const lvalues of the type (will be treated as if they were const)
+- const lvalues of the type
+- rvalues of the type (rvalue's lifetime is extended by the lifetime of the lvalue reference)
+

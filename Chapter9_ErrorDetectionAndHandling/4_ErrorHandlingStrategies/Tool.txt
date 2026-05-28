@@ -1,0 +1,5 @@
+Tools are non-interactive applications that are typically launched in order 
+to produce some immediate result, and then terminate after producing such a result.
+
+An example of this is Unix’s 'grep' command, which is a utility that searches text 
+for lines that match some pattern.

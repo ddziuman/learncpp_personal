@@ -1,0 +1,18 @@
+Static and automatic memory allocation types have a similar major drawback: they REQUIRE
+a compile-time known size for the variable/array and the "stack" size is very limited.
+
+Therefore, if we're strictly working with these allocations and NEED a user-defined size, we might try to
+GUESS THE RIGHT SIZE, based on some assumptions.
+
+This approach leads to more issues, such as:
+    - unused memory (allocated 30.000 elements, using only 10.000)
+    - not enough memory (allocated 30.000 elements, need 40.000 --> leads to overflow / error display)
+    - stack memory is very limited (usually 1MB), which might lead to stack overflow, which will lead to program crush
+    - all container elements automatically/statically allocated are always accessible in memory (depending on scope), 
+    but there's no direct way to
+    check on which of them were actually INITIALIZED or are active/alive at the moment.
+    This "tracking" of elements "life/death" is adding extra complexity to the data itself
+    (on the contrary: dynamically allocating std::vector forbids accessing the allocated-yet-not-initialized elements) 
+
+From the other hand, "stack" is very fast, straightforward, and it's recommended to use STACK when possible and HEAP when needed.
+

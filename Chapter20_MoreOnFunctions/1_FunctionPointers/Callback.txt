@@ -1,0 +1,13 @@
+Callback -- a function pointer as an argument to another function, in order
+to call it later (during the execution of the callee).
+
+Callbacks are very useful in terms of code re-usage, in order not to write 10 different overloads or not to add extra data params
+and manually determine which function to call at which point -- just let the caller decide what he wants at runtime!
+
+A good example of callbacks would be:
+- comparison function within a sorting function (comparison function determines whether to swap 2 values (x,y) in order)
+
+
+
+
+

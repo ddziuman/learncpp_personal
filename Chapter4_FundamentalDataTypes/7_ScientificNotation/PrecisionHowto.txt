@@ -1,0 +1,18 @@
+Based on scientificly formatted decimal value, how to determine the precision:
+
+1.  Rewrite the number, leaving only the last digit of 'significant' in tact,
+    and every other digit replaced by 0.
+
+2. Replace the digit value by 5.
+
+3. We get the precision, like +- 0(.)...5
+
+
+
+Why trailing zeros are actually precision-wise important:
+
+// 6.00410e2 --> any value 6.004095e2 inclusive to 6.004105 not inclusive
+// (грубо кажучи, математична округлювана точність до сто-тисячних +-0.00005)
+
+// 6.0041e2 --> any value 6.00405 inclusive to 6.00415 not inclusive
+// (грубо кажучи, математична округлювана точність до десяти-тисячних +-0.0005)

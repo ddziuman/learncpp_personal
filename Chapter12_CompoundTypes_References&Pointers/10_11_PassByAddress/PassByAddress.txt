@@ -1,0 +1,25 @@
+'pass by address' is 3rd "way" of arguments passing, used to initialize function pointer parameters.
+
+Function pointer parameters are defined, initialized and behave in the same way as pointer variables.
+Pointer-to-const parameters should be defined to treat argument objects pointed at like 'consts'.
+Const pointer parameters, similar to 'const' regular parameters, do not make much sense -- they are anyway going to be destroyed,
+    after function call ends and making pointer params 'const' has no outside impact.
+    [they only may serve as 'documentation' or prevention of misuse].
+Prefer using 'const' to make pointers-to-const params, otherwise it won't make much sense and bloat the readability.
+    [unless there's some specific need to make const pointer params]
+
+When initializing pointer parameters, there are 2 different POVs (point-of-views) on what's happening:
+    - arguments get 'passed by address' using '&' operator with an object     [1 pointer gets created]
+    or
+    - arguments get 'passed by value', by copying the existing pointer object [1 pointer gets created]
+    [basically, in both cases, THE SAME THING is going to happen -- pointer parameter is initialized as regular parameter]
+
+No extra object copies are created. No unnecessary pointer temporaries are usually created, compiler avoids them as possible (C++17).
+Only the pointer object gets created.
+
+
+Same as with pointer variables, pointer parameters are in risk being dangling/null.
+Functions should assume pointer arguments are going to be either to VALID OBJECT or NULL, and perform early null-checking for them.
+'assert' can also be used in dev environments as quick debugging tool, instead of a full runtime graceful workaround of null pointer
+for production environments.
+

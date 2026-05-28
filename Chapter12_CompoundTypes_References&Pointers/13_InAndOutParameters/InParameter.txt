@@ -1,0 +1,9 @@
+In parameter -- a parameter that is used ONLY for the initial value of the argument,
+and not for any outside effect in the caller.
+
+It can be said, that In parameter is not supposed to change because
+In parameter "update" won't have any outside impact.
+
+In parameters are usually passed 'by value'/'by address to const' or 'by const reference'.
+
+In parameters do not usually cause any function call side effects for the caller. 

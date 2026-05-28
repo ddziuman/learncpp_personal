@@ -1,0 +1,17 @@
+Remember "The actual size dedicated to the data types IS NOT standard-defined.
+C++ Standard only defines the MINIMUM size for a type."
+
+When writing sophisticated code, or platform-dependent code, to avoid
+such sizing inconsistency, C++ standard defines an alternate set of
+fixed-width aliases for existing types, which are always  guarenteed to
+be this width:
+
+#include <cstdint>
+std::int8_t         <usually treated as 'signed char'>
+std::uint8_t        <usually treated as 'char'>
+std::int16_t        <alias for      int             / short>
+std::uint16_t       <alias for      unsigned int    / unsigned short>
+std::int32_t        <alias for      int             / long>
+std::uint32_t       <alias for      unsigned int    / unsigned long>
+std::int64_t        <alias for      long            / long long>
+std::uint64_t       <alias for      unsinged long   / unsigned long long>

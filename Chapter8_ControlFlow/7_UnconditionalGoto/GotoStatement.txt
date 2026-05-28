@@ -1,0 +1,56 @@
+'goto' statement -- an uncoditional control flow statement that does not use any conditional expressions, 
+and instead always JUMPS to the given statement via STATEMENT LABEL, attached to it.
+
+Statement label -- a bookmarking label that is attached to the given statement in 'goto' FUNCTION SCOPE, for 'goto'
+to jump at. Statement labels can be both AHEAD of 'goto', and BEFORE 'goto' statement, but always in the same function.
+
+'goto' statenemt labels have a new type of scope -- FUNCTION SCOPE, meaning they are visible throughout the whole function,
+without requiring any forward declarations, as it is with block (local) scope and global scope.
+This particularly enables 'goto' statements to jump forward of themselves to the statement label, without forward-declaring it.
+
+There are 2 'goto' limitations:
+1. not jumping beyond the function.
+2. not jumping forward over a variable initialization (same rule as for 'switch' case labels) for variables that are still
+IN SCOPE at the jump point. Initialization requires execution, but execution is skipped in case of 'goto' forward jumping.
+(If 'goto' jumps back, it will re-initialize variables)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

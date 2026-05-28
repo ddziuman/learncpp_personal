@@ -1,0 +1,1 @@
+Value is a singular atomic piece of data, that usually has a type. (number, character, string, object, boolean, etc.)

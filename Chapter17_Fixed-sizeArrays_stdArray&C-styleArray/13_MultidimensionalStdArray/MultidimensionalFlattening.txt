@@ -1,0 +1,20 @@
+Flattening -- a process of converting a multidimensional (2+) array (or any other container that supports flattening),
+to an array of lower dimension (usually -- 1).
+
+For example: {{
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+}} -- is a 2-dimensional int std::array
+
+...and: {1, 2, 3, 4, 5, 6, 7, 8, 9} -- a 1-dimensional int std::array, flattened version of the one above
+
+The purpose of flattening arrays is to make it easier to work with them:
+1) they are LESS VERBOSE
+2) dimensions size doesn't matter anymore (only 1 dimension)
+3) easier to iterate over
+
+The perfect combo would be to have <flattened 1-dimensional array + 2d-view for cases when it is needed>
+
+
+

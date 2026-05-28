@@ -1,0 +1,17 @@
+Namespace's original purpose was NOT TO CREATE INFORMATION HIERARCHY,
+some kind of relations between identifiers.
+
+In past,
+The one and only true purpose of 'namespace' were to uniquely group identifiers together in a non-ambigous way.
+The entire 'std' namespace is not hierarchical, but it's just extended from multiple different standard files and places.
+
+Today,
+'namespace' can be used to divide responsibilities of multiple-person teams, like
+"Foosoft::FooUI::BlockA" and "Foosoft::FooBack::Connection", etc.
+
+It should also be used to separate user-written code and library-code, especialy lirary code for it to be properly embedded and
+not cause any naming collisions.
+
+High modularity of a project may partly be solved using 'namespace', in conjunction with directory structure.
+Another way of doing it would be separating app-specific and shared functionality like:
+"App::" and "Shared::".

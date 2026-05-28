@@ -1,0 +1,19 @@
+Note from myself, analyzing this Random.h:
+
+0) A single expression is needed to initialize a global object. Therefore, for complex initialization such as
+for MT, the helper function 'generate' was made to facilitate a place for multiple statements and temporary objects.
+
+1) We don't actually have to make it header-only using 'inline', it's probably done
+to make it simpler to include this in projects without taking too much effort or adding new files to linker.
+
+'inline' header-only is OK for small modules such as this, it won't drastically affect the compilation time of files using it.
+
+2) I don't like the idea of making everything publicly available (although with 'inline' there isn't really a solution for this)
+If we separate and make it a 'traditional' header + .cpp file, then
+    1. we could make things 'public', making forward declarations in header
+    2. and have 'private' helper functions and objects only in .cpp file
+
+3) Giving direct access to the MT generator may not be a good idea, as it is in theory vulnerable.
+If we separate and make it a 'traditional' header + .cpp file, then
+    - MT generator object can be made static for TU of the .cpp file
+    - MT generator object (or any other way) can be made public using a getter-only function for copy-value of MT. 

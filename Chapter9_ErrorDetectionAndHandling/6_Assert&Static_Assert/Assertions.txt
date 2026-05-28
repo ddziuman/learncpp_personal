@@ -1,0 +1,22 @@
+Assertion -- an expression that evaluates to TRUE or FALSE, and then:
+- if TRUE, does nothing
+- if FALSE, prints a descriptive message for what happened and halts the program execution.
+Failed assertion usually means there's a direct bug or unhandled error in the program, that shouldn't ever happened.
+Failed assertions are NOT RECOVERABLE (so they should never ever happen in production runtime).
+
+Implemented in C++ using 'assert' preprocessor macro from <cassert> (runtime assertions);
+                   using 'static_assert(<constant expression>)' keyword (compile-time assertions).
+Prefer compile-time 'static_assert' over 'assert' whenever possible.
+
+MAIN USAGE:
+-- as an intentional debugging marker, for descriptive error cases that
+both validate, print, and halt: all in one go.
+[assert() is always better than 'std::cout/cerr' or comments, for the [debugging + documenting] purpose]
+
+-- to assume certain preconditions for things that should never happen.
+If assertion is failing, it's programmer fault -- some bug, not-yet-implemented or unhandled error behaviour.
+
+
+-- detect errors in development environment, assertions are not for the production code, because
+they are basically debugging placeholders for behaviour that never should've happened or not implemented yet.
+

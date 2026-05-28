@@ -1,0 +1,17 @@
+There are times, when private/protected members of class types should fully remain private/protected, without
+even providing accessor functions (like readonly getters).
+[for example, due to possible misuse -- breaking class invariant.
+ 'readonly accessor1' MAY NOT BE ENOUGH to prevent misuse]
+
+But still, there may be other functions/classes that need to interact somehow with 
+such private/protected members of a class, while not being members of the given class.
+
+We need a mechanism, that allows "sharing access" to these private/protected members SELECTIVELY, on
+a case-to-case basis, to the selected functions/classes.
+
+
+Other purposes, apart from definition of 'friend':
+- making program and classes more maintainable by separating functionalities
+- having common friends for multiple classes simultaneously
+- to prefer non-member function over cluttering interface with member functions
+- if class is already complex, "friendship" might be better than having a lot of accessor functions

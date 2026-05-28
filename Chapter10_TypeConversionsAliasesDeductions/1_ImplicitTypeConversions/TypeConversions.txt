@@ -1,0 +1,15 @@
+Type conversion -- process of converting data of one type to data of
+another type, preserving the initial data value as much as possible.
+Type conversion was already mentioned in 4.12 topic.
+
+The main points are:
+- type conversion can be IMPLICIT or EXPLICIT
+    a. IMPLICIT is added automatically by the compiler when needed and possible
+    b. EXPLICIT is added by developer, using some kind of casting operator (static_cast, reinterpret_cast, etc.)
+
+- type conversion is NOT ALWAYS POSSIBLE (by conversion rules or some other limitations)
+
+- type conversion DOES NOT MODIFY initial value, it creates temporary data object of converted type based on the initial value
+
+- type conversion is performed by 14 STANDARD CONVERSION RULES which can be divided on 5 categories.
+  It is not always just the "reinterpret initial bits" thing, but a complete conversion algorithms.

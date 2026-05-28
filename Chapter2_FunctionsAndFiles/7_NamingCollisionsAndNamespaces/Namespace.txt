@@ -1,0 +1,23 @@
+Namespace is a type of scope that allows declarations and definitions of
+related and disambiguos identifiers. Any identifier within a namespace is uniquely
+distinguishable from identifiers outside of the namespace.
+
+There are 2 main characteristics of namespaces:
+1. They, as scopes, don't have any functional purpose besides grouping up
+    related identifiers unlike functional scopes, conditional scopes, etc.
+2. They ONLY support declaration and definition statements. Statements that
+    are not part of declaration or definition are NOT ALLOWED, if they aren't
+    part of a function definition
+    int x; OK
+    int y; OK
+    iny z(); OK
+    int f(int x, int y) { return x + y; } OK
+    x + y; NOT OK!
+
+In order to access identifiers within a namespace, either
+a. Scope resolution operator '::' is used
+    or
+b. Using-directive statement 'using namespace <namespace>' is used
+
+Namespaces can be nested within other namespaces. When resolving identifiers from such namespaces, each namespace is
+specified in proper order. (1::2::3...::identifier)

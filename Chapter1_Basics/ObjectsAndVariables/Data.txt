@@ -1,0 +1,3 @@
+Data - information that can be moved, processed or stored by a computer.
+
+Program statements manipulate data to do some functionality and obtain some result.

@@ -1,0 +1,17 @@
+Operand is the single input value of the operation.
+It may be a variable, a literal, etc.
+
+Operator is the action, which is done by the operation.
+Operators may be used in
+    * unary form    [require 1 operand]
+    * binary form   [require 2 operands, left and right]
+    * ternary form  [require 3 operands, the ?: operator]
+    * nullary form  [require 0 operands, the throw operator]
+"The form" classification is just the number of operands operator is given
+to perform an operation. The single operator may have both forms ('arities').
+Operators can be both 'symbolic' (+,-,*...) and 'keywords' (new,delete,...).
+
+Operation is the evaluation process of operator and its respective operands.
+Operation MAY or MAY NOT return the resulting value.
+The resulting value (even if it was produced) MAY or MAY NOT BE needed,
+because we used this operation primarily for SIDE-EFFECTS. (see Side-effect)

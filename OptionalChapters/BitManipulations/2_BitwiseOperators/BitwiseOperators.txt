@@ -1,0 +1,43 @@
+Bitwise operators -- operators that are used for object bit manipulations, such as right/left shift, NOT, AND, OR, XOR.
+
+When applying bitwise operators, the operands are INTERPRETED as sequence of bit flags, not as a number;
+and the operation is performed for each bit.
+
+It's very convenient to use bitwise operators on UNSIGNED numbers or 'std::bitset', because it keeps bit sequence simple, and
+doesn't make you always keep the signed ints 2's complement in mind.
+
+AND/OR/XOR/NOT are similar to logical ones, but are applied to each bit in a sequence.
+
+ 1100'0011 AND (&)
+ 1000'1100
+=1000'0000
+
+ 1100'0011 OR (|)
+ 1000'1100
+=1100'1111
+
+ 1100'0011 XOR (^) -- XOR operation exists as a separate operator only for bits!
+ 1000'1100
+=0100'1111
+
+ 1100'0011 NOT (~)
+ 0011'1100
+
+There are also 2 shift operators that directly change the bit sequence by 
+a) shifting it towards most significant bit (bitwise left shift <<)
+-- leading bits get truncated
+-- trailing 0's are appended (from the right)
+
+1101'0011 << 2
+0100'1100
+
+b) shifting it towards least significant bit (bitwise right shift >>)
+-- trailing bits get truncated
+-- leading 0's are appended (from the left)
+
+1101'0011 >> 2
+0011'0100
+
+
+Regular bitwise operators ARE NON-MODIFYING, meaning they have no side effect and generate a new value.
+There also bitwise assignment operators, which ARE MODIFYING, similar to arithmetic assignments (+=, -=): >>=, <<=, &=, |=, ^=.

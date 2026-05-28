@@ -1,0 +1,11 @@
+Brute-force testing -- the most straightforward, explicit, and inefficient way of testing: 
+    to test through every in-theory possible inputs of a function.
+
+Branch/logic testing -- test through every branch the execution path can take in a function,
+and assume that inputs of the same branch behave identically ("branch bucketing" of inputs).
+
+Informal testing -- test by manually comparing the actual results and behaviour 
+of a function to the required ones. (via console output, visual appeal, etc.).
+Informal testing is not reusable, because it usually gets deleted right after tests are completed.
+
+

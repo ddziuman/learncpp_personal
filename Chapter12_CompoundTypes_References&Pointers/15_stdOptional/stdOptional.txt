@@ -1,0 +1,71 @@
+[C++17]
+'std::optional<T>' -- a class template type that implements an optional value of the type T.
+'std::optional' either HAS value of T, or NOT (std::nullopt).
+
+<<INITIALIZATION>>
+Supports both convertible rvalues and lvalues for initialization.
+'{}' value-initialization or '{std::nullopt}' initializes optional that semantically "doesn't" have a value.
+
+<<TEST ON VALUE>>
+To test 'std::optional' whether it has value or not, use:
+    - boolean conversion: if (optional)
+    - function member 'has_value': if (optional.has_value())
+
+<<VALUE ACCESSING>>
+To get the value from the 'std::optional', use:
+    - *-dereference-like syntax [overloaded operator]: *optional
+    - function member 'value': optional.value()
+    - function memberr 'value_or' for value and fallback value: optional.value_or(20)
+
+If accessing 'std::optional' with "no" value, there's UB (*-syntax) or error (via function member)
+
+<<POINTER VS OPTIONAL>>
+By use cases, 'std::optional' and pointer objects seem very similar -- and they are.
+    - pointer may hold address of object or point to null.
+      'std::optional' may hold value, or not.
+
+Their difference is in semantics and when they are applied:
+    - pointer has reference semantics, it's just an object holding an address, not actual data object
+      'std::optional' has value semantics, it's object that ACTUALLY HOLDS data as member
+
+    - pointer is using standard dereference, accessing object by address (*)
+      'std::optional' is using custom dereference, accessing object directly, through some kind of data member
+
+    - when pointer is RETURNED by address, the pointer gets copied, not the actual object. Object must outlive function call.
+        [this is WHY pointers as return values are used  mostly for EXPENSIVE-TO-COPY types]
+      when 'std::optional' is RETURNED by value, the new 'std::optional' is copied, with the full copy of the data.
+        [this is WHY 'std::optional' as return values are used mostly for CHEAP-TO-COPY types]
+
+    - pointer initialization requires another pointer/address of a valid object
+      'std::optional' can be initialized both with rvalues, lvalues, and convertible types
+
+<<USAGE AS RETURN TYPE>>
+'std::optional' replaces legacy sentinel values, providing a uniform way for functions that may or may not
+return a cheap-type value.
+'std::optional' is used over other types of error handling, when it is trivial and is not required to remember the
+error codes / why error happens. Just documenting that function either returns a valid value, or not due to some reason.
+'std::optional' is mostly suitable only for cheap-types, such as primitives, views, spans, and others that are usually returned 'by value'.
+'std::optional' cannot be used in conjunction with references [there's no such thing as optional reference], but they can still use 'std::reference_wrapper' for expensive T types [although reference/pointer might be a more readable solution]
+
+Rule of thumb: - use const reference return types for when you just want to avoid an expensive copy of 100% existing object
+               - use 'std::optional' return types for when function may or may not provide a value of a cheap type
+               - use pointer-to-const return types for when you want to both avoid expensive copy and function may or may not provide a value
+
+<<USAGE AS OPTIONAL PARAMETERS>>
+Optional parameters for a function may be implemented in different ways:
+    - using default arguments as pointers to null (const T* data = nullptr)
+        This better suits for expensive-to-copy types, that may or may not yet be initialized in the caller [therefore become optional]
+        When actually passing arguments, pointers would ONLY REQUIRE/ACCEPT address of existing object (&lvalue) 
+
+    - using default arguments as 'const std::optional' (std::optional<const T> = std::nullopt)
+        This better suits for cheap-to-copy types, that may or may not be initialized in the caller [therefore become optional]
+        When actually passing arguments, 'std::optional' is adaptive and may convert both
+        - rvalues of T
+        - lvalues of T
+        - values, convertible to T (both lvalues and rvalues)
+    
+    - using function overloads
+        Just create 2+ function overloads
+        - one for the case of missing value (no parameter)
+        - one for the case of 100% existing value (pass it by const reference 'const T&')
+        This is the most elegant and safe approach, unless a gazillion of overloads needs to be created.

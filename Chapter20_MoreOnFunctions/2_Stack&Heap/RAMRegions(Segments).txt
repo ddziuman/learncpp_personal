@@ -1,0 +1,7 @@
+The memory for program is typically divided into multiple different dedicated areas, called SEGMENTS:
+- code segment ("text"/"instruction" segment), read-only
+- bss segment (uninitialized data segment) -- for 0-initialized globals and statics
+- data segment (initialized data segment)  -- for non-0-initialized globals and statics
+- the heap                                 -- for dynamically allocated objects
+- the (call) stack                         -- function params, locals, and other active function-related data
+

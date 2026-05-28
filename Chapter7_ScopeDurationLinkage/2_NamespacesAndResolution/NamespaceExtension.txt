@@ -1,0 +1,13 @@
+Namespaces are not bound to include all declarations and definitions in one go.
+Every time 'namespace <name> {}' is used, it is only for the GROUPING PURPOSE, and it can be reused
+in
+- the same file multiple times
+- different .cpp files multiple times
+- different .h header files multiple times
+, so everytime some namespace <name> is used, then it is extended with more identifiers or some inner namespaces.
+
+Therefore, in production code, header files are based on functions most often and not namespaces, because otherwise we'd have
+to declare / define all functionality of the whole namespaces in 1 file!
+
+
+It is forbidden by the C++ standard and compiler to extend 'std' namespace.

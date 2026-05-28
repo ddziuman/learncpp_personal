@@ -1,0 +1,26 @@
+Increment -- an unary operation that increases the value of its operand by 1.
+Decrement -- an unary operation that decreases the value of its operand by 1.
+
+Increment/decrement are MODIFYING operators, therefore they cause SIDE EFFECT of modifying the operand.
+Therefore Increment/Decrement are only applied to those operands whose value CAN be modified (lvalue/rvalue, further topic!).
+
+Increment/Decrement can be prefix- or postfix-.
+
+Prefix-increment (++a):
+    1. increment a by 1: a = a + 1; (side effect)
+    2. evaluate a
+
+Prefix-decrement (--a):
+    1. decrement a by 1: a = a - 1; (side effect)
+    2. evaluate a
+
+Postfix-increment (a++):
+    1. create temporary copy of 'a'
+    2. increment a by 1: a = a + 1; (side effect)
+    3. return the temporary copy
+
+Postfix-decrement (a--):
+    1. create temporary copy of 'a'
+    2. decrement a by 1: a = a - 1; (side effect)
+    3. return the temporary copy
+

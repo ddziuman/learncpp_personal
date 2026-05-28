@@ -1,0 +1,4 @@
+A User-defined conversion -- conversion that was explicitly defined by
+the developer. User-defined conversion IS NOT PART of standard conversions, known to compiler.
+
+Usually defined within classes to make their instances convertable to some fundamental types. 

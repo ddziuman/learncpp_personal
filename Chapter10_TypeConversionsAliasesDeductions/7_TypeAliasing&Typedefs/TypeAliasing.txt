@@ -1,0 +1,24 @@
+A given type can have an alias, which is defined in one of 2 ways:
+a) MODERN WAY with 'using' keyword as follows:
+"using Distance = double;" // creates a 'Distance' type alias for 'double'
+
+b) LEGACY WAY with 'typedef' keyword
+"typedef double Distance;" // creates a 'Distance' typedef alias for 'double'
+
+TYPE ALIAS PROPERTIES:
+- DO NOT DEFINE the new type (INTRODUCE NEW IDENTIFIER for existing type instead). 'typedef' may be misleading here.
+- interchangeable by syntax, different semantically (therefore -- not fully type safe)
+- resolved and replaced with the aliased type during COMPILE-TIME
+- may be templated
+[**Strong type aliases / typedefs, which actually define new types based on all properties of origin type, 
+   are not yet supported as of C++20]
+
+NAMING TYPE ALIASES:
+-- some standard type aliases from 'std' may end with '_t' or '_type' ('std::string::size_type')
+-- some standard type aliases may not ('std::string::iterator')
+-- for developer-defined type aliases, modern C++ conventions prefer capitalized names:
+('Distance', 'Load', 'Ulong', etc.)
+
+TYPE ALIASES SCOPING:
+-- works the same as variable / function IDENTIFIER: local block scope / global scope / namespace scope.
+Might also be separately included from some header specifically for type aliases.

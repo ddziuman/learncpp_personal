@@ -1,0 +1,10 @@
+Dynamic memory deallocation means the memory is RETURNED back to the OS for it to spare for any other application
+at any other point of time.
+
+operator 'delete' is not ACTUALLY deleting anything, it just marks the previously allocated memory as not used anymore ("returns to OS").
+From this point of time, (after 'delete') using this memory (dereferencing) anyway leads to UB. [the pointer becomes DANGLING]
+
+'delete'-ing a DANGLING pointer that still points to the previous memory (but already deallocated) leads to UB.
+Therefore, it is a good practice to always set DANGLING pointers to NULLPTR.
+'delete'-ing a 'nullptr' pointer does nothing.
+

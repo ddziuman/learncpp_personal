@@ -1,0 +1,7 @@
+-pedantic-errors
+
+Definition: 
+
+Use-cases:
+- to disable all the compiler-specific extensions
+- to consider all ISO C++ standard errors to be fatal, instead of simple warnings when compiling

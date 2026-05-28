@@ -1,0 +1,1 @@
+extern constexpr int x; // constexpr non-member global declaration (NOT POSSIBLE, COMPILER WOULDN'T SEE DEFINITION)

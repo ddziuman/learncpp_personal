@@ -1,0 +1,32 @@
+Copy elision -- a type of optimization that throws away the need of creating a copy,
+when 
+    * returning from a function by-value [mostly] or 
+    * initializing variable by copying [rarely].
+
+Copy elision is either MANDATORY (defined in the language standard) or OPTIONAL (may be defined as compiler quirk).
+[Since C++17],           MANDATORY copy elision includes: RVO [return value optimization].
+[Depending on compiler], OPTIONAL copy elision includes: NRVO [named RVO], initialization copy-elision.
+
+The evaluated return object of by-value-returning function is either:
+    - named, local variable (lvalue) of the return type
+    - unnamed, temporary object, as a result of conversion or directly (prvalue, subtype of rvalues)
+The return object copy elision does not depend on where or how the function is being called from the caller.
+
+RVO Explaination: 1) compiler encounters a temporary object of return type / value needed to be converted to temporary object
+                     , as a return value.
+                  2) then INSTEAD of initializing the temporary object and creating a copy from it,
+                     compiler ELIDES the copy and initializes the object directly in the CALLER function,
+                     as result of function call.
+
+NRVO Explaination: 1) compiler encounters a named lvalue (i.e., a local variable) of the return type,
+                     , as a return value.
+                   2) then INSTEAD of creating a copy in the CALLER function,
+                     compiler ELIDES the copy and the lvalue is used directly in the CALLER function,
+                     as result of function call.
+
+
+Copy elision is mostly observable and efficient, when working with compound types, such as classes.
+They are OBSERVABLE, because the whole process is open via default / copy constructors and destructors.
+They are EFFICIENT, because with fundamentals copy is cheap and fast, mostly through CPU registers, not even RVO/NRVO, while
+copying compound types is usually expensive.
+

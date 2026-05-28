@@ -1,0 +1,9 @@
+An Algorithm -- a finite consequtive number of statements that produce
+the desired result.
+
+Algorithms may have prerequisites (initial state / arguments passed).
+Algorithms have processing efficiency (constant time / linear time / square time).
+Algorithms are divided by families (sorting / searching / generative (PRNG here!) / pathing / learning / identifying, etc.)
+Algorithms are reusable (can be called multiple times, -- so usually algorithms are functions)
+Algorithms are either stateFUL or stateLESS (information is retained / dropped across multiple calls).
+Algorithms are (not) deterministic (given the same initialization steps -- they always produce the same result)

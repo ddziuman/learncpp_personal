@@ -1,0 +1,11 @@
+Control flow statement -- the core type of statements that allow changing program's
+default sequential path and branch execution.
+
+There are 6 categories of control flow statements:
+1. Conditional: if, else, swith             -- causes program to execute code only if some condition is met / not met
+2. Jumps: goto, break, continue             -- uncoditionally change the execution path program takes ("jump" at some location)
+3. Function calls: doSomethin(), return     -- bookmark current location, execution a function, then return back
+4. Loops: while, do-while, for, ranged-for  -- causes program to execute sequence of code 0+ times in a row, until some loop-breaking condition is met
+5. Halts: std::exit(), std::abort()         -- causes program to terminate uncoditionally
+6. Exceptions: try, throw, catch            -- error-handling control flow branching
+

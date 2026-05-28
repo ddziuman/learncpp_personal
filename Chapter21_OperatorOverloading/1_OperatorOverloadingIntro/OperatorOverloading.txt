@@ -1,0 +1,5 @@
+Operators (in C++) are implemented as functions.
+There's a set of supported standard-defined built-in operator functions for each standard fundamental and compound type.
+
+Operator overloading -- a custom function overloading applied to overload existing operator functions
+to work with user-defined types (typically/recommended: only the program-defined subset).

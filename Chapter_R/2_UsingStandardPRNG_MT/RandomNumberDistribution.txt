@@ -1,0 +1,17 @@
+RND (random number distribution) -- the process of converting generated numbers from PRNGs to
+the actual desired number range.
+
+PRNGs are usually based on bits, so they always generate in a complete bit range, for example
+between 0 and ~4 billion.
+
+Actual desired number range may be simpler. Like a dice (1-6), a card (A,2-10,J,Q,K), etc.
+The solution is to distribute randomly generated numbers among the desired ones, in a preferable way.
+The most commonly used way is -- "normal"/uniform statistical distribution, with near to equal probability
+for each desired number to occur, no matter how many generated numbers there are.
+
+"normal" distribution is already implemented in <random>, accessible as 'std::uniform_int_distribution' (for ints) or
+'std::uniform_real_distribution' (for doubles).
+Then it is called via operator(), passing the standard PRNG function as an argument.
+
+[I suppose it is implemented via "bucketing", simply divide the generated range by desired range -- get N buckets,
+ then equally distribute generated numbers by N buckets. A 'bucket' may be some grouping data structure or conditional]

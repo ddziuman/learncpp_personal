@@ -1,0 +1,20 @@
+Numeric promotion -- a type conversion category from the certain narrower integral/floating-point types
+to the certain wider integral/floating-point types, when it is EFFICIENT.
+
+Numeric promotions are either:
+- integral (short->int, unsigned short->int, bool->int, char16_t->int, ...)
+- or floating-point (float->double)
+
+All numeric promotions are VALUE-PRESERVING/SAFE, but NOT SIGNEDNESS-PRESERVING, which means:
+-- any value from narrower type can identically be represented as the same value of target wider type
+-- unsigned narrower types will prioritize conversion to 'int' (if possible), and if not possible -- to 'unsigned int'.
+(so values may sometimes acquire 'sign')
+
+Narrower-to-Wider conversion is considered a PROMOTION only for those cases when
+target conversion type is more EFFICIENT in the target CPU architecture.
+(mostly, 'int' / 'unsigned int' 4 bytes is considered the most EFFICIENT in processing by modern CPU architectures)
+
+This means, that 'short->long' or 'char->short' are generally (on most architectures) 
+ NOT NUMERIC PROMOTIONS, but rather -- numeric conversions!.
+In ambiguous situations, when compiler has to choose between a numeric conversion and numeric promotion, it'll PRIORITIZE PROMOTION,
+because it's much more efficient [for example, choosing overloaded function]

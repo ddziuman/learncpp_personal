@@ -1,0 +1,16 @@
+Since C++11, there 'move semantics' is now distinguishable from 'copy semantics', due to having RVALUE REFERENCES.
+
+Therefore, there was added a 'move constructor' member function of class type, whose sole purpose is to
+MOVE OWNERSHIP FROM the REFERENCED OBJECT of the RVALUE REFERENCE argument to the target constructing lvalue of class type T.
+Basically, this is a special case constructor for those constructions, which base on rvalues.
+
+(example: T resource {generateResource()});  -- a move constructor (T(T&& temp) noexcept) shall be called (if any - otherwise fallback to copy semantics)
+(notice the parameter: RVALUE REFERENCE TO NON-CONST, instead of LVALUE REFERENCE TO CONST as in 'copy constructor')
+(notice: move constructor should be noexcept -- further topic 27.9)
+
+This avoids doing:
+- unnecessary deep copying / multiple redundant dynamic memory allocations.
+
+...when we can just move ownership from the short-living temporary object into the target 'resource' which is being constructed.
+
+'Move semantics' is generally faster than 'Copy semantics', because no new memory gets allocated.

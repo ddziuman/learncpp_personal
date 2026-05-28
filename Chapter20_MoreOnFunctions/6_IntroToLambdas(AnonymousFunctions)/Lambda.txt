@@ -1,0 +1,23 @@
+Lambda expression (or just "lambda"/"closure") -- an ANONYMOUS special type of object ("callable function object" (functor)) that is
+defined inside another function, and is able to capture variables in scope. (implements a CLOSURE).
+
+(has no identifier, but still may be called or passed as argument to another function, similar to function pointers).
+
+Lambdas
+    - avoid namespace pollutions
+    - are defined as close to first use as possible
+    - only used certain number of times in some context -- and thrown away?
+
+The syntax for lambdas is a bit 'complex':
+[<captures>] (<param_list>) -> <return_type> {
+    <statements...>;
+}
+    1) [<captures>]: lambda captures (further topic 20.7), MANDATORY, but can be empty
+    2) (<param_list>): parameter list, optional if there's no <return_type>
+    3) -> <return_type>: trailing return type, optional (can be deduced as if it is 'auto')
+    4) {<statements...>;}: body of the lambda, MANDATORY, but can be empty
+    Also notice, that <identifier> is completely missing in lambda expression definition - they are anonymous.
+
+Therefore, the most trivial form of lambda expression is: [] {};
+
+Lambdas are the good choice for trivial, close-to-use, one-off functions that need to be passed to other functions.

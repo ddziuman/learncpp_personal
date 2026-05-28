@@ -1,0 +1,4 @@
+Procedural programming concepts: procedure/behaviour, object/data (separated), property.
+
+It can be said, that OOP builds upon those concepts, introduced by procedural programming, "broadens" them.
+Object-oriented programming concepts: object/data + behaviour (whole), abstraction, encapsulation, inheritance, polymorphism. 

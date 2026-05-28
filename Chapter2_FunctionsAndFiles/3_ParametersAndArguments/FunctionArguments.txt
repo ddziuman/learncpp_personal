@@ -1,0 +1,10 @@
+Function argument is the value passed to the corresponding function parameter
+when the call is made. Function argument is basically an expression.
+
+The copy-initilization process is used to initialize parameter variables
+with the copies of values of the function arguments, one by one.
+Process is also called "passing by value" and the parameters being initilized
+in such way -- "value parameters".
+
+Передача за значенням / копіювання / copy-initialization == по суті одне є те саме,
+лише pass by value - це підвид 'copy-initialization' саме для передачі копій між функціями.

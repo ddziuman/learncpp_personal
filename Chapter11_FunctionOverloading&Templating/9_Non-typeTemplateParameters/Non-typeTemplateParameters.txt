@@ -1,0 +1,37 @@
+Remember that, there are 3 kinds of template parameters:
+1) "Type" template parameters (declared with 'typename' or 'class')
+2) "Non-type" template paramters;
+3) "Template" template parameters.
+
+Non-type template parameters are fixed-type 'constexpr' values that are used to
+generate differentiated function instances (based on these values and the template).
+
+As non-type template paramters are 'constexpr', they are KNOWN AT COMPILE-TIME.
+A non-type template parameter may be:
+- ingeral type (3, 4, 5)
+- enumeration type
+- std::nullptr_t
+- floating-point (C++20)
+- pointer or reference (object)
+- pointer or reference (function/member function)
+- literal class type (C++20)
+[only CONSTEXPR ones!]
+Example: 'std::bitset<8>' --> '8' is a constexpr int non-type template parameter.
+
+<<USE CASES>>
+It can be said, that [non-type template parameters === 'constexpr' function parameters], because
+directly passed arguments can only be initialized during runtime as regular parameters.
+So non-type template parameters are good means for CREATING FUNCTIONS WITH ACCEPTED CONSTEXPR VALUES from caller,
+even though in a form of non-type template arguments.
+- regular functions that need constexpr values from outside
+- constexpr functions that need constexpr values from outside
+- consteval functions that need constexpr values from outside
+- pre-known sizing constraints (like 'std::bitset')
+- in conjunction with 'static_assert', to replace runtime assertions of compile-time values, issued by the developer.
+
+
+
+<<DRAWBACKS>>
+As with any generic programming tool, especialy with non-type template params,
+- compilation types grow largely [a lot of functions might get instantiated]
+- program final binary size grows

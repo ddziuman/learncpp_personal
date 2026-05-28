@@ -1,0 +1,12 @@
+As 'struct' is intended to be for aggregate types, there's no need to use other access levels apart from
+the default 'public:'.
+'structs' should generally be preferred, when:
+    - there's a simple collection of data (no class invariants, no need to restrict access)
+    - aggregate initialization is sufficient
+    - no extra setup and cleanup needs upon initialization
+    
+'class' should be preferred in all the other cases.
+
+As 'class' is intended for more complex, non-aggregate types, usually with class invariants, 
+then class data members are usually made 'private:'/'protected:' and (most of the) member functions 
+are made 'public:', as functions can LIMIT on how exactly data members can be treated by the public environment.

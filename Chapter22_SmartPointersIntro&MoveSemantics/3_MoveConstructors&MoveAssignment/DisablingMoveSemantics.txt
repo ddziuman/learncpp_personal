@@ -1,0 +1,8 @@
+While deleting only the move constructor and move assignment may seem like a good idea 
+if you want an ONLY COPYABLE but NOT MOVABLE object, 
+this has the unfortunate consequence of making the class not returnable by value in cases where mandatory copy elision 
+does not apply (for example, the NRVO case). 
+
+This happens because a deleted move constructor is still a declared function, 
+and thus is eligible for overload resolution. 
+And return by value will favor a deleted move constructor over a non-deleted copy constructor.

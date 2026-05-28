@@ -1,0 +1,53 @@
+DEFINITION:
+
+Conditional operator '?:' -- the only ternary operator in C++ that requires 3 operands:
+1 conditional operand, 1 condition-true operand and 1 condition-false operand.
+Form:
+
+<conditional expression> ? <expression1> : <expression2>
+If <conditional expression> is true, <expression1> is evaluated and its value is returned.
+If <conditional expression> is false, <expression2> is evaluated and its value is returned.
+
+Replaces the need to create simple yet clunky if statements:
+
+int max {};
+if (<conditional expression>)
+    max = <expression1>;
+else
+    max = <expression2>;
+
+...same as max = <conditional> ? <expr1> : <expr2>;
+Also, there cannot be any 'if' statement that replaces '?:' used in 'constexpr' variable initializations (look examples)
+
+
+PRECEDENCE/ASSOCIATIVITY/OPERAND EVAL. ORDER/SEQUENCING
+
+'?:' has the pre-lowest 16th Precedence Level, and L->R associativity.
+This means that, for example:
+std::cout << 1 ? 3 : 4 is going to be grouped as (std::cout << 1) ? 3 : 4, and NOT std::cout << (1 ? 3 : 4)
+Because of such a low precedence, it is RECOMMENDED put the whole conditional operation in parentheses (), grouping the arguments manually:
+std::cout << (1 ? 3 : 4);
+For stylish readibility of this operator, it is also RECOMMENDED to put the conditional operand in () too, when it is compound:
+std::cout << ((1 < 2) ? 3 : 4);
+
+'?:' also DOES DEFINE order of +operand evaluation as L->R, 
+which also means that side effects of conditional operand 
+are going to be applied for the one of the following operands of '?:' in the same L->R order.
+
+OPERAND REQUIREMENTS:
+If a given '?:' operation has <conditional>, <expr1> and <expr2> operands, then
+    a) <expr1> and <expr2> expression value types have to match
+    OR
+    b) <expr1> and <expr2> can be converted by compiler to match the same value type (implicit conversions)
+If there's no clear way to match types of <expr1> and <expr2>, compilation error is thrown.
+Errors can be avoided by explicitly casting expression values to a matching type, using any desired conversion means.
+(casts, 'std::' functions, c-style, temp objects init, etc.)
+
+
+BEST USE CASES FOR '?:'
+
+- initializing with one of two values
+- assigning one of two values
+- passing one of two values to a function
+- returning one of two values from a function
+- printing one of two values

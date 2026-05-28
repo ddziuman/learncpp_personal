@@ -1,0 +1,9 @@
+Type aliases have a lot of use-cases in modern C++:
+
+1. To make platform-independent types to hide platform specific details -- this is how fixed-sized fundamental types work
+
+2. To make complex types easier to read
+
+3. To add semantic meaning to a value -- especialy for function return types
+
+4. To make easy-modifiable (maintainable) types -- modified alias in 1 place == modified common type in the whole program

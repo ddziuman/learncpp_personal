@@ -1,0 +1,3 @@
+Explicit type conversion -- a type conversion that was explicitly requested by
+the developer, using one of the TYPE CASTING OPERATORS ('static_cast', 'reinterpret_cast', etc.).
+

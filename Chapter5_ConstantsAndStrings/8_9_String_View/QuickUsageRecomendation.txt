@@ -1,0 +1,53 @@
+VARIABLES:
+
+String is going to be modified?                                                        -- use 'std::string'
+
+String comes from the user?                                                            -- use 'std::string'
+
+Need to store a 'std::string' return value from a function                             -- use 'std::string' (move semantics, further topic)
+
+Need read-only access to existing string that is guaranteed to stay in tact            -- use 'std::string_view'
+
+Need an identified string constant, say for the C-style string literal                 -- use 'std::string_view'
+
+Need to store a C-style string return value from a function                            -- use 'std::string_view'
+
+
+FUNCTION PARAMETERS:
+
+Need to modify the given string parameter within a function, but don't want
+to affect the argument                                                                 -- use 'std::string'
+
+You are using C++14- and cannot/don't know how to use references yet                   -- use 'std::string'
+
+The function only truly needs a read-only string                                       -- use 'std::string_view'
+
+The function expects strings to be non-null terminating                                -- use 'std::string_view'
+
+        [further topics::]
+[You are using C++14- and the function only truly needs a read-only string              -- use const lvalue reference (const std::string&)
+
+Function body requires sub-function calls that require const null-terminated strings   -- use const lvalue reference (const std::string&)
+
+std::string is used as an out-parameter (further topic)                                -- use non-const lvalue reference (std::string&)
+
+Function body requires sub-function calls that require non-const c-style or lvalue ref -- use non-const lvalue reference (std::string&)]
+
+
+RETURN TYPES
+
+The return value is std::string?                                                       -- use 'std::string' (otherwise -- dangling view)
+
+The return value is C-style string literal or another std::string_view,
+initialized with a C-style string literal                                              -- use 'std::string_view'
+
+        [[further topics::]]
+[A function is an accessor for std::string_view member                                 -- use 'std::string_view'
+ 
+The return value is std::string&                                                       -- use 'std::string&'
+
+The return value is 'const std::string&' function parameter                            -- use 'const std::string&'
+
+A function is an accessor for 'std::string' or 'const std::string' member              -- use 'const std::string&'
+
+The return value is a static or global 'const std::string'                             -- use 'const std::string&]

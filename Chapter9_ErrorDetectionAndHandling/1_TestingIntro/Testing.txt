@@ -1,0 +1,15 @@
+Software testing -- a process of determining whether the software is working as INTENDED.
+'AS INTENDED' means produces correct results, outputs right, handles errors gracefuly, etc.
+'AS INTENDED' is usually defined by written requirements.
+
+WHAT TO TEST:
+- self-enclosed parts of functionality ("units"), such as functions or classes => unit testing
+- integrity of units (built-in "units", their influence on others)             => integration testing
+- program as a whole
+- etc.
+
+WHEN TO BEGIN TESTING:
+- when function/class becomes non-trivial
+- when there's non-linear logic (conditionals, loops, switch)
+- when function/class is highly modifiable
+- etc.

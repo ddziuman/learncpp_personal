@@ -1,0 +1,9 @@
+Special identifiers are similar to keywords, they have some specific funtionality, but
+- CAN be used as naming identifiers
+- only apply their specific functionality in certain context
+- 4 special identifiers (C++23)
+
+override
+final
+import
+module

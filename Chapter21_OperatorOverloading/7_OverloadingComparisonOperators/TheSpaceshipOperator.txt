@@ -1,0 +1,3 @@
+The spaceship operator (operator<=>) -- the new operator in C++20, that is added to greatly reduce
+redundancy of defining all comparison operators, to the point when we only need to actually define 1-2 of them at most.
+

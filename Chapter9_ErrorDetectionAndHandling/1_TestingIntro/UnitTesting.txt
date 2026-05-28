@@ -1,0 +1,12 @@
+Unit testing -- testing on the singular enclosed functionality unit (such as function/class).
+The most common way of testing on the DEVELOPER level.
+
+Unit test is usually represented in a form of a 'test' function that:
+- is matched with a unit (1-1 relation to a function/class)
+- is reusable (doesn't require manual rewrite to test)
+- is automatic (asserts things automatically, otherwise -- fail and abort)
+- is modifiable (can adapt tests to the changes made to the unit)
+
+Unit testing module is usually separated from the main program and runs separately, ideally by some testing FRAMEWORK.
+
+

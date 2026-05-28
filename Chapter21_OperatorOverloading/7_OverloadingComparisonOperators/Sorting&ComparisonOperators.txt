@@ -1,0 +1,16 @@
+There are at most 6 different comparison/equality operators:
+    - operator== (equality)
+    - operator!= (inequality)
+    - operator< (less-than)
+    - operator<= (less-than-or-equal)
+    - operator> (greater-than)
+    - operator>= (greater-than-or-equal)
+[all the rest of them can be defined, deriving from the two: operator==, operator< [or any other one in the group instead of <]]
+
+Some standard containers REQUIRE element type to support comparison operator overloads, such as 'operator<', in order to
+be able to use Sort API.
+
+Therefore, we should overload operator>/operator</operator>=/operator<=, when:
+    - we need to store elements in a standard container and (possibly) sort it
+    - we need comparison semantically (i.e. Cents can semantically be compared, but Car cannot be intuitively compared)
+

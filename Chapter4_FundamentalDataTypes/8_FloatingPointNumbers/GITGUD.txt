@@ -1,0 +1,89 @@
+How the negative number values are represented:
+a. 2's Complement (used for signed integers)
+b. Signed Magnitude
+c. Biased Representation (used for floating-point numbers) (https://youtu.be/e_J9lXnU_vs?t=228)
+
+
+Scientific notation of a given real number in a given radix base.
+https://www.learncpp.com/cpp-tutorial/introduction-to-scientific-notation/
+https://youtu.be/zVM8NKXsboA?t=391
+
+
+IEEE 754 standard of floating-point numbers implementation,
+especialy the
+a. 4-byte single-precision format (float)
+b. 8-byte double-precision format (double)
+c. extended-precision format (long double)
+d. 16-byte quadruple-precision format (long double)
+https://www.youtube.com/watch?v=e_J9lXnU_vs
+https://www.learncpp.com/cpp-tutorial/floating-point-numbers/
+
+
+
+
+This topic is hard, and its hardness is dictated by the whole pack of pre-requisites that are implicitly expected to be known at this point, not to blame.
+
+I've been heading through C++ tutorial lesson by lesson, until I stopped here, where I felt like a bunch of random numbers, exponents, some weird unintuitive roundings and std::cout bs happening, like I was unaware why things happening, despite reading authors notes.
+
+I had some previous experience with computer logic in my university years, but as for now this vague knowledge faded away, so I had to figure out what is going on. And I did it, so I want to share with you guys what the author expects you to know at this point, of course if you are not blinded by this abstraction level of C++ and want to really put your hands dirty in bits and bytes of floating-point numbers:
+
+1) You need to be aware of numeric systems, like binary (base of 2), decimal (base of 10), n-base (base of n). Like, to be able to transform values from one into another, both integer and fractional parts of a number. You need to be aware what is a 'radix point' in a number.
+
+2) Imagine a way, you would store a fractional number if there were no scientific notations. Prominently (or not), you'll come up with what a "fixed-point number" is and see its range/precision limitations. Look this topic up, but not for long, just to get the idea of why "floating-point numbers" are mostly used.
+
+3) Get yourself aware with a scientific notation beforehand (this was a previous lesson, it was good, so nothing to add there). Just be sure that you got that fact that ANY number from within ANY radix-base can be represented in scientific notation. Try representing something like 110101.01110111111100001 in binary scientific notation, do you know the algorithm well enough?
+
+You need to understand, why in binary scientific notation, there's always '1.' in the beginning, and that's why this digit/bit  doesn't need to be stored in memory.
+
+4) Imagine you have 8 bits, and you need to represent both (+) and (-) values as even as possible, without dedicating a whole first bit for the sign?
+
+Get yourself aware of how the signed numbers are represented in computers, using the "Biased representation" form, and why it is THE BEST choice for floating-point number's exponent part (you'll look into exponent later, for now just get what a biased negative number representation is).
+
+5) At this point, you are finally ready to look into another way of storing fractional numbers which is using "floating-point number" format from IEEE.
+
+Basically, it is Scientific notation + Sizing constraints + All in binary form.
+Now you need to iterate through each component of a "floating-point number", including sign, exponent, mantissa (significand).
+
+You need to understand that "exponent" is represented in biased signed integer representation format (which you are already aware of, and its 'continuity' benefit). You need to get that "exponent" is what practically defines the range for the "floating-point number" and "significand"/mantissa is what practically defines the possible precision for the "floating-point number".
+Take into account, that the 000...000 exponent and 111...111 exponent are reserved for special values and narrow our exponent range by 2 [both sides by 1].
+
+You need to be able to encode (decimal->binary) and decode (binary->decimal) the exponent, using bias formula: e_decimal = e_binary - Bias and e_binary = e_decimal + Bias, which you already should know.
+
+You need to understand that "mantissa" stores a fractional part of the number, omitting the always-repeating '1.' in the beginning, which is NOT significant digit when talking about this format (remember binary scientific notation).
+You need to know how the limit of 23-bit (or more) binary precision is translated into 7-bit (or more) decimal precision (remember the first point).
+
+You need to get, why when comparing two floating-point numbers, you first compare them by sign (+) / (-), then if they are same you compare them by exponent (practically, why the difference between the resulting floating point position can already tell which number is bigger), then if they are same you compare them by mantissa (the usual difference between the resulting fractional parts).
+
+6) Finally, you'll now get where the magic decimal numbers came from:
+Try to build a floating-point number range given, say, 32-bits at your disposal and some random "floating-point number" allocated in it. You need to go from binary to decimal range, which are just different numeric systems.
+
+Range has the greatest possible number and the lowest possible number.
+So, there has to be a sign, but we'll work with the absolute values, because we actually have 2 ranges here: one for the positive numbers and one for the negative numbers, which are going to be symmetrical.
+
+The lowest absolute number = The lowest exponent, in our case (1 - 127 = -126) and the lowest possible mantissa value, which is 000...000<23 bits>.
+
+The greatest number = The greatest exponent, in our case (254 - 127 = +127) and the greatest mantissa value, which is 111...111<23 bits>.
+
+Now we just left to convert the numbers we have in binary into decimals:
+lowest: 1.111...111<23 bits> * 2^(127) = <approx.> 3.4 * 10^38.
+greatest: 1.000...000<23 bits> * 2^(-126) = <approx.> 1.1 * 10^(-38).
+Despite I write <approx.> they are actually pretty well defined, just very long.
+Hurray! [-3.4 * 10^38 to -1.1 * 10^(-38) || 1.1 * 10^(-38) to 3.4 * 10^38]
+
+The same exact process can be done to 'double' double-precision floating-point numbers.
+
+7) You think this is the end? Oh, nonono. We haven't yet seen how exactly C++ is handling floating-point numbers implementation.
+a) how to compare floating-point numbers properly
+b) how to use properly use floating-point numbers in arithmetics/calculations
+b) the mantissa rounding due to overflowing
+c) std::cout and its std::setprecision() which works differently depending on whether std::fixed or std::scientific or anything else is set. I'd just add they 'by default', std::setprecision() counts for the DECIMAL output precision and takes into count both integer and fractional part.
+Thankfully, these topics are covered just enough in this lesson, idk whether there's going to be another lesson on the topic of floating-point numbers which will broaden some of these pitfalls, but I strongly recommend digging into these things with floating-point numbers as they are going to be a HUGE part of your overall programming work process. 
+
+
+(comment from https://www.learncpp.com/cpp-tutorial/floating-point-numbers/#comment-616020)
+
+To finally hyper-assess my knowledge of this topic, I should probably
+implement an IEEE-754 number calculator, like the
+https://www.h-schmidt.net/FloatConverter/IEEE754.html
+is, but with no precision error like it has for some reason in mantissa part
+for the number "123456789" decimal representation

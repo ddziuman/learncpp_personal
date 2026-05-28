@@ -1,0 +1,6 @@
+Since C++11, 'std::auto_ptr' that implemented 'move semantics' through 'copy semantics', was replaced with the better,
+MOVE-AWARE smart pointers, such as:
+- 'std::unique_ptr' (* a direct alternative for 'std::auto_ptr')
+- 'std::weak_ptr'
+- 'std::shared_ptr'
+

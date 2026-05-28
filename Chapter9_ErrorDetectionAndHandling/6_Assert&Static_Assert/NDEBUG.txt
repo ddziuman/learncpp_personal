@@ -1,0 +1,6 @@
+NDEBUG -- a preprocessor macro that is usually automatically set in
+production environments with the purpose to compile-out all the assertions.
+
+It's usually configured in build systems or IDEs.
+
+Can be separately set using '#define' or unset using '#undef' for a given file.

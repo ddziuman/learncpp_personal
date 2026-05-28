@@ -1,0 +1,49 @@
+For statement -- the 3rd, and most common and universal type of loop control flow statements.
+For statement is usually used when:
+- the loop variable is pretty simple and known (e.g., a counter)
+- the loop variable is only initialized for the loop statement (not needed further)
+- the loop variable changes can be concisely put in an expression statement
+(the above are GOOD REASONS for when to apply 'for' loops. They might be omitted)
+
+'for' loop allows loop conditions, loop variables and their changes be put together, in a concise, compact way:
+
+for (init-statement; condition; end-expression)
+    statement;
+
+->init-statement -- initialization of loop variables, such as counters, loop-block-scope
+->condition -- loop condition, similar to 'while'
+->end-expression -- the last expression to be executed after each iteration, commonly used to update loop variables
+
+'for' statement can be identically represented in a more clunky yet understandable 'while' statement form:
+
+{
+    init-statement;
+    while (condition) {
+        statement;
+        end-expression;
+    }
+}
+
+'for' might be harder to read, but they are a very compact way to do loops with a counter, loop variables and their
+modifiers presented UP FRONT.
+
+
+'for' statement parts may be partially or completely omitted:
+
+for (; <condition>; <end-expression>) OR for (<init-expression>; ; <end-expression) OR (<init-expression>; <condition>;)
+and so on...
+Even this variant can be used to create infinite loop, but not recommended (there's more explicit 'while(true)' variant):
+for (;;) // infinite loop
+
+
+'for' statement may consist of multiple-part init-expression/end-expression, with help of the ',' operator.
+(comma operator allows putting multiple statements sequentially in a form of a singular statement).
+This way, multiple loop variables / modifications can be made at once.
+Multiple conditions can be achieved by using logical operators (||-OR, &&-AND).
+
+
+Similar to other loops, 'for' loops can also be nested.
+
+
+Variables that are needed only within a loop, should have loop block scope. There's no need in
+trying to "optimize" loop variables initializations -- compiler already has a lot of optimizations for them

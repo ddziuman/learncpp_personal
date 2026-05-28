@@ -1,0 +1,11 @@
+Undefined Behaviour (UB) -- the result of executing code whose behaviour is not well-defined in [C++] standard
+
+Actions/cases that provoke UB:
+    1. Usage of uninitialized variables
+
+Usual symptoms (problems) of UB:
+    1. Different results of program every time it is run
+    2. The same consistent incorrect result
+    3. Sometimes the result is correct, sometimes it is not
+    4. The program is crashing (immediately or after some time)
+    5. The program works on 1 compiler, but does not on 2 compiler

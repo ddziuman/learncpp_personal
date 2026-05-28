@@ -1,0 +1,19 @@
+Recursive function -- a function that calls itself.
+
+Recursive functions should be treated carefuly, because they might cause Recursive infinite loop of function calls,
+which would cause stack overflow very quickly.
+
+
+<<RECURSION SAFETY>>
+Each recursive function must INCLUDE TERMINATION CONDITION - "end condition" of when
+to exit out of the recursive funtion call chain.
+
+TERMINATION CONDITION is usually set up via defining the base cases for an algorithm
+(base case: obvious, trivial result, that can be calculated in the head, the one all recursive calls will inevitably come down to).
+
+
+Recursive algorithms are usually applied to find an easy intuitive recursive approach to solving a sub-problem, not generalized.
+Then, based on the recursive algorithm, we can derive a better ITERATIVE algorithm, as a generalized solution.
+
+
+A famous example of recursive algorithms are Fibonacci numbers.

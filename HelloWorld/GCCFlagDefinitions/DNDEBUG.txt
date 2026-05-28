@@ -1,0 +1,7 @@
+-DNDEBUG
+
+Definition:
+
+Use cases:
+- to set the release (production) build configuration
+- to remove all standard assertions used from C++ code during compilation

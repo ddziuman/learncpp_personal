@@ -1,0 +1,17 @@
+std::cin workflow is visually described in 'Excalidraw_inputBuffering.png'.
+
+Basically, it works like this:
+1. Check if previous 'std::cin' extraction failed -- if TRUE, stop. Clearance needed.
+
+2. Trim all whitespace-chars from the beginning of input buffer.
+
+3. a. (Input buffer is empty) -- wait until user enters non-whitespace char sequence and terminates with '\n'
+3. b. (Input is not empty / becomes not empty) -- extract chars from buffer, one by one, until:
+    a) whitespace char (e.g. ' ', '\t', '\n') is encountered
+    b) invalid target char (i.e. char 'A' when expecting an integer).
+    All unextracted chars remain in the input buffer.
+
+4. a. If extraction result is non-empty -- extraction is SUCCESSFUL, result is converted to the target type value
+   b. If extraction result is empty -- extraction FAILED, target is assigned with zero-init value, 'std::cin' state is failed
+        and needs explicit clearing before reusage.
+

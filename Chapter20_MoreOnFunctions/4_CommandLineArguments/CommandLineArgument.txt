@@ -1,0 +1,34 @@
+Command line arguments (CLA) -- optional string arguments that are passed by the OS when the application is launched.
+
+Command line arguments PURPOSE: provide a way for
+    - User
+    - Other programs
+...to provide inputs to the target launching program, BEFORE RUNTIME.
+
+Then, Command line arguments are to be PARSED and PASSED to the target program by the OS,
+(OS would parse them, interpret them as main() args, format them (trim out unnecessary whitespaces), parse escape sequences and screening, etc.
+some chars might require backslashing (\") or escaping to be part of CLA)
+...and then they are PROCESSED by the target program (or ignored).
+
+
+
+In C++, Command line arguments can be passed on startup in the following format:
+./<executable> arg1 arg2 arg3 ...
+Then, in order to access these arguments, the main function (main()) should have 2 parameters:
+
+int main(int argc, char* argv[]) {/*...*/}
+or
+int main(int argc, char** argv)  {/*...*/}
+
+...where "argc" is the COUNT of CLA (always at least 1, because the absolute executable file path IS CONSIDERED A FIRST CLA)
+         "argv" is the C-style array of CLA char* pointers of size "argc" (decayed char**)
+
+
+
+
+**On some OS, the first CLA (executable filepath) might be empty string ("").
+
+
+
+
+

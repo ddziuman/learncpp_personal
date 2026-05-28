@@ -1,0 +1,7 @@
+As an alternative, you can return 'std::vector' instead, when you need a function
+that produces an array.
+'std::vector' is MOVE-CAPABLE, so it's going to be moved and not copied. ('std::array' is NOT MOVE-CAPABLE)
+
+Moreover, if we define a function that returns 'std::array', then it most likely is not constexpr
+(cause if it was, we most likely wouldn't write a function), 
+and if it is not constexpr, then it most likely better be an 'std::vector' anyway

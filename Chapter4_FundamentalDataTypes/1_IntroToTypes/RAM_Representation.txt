@@ -1,0 +1,20 @@
+RAM is organized into a sequence of addressed units.
+[memory address --> unit contents
+ memory address --> unit contents
+ memory address --> units contents
+ ...]
+
+The smallest (and non-addressed!) unit of memory is a binary digit (a 'bit'),
+which can hold either 0 or 1 value.
+
+Each addressed unit content is a sequence of 8 bits (a 'byte'):
+[memory address --> 01010101
+ memory address --> 10101010
+ memory address --> 00011101
+ ...]
+
+1                                   - a '0' bit.
+0                                   - a '1' bit.
+10101010                            - a sequence of 8 bits
+<memory address>                    - a memory address
+<memory address> --> 10101010       - a byte (addressed sequence of 8 bits)

@@ -1,0 +1,8 @@
+Control flow -- an execution path that CPU takes, statement by statement, when executing a program,
+starting from the main() function.
+
+Control flow is changeable: it can be sequential (default), made non-sequential, looped, conditional,
+jumping to functions or to some other location.
+Halting the program before its 'natural' end and handling exceptions also can change the default control flow.
+
+

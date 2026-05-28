@@ -1,0 +1,7 @@
+C++ compiler will handle all the usual unnecessary overhead, regarding
+basic memory management with standrad types, such as:
+    - providing memory address for objects
+    - providing exact memory unit sizing for objects
+    - accessing objects using memory address, anytime object is used
+    - etc.
+Most of this is encapsulated from the developer ("automatic").

@@ -1,0 +1,22 @@
+Function -- a reusable, identified, callable sequence of statements, designed
+to do a particular job (return value / cause side effects).
+
+The 'main' function in a CPP file is a starting point for the execution.
+
+By calling a function, the CPU puts a bookmark at the previous function that
+was executing ("interrupts it"), executes the function call, and then returns
+basck to the bookmark location to continue execution.
+
+The functions which are calling other functions are "callers".
+The functions which are being called are "callee".
+
+Each function has its "caller".
+
+Funcntion definition syntax:
+<returnType> <identifier>(<parameter1>,<parameter2>)
+{
+    <function body statements>;
+}
+
+Function call syntax:
+<identifier>(<arg1>,<arg2>);

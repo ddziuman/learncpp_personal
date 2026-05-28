@@ -1,0 +1,12 @@
+Operator() is sometimes overloaded with two parameters to index multidimensional arrays, 
+or to retrieve a subset of a one dimensional array (with the two parameters defining the subset to return). 
+
+Anything else is probably better written as a member function with a more descriptive name.
+
+
+* Operator() is also often overloaded to create functors. 
+Although simple functors (such as the example above) are fairly easily understood, 
+functors are typically used in more advanced programming topics, and deserve their own lesson.
+(the main advantage of functors: they can be called by anyone, because operator() doesn't need a NAME!)
+And this fact is (and also other advantages of operator()) is used in more advanced programming topics.
+

@@ -1,0 +1,13 @@
+Object (in C++) -- a reserved region of RAM, which can hold value of a data type and may also hold associated properties.
+
+The obejct can either be anonymous object, or a variable.
+The process of memory reservation (giving an actual storage location) during runtime is called "allocation".
+
+The purpose of Object is to encapsulate the direct access to the memory boxes inside RAM, hide
+this behaviour of compiler/OS allocating to make the workflow:
+- more comprehensive
+- more safe
+
+(In C++): objects are ONLY either anonymous or variables, EXCLUDING FUNCTIONS. Functions are not considered and treated as Objects.
+(In JavaScript, for example, its vice versa. Functions are also Objects).
+

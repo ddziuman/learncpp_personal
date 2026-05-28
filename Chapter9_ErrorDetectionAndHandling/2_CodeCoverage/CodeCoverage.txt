@@ -1,0 +1,10 @@
+Code coverage -- a testing property that describes how much of the code has gone
+through successful testing while executing. Measured in %.
+
+Statement coverage: % of statements that has been exercised by tests.
+Branch coverage: % of logical branches that has been exercised by tests.
+
+Loop coverage: % of (0-1-2) iterations that has been exercised by tests.
+(In 90% of the cases,
+for loops it's enough to test 0th, 1st and 2nd iterations to be sure that 2+ iterations are going to be fine)
+

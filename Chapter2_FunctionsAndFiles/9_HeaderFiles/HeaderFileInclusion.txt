@@ -1,0 +1,13 @@
+To include a header file you either use a <>-syntax (brackets) or ""-syntax
+(double-quotes). The difference is WHERE the preprocessor searches for a file
+
+<> angled brackets --> an external, non-self-written header file, usually not in
+the project folder.
+The search begins in the include directories configuration setting, that is
+defined in the project C++ settings / IDE C++ settings / compiler settings.
+(the exact title of this config may vary).
+
+"" double quots --> an internal, self-written header file, usually in the
+project folder.
+The search begins in the current directory of the including .cpp file.
+Then, if no header file found, the search continues in the include directories,

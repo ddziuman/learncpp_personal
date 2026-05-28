@@ -1,0 +1,27 @@
+Lambdas are standard functors (not functions!), that allow "capturing" variables from the outer scope.
+(In compile time) lambda is DEFINED with the variables it captured as data members of the functor
+(In runtime)      lambda is INSTANTIATED, initializing these data members with variables from the outer scope
+
+Capture clause -- the first []-part of lambda definition that allows granting lambda access to variables available in
+the surrounding scope (that it normally won't have access to, i.e.: when it is passed as argument to another function).
+
+Lambda capture ("closure") -- one of such captured variables from the surrounding scope, 
+but copied as data member of the lambda object.
+
+To add lambda capture, we just list it in the '[]' clause in the lambda definition.
+There are different types of capturing:
+    a) capture by value: [a, b, c] ('const' by default, can be made 'mutable' with the specifier: "[a,b,c]() mutable"
+    b) capture by reference: [&a, &b, &c] ('constness' is inherited from the capturable variable)
+       the objects CAPTURED BY REFERENCE must always outlive the lambda to avoid dangling captured references!
+
+We can also avoid explicitly listing the captured variables, and prefer the default captures:
+    a) [=]: means "capture all unknown identifiers from surrounding scope BY VALUE, if any. If not found -- compile error".
+    b) [&]: means "capture all unknown identifiers from surrounding scope BY REFERENCE, if any. If not foun -- compile error".
+We can mix the default captures with normal captures, if needed, but
+the 'default captures' ([=], [&]), if any, has to be THE FIRST element in the capture clause and there should never be duplicates.
+
+Lambda capture clause might include definitions of new variables, based on those present in the surrounding scope,
+and these new variables are going to be added as normal captures, as data member of the lambda itself.
+[area {width * height}].
+The type in such case is not explicitly specified and is deduced.
+

@@ -1,0 +1,10 @@
+A constant -- value NOT changing during execution
+    A named constant -- constants associated with an identifier
+        A 'const'-qualified constant
+            A constant variable
+            A constant parameter
+            A constant return value
+        An object-like macro with substitution text
+        An enumerated constant
+    A literal constant (topic #2)
+

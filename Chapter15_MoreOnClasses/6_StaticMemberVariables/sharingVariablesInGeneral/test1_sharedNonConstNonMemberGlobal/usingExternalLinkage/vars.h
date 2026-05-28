@@ -1,0 +1,1 @@
+extern int x; // non-const, non-member global declaration

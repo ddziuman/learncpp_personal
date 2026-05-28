@@ -1,0 +1,15 @@
+State -- a runtime program property that contains real-time information
+of program components (variables, function calls, memory usage, type information
+if types are dynamic, class instances, etc.).
+"Real-time" means it is being recorded and is accessible in any point of time
+while the program is running, statement by statement.
+
+The program state includes:
+- values of scoped variables
+- function calls and their bookmarks
+- current point of execution bookmark
+
+There are multiple different ways state can be OBSERVED during runtime:
+- diagnostic printing (console.log in JS, std::cout in C++, etc.)
+- using a logger
+- using a debugger program or an integrated debugger tool within IDE

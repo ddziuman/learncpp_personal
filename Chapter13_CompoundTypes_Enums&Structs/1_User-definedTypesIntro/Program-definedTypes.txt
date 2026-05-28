@@ -1,0 +1,24 @@
+Program-defined types -- user-defined types which are specifically
+    - defined by developer in the program itself
+    - defined by developers of 3rd-party libraries
+
+Program-defined types is the specific subset of user-defined types, which DOESN'T INCLUDE standard or compiler types.
+
+<<DEFINITION>>
+Program-defined types must have the following AVAILABLE BEFORE USAGE:
+    - a name/identifier [similar to variables/functions]
+    - a definition      [in contrary to variables/functions]
+
+To successfuly use types for objects, compiler MUST SEE definition -- because he will have to instantiate them in memory.
+In contrary, 'function call' is compilable without definition because compiler can determine how it's used based on forward declaration only.
+Same with varaibles: they are compilable without definition, because compiler can determine how they should be used based on forward declaration only.
+
+Program-defined type definitions are usually put in HEADERS and then #included in source files.
+Such type definitions are EXCLUDED FROM ODR rule, in a similar way to how 'inline' works:
+    - type definitions should be unique per single source file
+        [why can happen: when missing header guards in headers containing these types.
+         how to fix: add header guards!]
+        
+    - type definitions should still be identical among all source files [otherwise undefined behaviour follows]
+        [why can happen: when #including same-name type definitions from different headers, for some reason
+         how to fix: have only 1 definition of 1 name type, stored in 1 header file]

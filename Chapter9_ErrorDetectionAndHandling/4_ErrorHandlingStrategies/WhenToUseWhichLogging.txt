@@ -1,0 +1,25 @@
+* Use 'std::cout' for all conventional, user-facing text.
+(if end user is supposed to see --> use 'std::cout')
+
+* (interactive program) 
+    
+    - Use std::cout for normal user-facing error messages (e.g. “Your input was invalid”). 
+    
+    - Use std::cerr or a logfile for status and diagnostic information that may be helpful for diagnosing issues, 
+      but probably aren't needed/interesting for normal users.
+      This can include technical warnings and errors:
+        -- bad input to function x;
+        -- status updates (file x opened, failed to connect to service x, ...)
+        -- percentage completion of tasks (50% complete, installed 25%)
+        --  etc.
+
+* (non-interactive program)
+    - Use std::cerr for error output only (output can be separately parsed from normal output)
+
+** Transactional-nature programs:
+    - each transaction may be saved in a log file, for future reviews in a form of:
+        -- log of events
+        -- timestamps
+        -- stages of completion
+        -- warnings / error messages
+        -- etc. 

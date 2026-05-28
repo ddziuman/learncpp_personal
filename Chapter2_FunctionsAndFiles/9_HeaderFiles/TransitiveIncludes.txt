@@ -1,0 +1,14 @@
+Transitive includes are those implicit inclusions that become part of C++ code
+after some other explicit #include included them in itself.
+
+It is considered OK to use transitive includes, because each separate
+C++ source file (even other headers) may NEED other #include-s.
+
+But it is NOT OK to fully rely on those transitive includes, like
+"If A includes B, then I can omit explicitly importing B in my .cpp file", this
+is a bad practice, because A might be changed in future and the '.cpp' file that
+relied on B might not work.
+
+THE RULE OF THUMB IS:
+Always use explicit #include for each header file you need in your .cpp files,
+don't rely on transitive includes,and use header guards to prevent duplications.

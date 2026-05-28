@@ -1,0 +1,8 @@
+A substring is a contiguous sequence of characters within a given string
+
+"H", "He", "el", ... -- are all substrings of the "Hello" string.
+
+
+** A substring, creted by 'std::string_view' view modification may not include
+the null terminator ('\0'), therefore don't ever expect 'std::string_view' to
+have it.

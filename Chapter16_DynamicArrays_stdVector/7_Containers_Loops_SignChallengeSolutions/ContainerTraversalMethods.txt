@@ -1,0 +1,11 @@
+There are 3 ways of traversing a container:
+1) [topic 16.7/16.8] 
+    index-based for-loop (mostly those where operator[] is used and a lot of signed/unsigned conversions may happen)
+    - prefer using it when you actually need INDICES to be used in some arithmetic operations
+    - prefer using it, when you need non-integral indexing to be done
+
+2) range-based for-loop (implemented using iterators)
+    - [topic 16.8] prefer using it when you just need to iterate over a container, and no indexing needed
+
+3) iterators
+    - [topic 18.2] I suppose for some more complex and container-modifying while iterating behaviour

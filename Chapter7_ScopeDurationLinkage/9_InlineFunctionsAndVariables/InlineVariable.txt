@@ -1,0 +1,4 @@
+Inline variables requirements, behaviour and purpose are the same as for the inline functions.
+[C++17 and above!]
+
+Their primary usage is to share global constexpr variables in an optimal way (check 10_SharingGlobalConstants, the inline way)

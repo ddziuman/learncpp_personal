@@ -1,0 +1,24 @@
+Don't repeat yourself -- a general programming principle that states to avoid
+repeating the code that you have already wrote and works identically, just in another place.
+
+For example,
+
+void A() {
+    // code1
+}
+
+void B() {
+    // code1
+    // code2
+}
+
+// ...would be better to be refactored as follows:
+
+void A() {
+    // code1
+}
+
+void B() {
+    A();
+    // code2
+}

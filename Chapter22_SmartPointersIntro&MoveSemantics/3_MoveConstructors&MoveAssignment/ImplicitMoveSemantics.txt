@@ -1,0 +1,9 @@
+Since C++11, compiler WILL AUTO-GENERATE move constructors and move-assignment operator= for the class, only if:
+- there's no user-defined destructor
+- there's no user-defined copy/move constructor
+- there's no user-defined copy/move-assignment operator=s.
+
+Internally, it does:
+- memberwise 'move' (if possible)
+- otherwise, member is just copied. (notice: POINTERS ARE JUST COPIED, meaning they are not 'moved'. (ptr from rvalue is not set '= nullptr';))
+

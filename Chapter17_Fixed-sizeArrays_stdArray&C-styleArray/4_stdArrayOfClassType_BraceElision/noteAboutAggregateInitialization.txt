@@ -1,0 +1,5 @@
+Aggregate initialization list consists of initializers for each data member of the aggregate type.
+If any are omitted -- the left ones are value-initialized.
+Apart from that, there are rules for BRACE ELISION for aggregate initialization.
+
+'std::array' is an aggregate type and a struct.

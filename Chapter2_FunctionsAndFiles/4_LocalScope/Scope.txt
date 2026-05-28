@@ -1,0 +1,5 @@
+A scope -- a zone, that determines identifier's accessibility and usability.
+When identifier is accessible and usable it is IN SCOPE
+When identifier is not accesible (and though not usable) it is OUT OF SCOPE
+
+Defined during compile-time.

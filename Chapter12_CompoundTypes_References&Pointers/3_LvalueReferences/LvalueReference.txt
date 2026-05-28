@@ -1,0 +1,38 @@
+Lvalue reference -- an alias to an existing lvalue (allocated identifiable, long-lived object like variables, functions).
+Lvalue references are defined by:
+1) referenced object type (not VALUE type!);
+2) ampersand (&) in the type specifier
+3) providing lvalue in the initializer
+
+Lvalue references may be CONST or NON-CONST.
+
+CONST lvalue references will treat any bound lvalue as if it was/is 'const'. 
+Binding rules for const lvalue references are more flexible [see 12.4]
+
+NON-CONST lvalue references can only be bound to non-const (modifiable) lvalues, matching the reference type.
+Binding rules for non-const lvalue references are more strict -- only non-const lvalues of matching the reference type.
+[any conversion attempt for these won't create any temporaries for non-const references to bind]
+[**inhertiance is exception from this rule, further topic]
+NON-CONST lvalue references do not bind to convertible temporaries, because they most often are used as OUT parameters (topic 12.13),
+but making out parameter of converted non-const reference WON'T MAKE ANY SENSE.
+[https://stackoverflow.com/questions/8763398/why-is-it-illegal-to-take-the-address-of-an-rvalue-temporary/9779765#9779765]
+
+Lvalue references can be defined in similar way as variables.
+    (usually just "references", because "variable" implies "object", but "references" are NOT objects):
+
+Syntax: [const] <lvalue type>& <ref identifier> {<lvalue>};
+
+
+Examples:
+int -- object with int value type
+int& -- lvalue reference to (non-const) int object
+double& -- non-const lvalue reference / lvalue reference to non-const double object
+const int& -- const lvalue reference to int object / lvalue reference to const int object
+
+Notes: 1) '&' in references doesn't translate as "address of" operator here, it is a full-on reference to an object.
+       2) '&' can either be attched to type or identifier, compiler doesn't see a difference.
+       3) A reference cannot be bound to a reference, because referece is not an identifiable object/lvalue.
+            [if a reference-object is needed, or reference needs re-referencing, use reference wrapper objects, like
+            'std::reference_wrapper']
+            If we try to anyway, a 'referenced reference' is going to be first evaluated to its lvalue referenced object, to
+            then initialize a new reference to this same object.

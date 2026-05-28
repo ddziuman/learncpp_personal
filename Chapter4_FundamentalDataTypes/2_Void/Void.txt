@@ -1,0 +1,5 @@
+"void" -- an incomplete C++ type that means "no type".
+
+Used in:
+a) functions do not return a value [as a 'returnType' placeholder]
+b) void pointers

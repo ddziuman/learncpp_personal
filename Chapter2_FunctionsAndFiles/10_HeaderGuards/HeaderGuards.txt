@@ -1,0 +1,16 @@
+Header guard is a construction of preprocessor directives #ifndef and #define
+macro, that is added to the header file.
+By adding such construction:
+
+---header.h---
+#ifndef HEADER_H [or any other unique name]
+#define HEADER_H
+
+<contents of header file -- declarations and possible definitions>
+
+#endif
+
+, we guarantee THE ODR #1 SAFETY for MULTIPLE INCLUSION of this same header file
+in the same '.cpp' file [either by explicit #include or by transitive #includes
+from other headers], in case it actually contains definitions (e.g. type definitions
+or function definitions).

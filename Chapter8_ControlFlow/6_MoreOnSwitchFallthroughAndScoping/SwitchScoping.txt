@@ -1,0 +1,20 @@
+'switch' statement is considered one block, and if it's a block -- it has its scoping region.
+As it is with any other block, variables are in scope since the point of declaration to the end of the block.
+
+'switch' has some special rules regarding variable declarations and definitions (declarations with initializers),
+because of its jumpy behaviour over 'case' labels.
+In C++, all declarations within a block are gathered before execution flow even enters a block (variable scopes are compile-time)
+On the other hand, variable definitions / initializations require EXECUTION FLOW to be at statement.
+'switch' mechanics may jump over 'case' or 'default', so therefore it's:
+- possible to make DECLARATIONS ANYWHERE within 'switch'
+    -> they are harmless, but exist in scope, even if runtime CPU execution flow never reaches them.
+- possible to make DEFINITIONS only in last label of 'switch' ('case'/'default')
+    -> so that declarations from last label wouldn't reach any further code in case this 'case'/'default' is jumped over
+- NOT POSSIBLE TO MAKE DEFINITIONS in other places within 'switch'
+(nor before all 'case'/'default', nor within a 'case'/'default')
+    -> yes, their declarations will exist, but definitions may never been executed so undefined behaviour would happen. 
+
+Because of the fact that 'switch' causes execution flow to JUMP towards the matched case label,
+variable DEFINITIONS WITH INITIALIZERS ARE NOT ALLOWED to be made anywhere else but after the last 'case'.
+[because there's a strong chance for initializers to not be executed]
+

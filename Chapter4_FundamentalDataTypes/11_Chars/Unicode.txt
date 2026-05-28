@@ -1,0 +1,6 @@
+Unicode -- a universal international character standard that maps up
+to 159.801 code points from multiple different codings and languages.
+
+The direct implementation of Unicode is UTF-32 (Universal Transformation Format)
+that requires 32 bits for each character stored.
+(Fixed-sized 'char32_t')

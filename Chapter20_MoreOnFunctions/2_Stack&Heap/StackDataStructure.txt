@@ -1,0 +1,18 @@
+Stack -- an array-like container data type, elements of which follow the LIFO principle ("last (pushed) in - first (pops) out").
+Stack has a more limited API then array:
+
+[stack.peek()]
+- accessing is not via RANDOM ACCESS (not ANY elements can be accessed), only the TOP one (or THE LAST THAT WAS ADDED)
+
+[stack.pop()]
+- take the top item off the stack (removes the element + returns it)
+
+[stack.push()]
+- push the new item at the top of the stack (adds a new item + hides the previous top one)
+
+A good stack visualization is: a stack of very heavy plates, only the top one can be added / removed / accessed at a time.
+
+
+Usually, implementing a stack data structure involves having a FIXED-SIZE ARRAY 
+with a MARKER for the next semantically "EMPTY" element.
+

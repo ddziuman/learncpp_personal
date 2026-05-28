@@ -1,0 +1,18 @@
+Assumption error -- an error caused by falsy assumptions, tunnel vision, shortsightness only
+for "happy" program execution path (when all inputs are valid, all connections are constant, all files exist and valid, etc.).
+Assumption errors become "real" errors when program malfunctions, crushes, bugs, soft-locks, etc.
+
+There are 3 main assumption error sources:
+
+[[Function execution assumption]]
+- we may ASSUME that function returns always succesful
+
+[[User input assumption]]
+- we may ASSUME that user input (direct/file) is always in the correct format
+
+[[Function call assumption]]
+- we may ASSUME that after function is called the arguments are always valid
+
+On the contrary, trying to anticipate errors, plan for and test each "sad" program execution paths is called 
+    DEFENSIVE PROGRAMMING.
+How exactly such errors are going to be handled is decided by program / developer and defined by different strategies.

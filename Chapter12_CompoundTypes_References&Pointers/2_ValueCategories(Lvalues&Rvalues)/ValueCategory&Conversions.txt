@@ -1,0 +1,27 @@
+The value category -- expression property that determines whether expression is evaluated
+to identifiable object / function (LVALUES) or unidentifiable raw value (RVALUES).
+
+'lvalue' is an identifiable object/function, a separate reusable part of memory, distinguished
+not only by the raw value, but also its 'identity' [identifier, memory address, etc.].
+'lvalue' usually has runtime lifetime much longer than 'rvalue's.
+
+    * modifiable 'lvalue' -- modifiable object/function
+    * non-modifiable 'lvalue' -- const/constexpr object/function
+[variables, functions, function instances, class instances, C-style string literals, ...]
+
+'rvalue' is raw data, it is used immediately and usually thrown away after expression ends, it is not
+distinguishable between the same raw data rvalues (?). It doesn't have identifier, and has
+a short, temporary lifetime.
+[literals, temporaries, values returned by value, ...]
+
+
+Certain expressions put certain requirements on the expected value categories of their sub-expressions.
+For example, 'a + b' expects 'rvalue + rvalue', produces rvalue '(a + b)'
+For example, 'x = 5' expects 'lvalue = rvalue', produces lvalue 'x'.
+For example, the return value of function returning 'by value' is always rvalue.
+
+Becase of this, lvalue-to-rvalue CONVERSIONS are usually implicitly done on expression results, where needed.
+    [lvalue-to-rvalue just means access raw data inside the object].
+
+'rvalue-to-lvalue' conversions are not possible by definition.
+If conversion is not possible, compilation error is generated.

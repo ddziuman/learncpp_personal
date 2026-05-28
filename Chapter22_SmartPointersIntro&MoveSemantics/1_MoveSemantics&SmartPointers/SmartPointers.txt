@@ -1,0 +1,4 @@
+Smart pointer -- a composition class that is designed to store dynamically allocated memory as a
+pointer data member, and AUTOMATICALLY clean up after its instance goes out of scope.
+
+There are multiple different sub-types of smart pointers, but this is the general idea.

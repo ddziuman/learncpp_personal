@@ -1,0 +1,2 @@
+'std::shared_ptr' is a standard smart pointer from <memory>, added in C++11.
+

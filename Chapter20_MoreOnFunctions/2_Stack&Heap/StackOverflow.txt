@@ -1,0 +1,6 @@
+The amount of call stack memory is very limited: in VS for Windows its 1MB, in Unix-variants and g++/clang its 8MB.
+
+Stack overflow -- an issue that arises when the stack memory limit is exhausted and it begins
+overflowing to other segments of memory.
+Usually in such cases, OS is gracefully shutting down the application with an "access violation" error.
+

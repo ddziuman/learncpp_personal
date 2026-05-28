@@ -1,0 +1,16 @@
+Syntax error is a type of error that means violating GRAMMAR RULES of a
+language: the statement components ordering, missing semicolons, missing
+operands or non-existing operators, invalid identifier namings, etc.
+
+Examples are:
+1. ';' is required after each statement. If not provided
+-- Syntax error
+
+2. '1a' is an invalid identifier, because identifiers cannot start from numbers
+-- Syntax error
+
+3. 'a int' is an invalid variable declaration attempt, should've been 'int a'
+-- Syntax error
+
+These syntax errors are DETECTED BY COMPILER, which can send warnings OR
+terminate compilation process because of these errors.

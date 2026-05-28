@@ -1,0 +1,10 @@
+A subscript (index) in array -- is actullay an OFFSET from the first element in the array.
+
+When indexing, this constant offset is calculated, using pointer arithmetics, 
+based on the internal pointer to the 1 element, to get any other element.
+This operation is possible and very fast [O(1)], because arrays are CONTIGUOS in memory.
+
+To get element from array by zero-based integer index, subscript/index operator[] is used.
+operator[] returns a REFERENCE to the element indexed.
+
+[this is actually how C-style arrays work and array container classes work internally]

@@ -1,0 +1,15 @@
+It is convenient to think of references in C++ like actually INTERNALLY strict POINTERS, that are BOUND to one,
+100% valid existing object [at the moment of reference initialization].
+[actually, references are not even pointers, not even objects, they are just like "aliases", and don't have to be stored in memory]
+
+But still, references are encapsulated in a way that disallows treating them like regular objects:
+    - there's no accessible way for us to get references' memory address
+    - there's no way to re-seat (rebind) them to another object
+    - there's no way NOT TO refer to the object, when using references. They always perform "auto-dereference".
+
+Given that references are essentialy strict pointers, then there are only PASS BY VALUE and PASS BY ADDRESS.
+But also given that pointers are just other objects, that hold address of objects, and even by 'passing by address',
+just the new pointer objects get created, it can be said that:
+
+C++ ONLY SUPPORTS 'PASS BY VALUE'. It is just convenient to divide this to 'by-value'/'by-reference'/'by-address' to
+understand what type of parameter gets initialized / argument gets passed, and its requirements/implications.

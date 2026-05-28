@@ -1,0 +1,8 @@
+Partial extraction -- a consequtive-input failure attempt, when one part of the input is extracted
+SUCCESSFULY, and another is FAILED.
+
+The results of partial extraction are:
+    - 'std::cin' is in fail state
+    - the data, extracting to which has failed, is zero-initialized (usually the "transactional" data copy, as "actual" data should remain IMMUTABLE
+    until success)
+    

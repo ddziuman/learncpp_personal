@@ -1,0 +1,7 @@
+Global namespace (or Global Scope) -- is a namespace that is 
+implicitly-defined on top of all source files of a program and outside of any other scope/function.
+
+If an identifier is NOT part of any explicit scope, such as functional,
+class, namespace, then it is part of the global namespace.
+
+Multple files share the same global namespace (!)

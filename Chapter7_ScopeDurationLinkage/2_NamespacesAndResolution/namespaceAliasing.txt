@@ -1,0 +1,11 @@
+Namespace alias -- a user-defined name outside of a namespace, that maps to the
+given chain of namespaces.
+
+It is a temporary synonym of something like 'A::B::C::D::E::F' in a simpler, shorter form like 'Active::', 'Pure::',
+etc, in order to omit explicitly stating each nested namespace.
+
+Syntax: 'namespace <alias> = <namespace chain>'.
+
+EXTRA PURPOSE: similar to variables, namespace alias is like a variable for identifiers source.
+This means that in case identifiers need to be replaced to another namespace, we'd just update the namespace alias, instead of
+'finding + replacing' every single namespaced identifier in code.

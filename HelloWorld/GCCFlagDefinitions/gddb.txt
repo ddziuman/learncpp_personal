@@ -1,0 +1,8 @@
+-ggdb
+Definition: a flag for GCC compiler and GDB debugger, it puts some extra debugging metadata in the object files, which somehow helps
+the debugger. -ggdb1/-ggdb3 are basically the same thing, with minor differences. And -g is also the same thing, but not exactly for the
+GDB debugger, which is part of GNU project.
+
+Use case:
+- for debugging
+- for debug configuration build (build during development)

@@ -1,0 +1,17 @@
+If we construct an object or do an assignment where the argument is an l-value, 
+the only thing we can reasonably do is copy the l-value. 
+We can’t assume it’s safe to alter the l-value, because it may be used again later in the program. (although if it is the intended behaviour, see 'std::move' topic 22.4)
+If we have an expression “a = b” (where b is an lvalue), we wouldn’t reasonably expect b to be changed in any way.
+
+However, if we construct an object or do an assignment where the argument is an r-value, 
+then we know that r-value is just a temporary object of some kind. 
+Instead of copying it (which can be expensive), 
+we can simply transfer its resources (which is cheap) to the object we’re constructing or assigning. 
+This is safe to do because the temporary will be destroyed at the end of the expression anyway, 
+so we know it will never be used again!
+
+C++11, through r-value references, gives us the ability to provide different behaviors 
+when the argument is an r-value vs an l-value, enabling us to make smarter and more efficient decisions 
+about how our objects should behave.
+
+Move semantics is an optimization opportunity.

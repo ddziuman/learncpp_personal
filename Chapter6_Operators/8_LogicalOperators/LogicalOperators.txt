@@ -1,0 +1,15 @@
+Logical operations are boolean returning operations that are used to work with multiple conditions simultaneously or
+apply negation to a given condition.
+
+Logical operators include
+1. logical AND (&&) -- binary, true if both operands are true; has Precedence Level of 14
+2. logical OR (||) -- binary, true if at least one operand is true; has Precedence Level of 15
+3. logical NOT (!) -- unary, true if false; false if true (negation); has Precedence Level of 3
+
+4*. logical XOR is not a separate operator in C++, but rather it's represented
+by the '!=' not equals operator when used with booleans. (because their truth tables are identical)
+
+
+Logical NOT can also be used to explicitly convert values of other types to booleans, using double-negation:
+Let a be non-boolean, then !!a 1) converts 'a' to bool;  2) negates 'a' (!a); 3) negates 'a' back to original boolean.
+This technique is required when logical XOR operation is needed for non-boolean values.

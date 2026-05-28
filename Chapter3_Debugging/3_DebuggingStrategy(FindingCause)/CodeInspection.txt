@@ -1,0 +1,9 @@
+Code inspection -- a way of finding errors, based on repetedly 
+looking at the code statements, until the error is found.
+
+Applicable when:
+1. The smaller manageable project
+2. Number of statements in a function is not overwhelming
+
+The big problem with code inspection are WRONG ASSUMPTIONS.
+[when the developer wrong expectation is the cause of the problem]

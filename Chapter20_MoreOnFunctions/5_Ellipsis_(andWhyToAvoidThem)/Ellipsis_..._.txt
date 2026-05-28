@@ -1,0 +1,15 @@
+Ellipsis (...) -- a parameter specifier in a function, that allows caller to
+pass a VARIABLE NUMBER of VARIABLE TYPE arguments on function call:
+
+Syntax: <return_type> <function_identifier>(<param_list>, ...) -- "..." are ellipsis.
+
+
+    - <param_list> are NAMED, TYPED parameters that we are certain about
+        [in conjunction with "...", there must be at least 1 in <param_list>]
+
+    - ... are ellipsis, any number of unnamed and any-type parameters
+        [must go last (after <param_list>)]
+
+Conceptually, ellipsis is an "array of extra params without explicit type", but this is really ACCURATE description, they are 'their own thing' in C++.
+More technically, ellipsis is a way to use VARIABLE LENGTH ARGUMENT LIST or VARIADIC FUNCTION ARGUMENTS.
+

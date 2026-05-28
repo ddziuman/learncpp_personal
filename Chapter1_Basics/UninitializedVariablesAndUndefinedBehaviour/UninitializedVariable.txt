@@ -1,0 +1,7 @@
+Uninitialized Variable is any variable that has an address of allocated object in memory, 
+    but hasn't yet been given a value (initialized).
+
+In such case, the memory holds any "garbage" value that was inside this memory block by the address.
+
+In most cases, the default initialization performs NO ACTUAL INITIALIZATION, so
+    in such cases the default initialization doesn't make a variable "initialized"

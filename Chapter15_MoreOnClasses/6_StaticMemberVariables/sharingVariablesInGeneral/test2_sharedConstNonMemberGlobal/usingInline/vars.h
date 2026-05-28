@@ -1,0 +1,1 @@
+inline const int x {10}; // inline const global

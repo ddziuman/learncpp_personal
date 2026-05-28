@@ -1,0 +1,16 @@
+Input categories -- a testing property, that describes different kinds of parameters that
+a given testable function can in theory accept and execute with the same expected behaviour.
+
+(for example, negative numbers is input category;
+              positive numbers is input category;
+              integer / double are input categories;
+              numbers causing overflow to happen is input category;
+              slightly < / slightly > double then expected (rounding problems) is input category;
+              edge cases is input category;
+              0 is an input category;
+              alpha / alphanumeric / numeric / punc. -- some input categories for strings)
+              etc.
+
+
+If a function passes a test with a parameter of a category, then it is considered
+that any other parameter of this same category would pass.

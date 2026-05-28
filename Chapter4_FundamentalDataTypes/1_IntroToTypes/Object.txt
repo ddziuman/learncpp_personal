@@ -1,0 +1,5 @@
+(FROM CHAPTER 1)
+Object (in C++) -- a reserved region of RAM, which can hold value
+of a data type and may also hold associated properties.
+
+Object can be either anonymous, or a variable [object with an identifier].

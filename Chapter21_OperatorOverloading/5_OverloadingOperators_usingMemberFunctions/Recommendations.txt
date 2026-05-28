@@ -1,0 +1,9 @@
+Some recommendations on which overload method to choose:
+
+1) For binary MODIFYING operators -- prefer member overloads, because it is more "natural" and understandable what is being modified.
+
+2) For binary NON-MODIFYING operators -- prefer non-member/friend overloads, because this is the most type-universal form and adds "symmetry"
+
+3) Unary operators have only 1 parameter -- so prefer member overloads to have 0 parameters.
+
+4) Some operators =/[]/()/-> REQUIRE MEMBER overloding, others (>>/<<,etc.) REQUIRE NON-MEMBER/FRIEND overloading.

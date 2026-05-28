@@ -1,0 +1,9 @@
+Chaining operators is using the result of one operator as input for next one.
+The chaining rules for operators usually comply to mathematical standards, like
+PEMDAS:
+*   parentheses                 ()
+*   exponents                   
+*   multiplications-divisions   * and /
+*   additions-subtractions      + and -
+
+For more complex operator chaining rules,lookup for operator precedence table.

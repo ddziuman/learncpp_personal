@@ -1,0 +1,31 @@
+Using-statements in general are CONSIDERED UNSAFE AND DANGEROUS because of the following 4 error scenarios:
+1) Conflicts between 2+ namespaces being used by these directives. - [[compile error]]
+2) Conflicts between a namespace beign unfold and the user-code names that are outside of namespaces. - [[compile error]]
+3) Conflicts that arise after updating of C++, of used libraries or practically any using-directive namespace. - [[compile error]]
+4) Unseen conflicts caused by implicit function overloading from the outside.
+[[developer intends to call one function, but actually another outer function is being called, which is considered
+more 'suitable' by the compiler, but skipped by the developer]]
+[[THE MOST DANGEROUS]]
+
+Aside from source file error scenarios, there are also header including shenanigans that may or may not occur, because
+all using statements,when taking affect, depend on what has already been introduced outside in the file:
+1) Unnecessary global 'using' statements from the included header, that
+now make each source file reserve unqualified names for them to avoid conflicts.
+
+2) Unnecessary namespace 'using' statements that may or may not be needed at the
+current moment of the namespace extension and can cause confusing behaviour of names (like Foo::string_view)
+
+3) Using statements affect is dictated by the order of headers being introduced to a file using the statement
+(both header and source files are issued by this). Due to the wrong order, the wrong aliases may be chosen by
+compiler and therefore -- unexpected program behaviour may arise.
+
+4) The same #3 issue is for the 'using' statements within function bodies of header files -- any other header may
+unintentionally change the matched alias to something else, that compiler found more 'suitable'.
+
+The only SAFE way of using-directives is standard-intended, like 'using namespace std::literals' to get the literal suffixes.
+
+The only SAFE way of using-declarations is to put them only and ONLY IN SOURCE .cpp files and AFTER ALL HEADERS are included.
+That way no conflicts or unexpectancies may arise, because compiler will see everything needed to be seen before 'using' statements. 
+
+THE BEST WAY to avoid any problems in this area (for now or for the future) is to return to bullet-proof qualified- names.
+(like std::) 

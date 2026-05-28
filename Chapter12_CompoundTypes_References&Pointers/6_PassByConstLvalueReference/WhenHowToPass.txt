@@ -1,0 +1,65 @@
+So when to 'pass arguments by value' or 'pass arguments by reference'?
+
+<<LEVEL 1: SIMPLE APPROACH>>
+Fundamental types and enumerated types are easy to store -- so they are typically passed by value     (copied).
+Class-types, especially user-defined, are complex        -- so they are typically passed by reference (bound).
+
+<<LEVEL 2: SOPHISTICATED>>
+Pass by value, when:
+    - enumerated types (easy to store)
+    - fundamental types (easy to store)
+    - some standard compound types:
+        - views and spans (e.g. std::string_view, std::span, easy to store)
+        - types that mimic references, but specifically are not (iterators, std::reference_wrapper)
+        - other standard cheap-to-copy class-types with value semantics (std::optional, std::expected, etc.)
+
+Pass by reference, when:
+    - need to modify argument object value, not create a copy!
+    - types that are most likely to be inherited from (due to "object slicing" concerns, future topic 25.9)
+    - some standard compound types:
+        - types do not support copying by value (e.g. std::ostream)
+        - types with ownership implications being violated (e.g. std::unique_ptr, std::shared_ptr: if copied -- no longer unique)
+    - complex enough user-defined compound types
+
+<<LEVEL 3: ADVANCED ANALYSIS OF MEMORY/PROCESSING COST>>
+TL-DR: object of type T is cheap to copy, if sizeof(T) <= 2 * sizeof(void*) and its initialization has no additional setup
+    [sizeof(void*) is size of a memory address]
+
+Long-read: when deciding between copying ('pass by value') and binding ('pass by reference'),
+we should take into consideration both:
+    1) cost of parameter initialization:
+        - cost of copying argument value is proportional to
+            - the size of the object [more memory -- more time to copy]
+            - inner setup costs [side effects of opening file, database, connection, memory allocation, etc.]
+        - cost of binding a reference to argument is always fast [~ as fast as copying fundamentals]
+        Usually, cost of COPYING argument is greater than cost of binding a reference
+        [BY REFERENCE >>> BY VALUE, in terms of initialization]
+        
+    2) cost of parameter accessing within the function
+        - a low-size parameter (like 'double') can be put in CPU register directly, not in RAM of the program
+            [both argument copy or reference can be put so]
+            - then, if copied value is CPU-register-optimized, then accesing it is done in 1 step.
+                CPU Register (object small enough)
+            - otherwise, if reference is CPU-register-optimized, then accessing object is done in 2 steps:
+                CPU Register (reference) --> RAM (object)
+        [[BY VALUE >>> BY REFERENCE, in terms of accessing]]
+
+    3) compiler optimizations
+        - compiler, accessing objects by reference, should always consider chance of ALIASING,
+          so it gets harder to optimize references
+            [having 2+ references to same object at the same time]
+        - compiler, accessing objects directly can be much more aggressive in optimizations
+        [[BY VALUE >>> BY REFERENCE, in terms of compiler optimizations]]
+
+Therefore, objects CHEAP TO COPY:      (cost of copy) + (cost of direct access) << (cost of binding) + (access by reference).
+            objects EXPENSIVE TO COPY: (cost of copy) + (cost of direct access) >> (cost of binding) + (access by reference).
+
+<<HOW TO DETERMINE "CHEAP TO COPY" OBJECT?>>
+No exact rule, depends on compiler, use case, architecture.
+General rule of thumb:
+CHEAP TO COPY object:
+    1) uses <= 2 sizes of memory address on the given architecture
+    2) has no additional setup costs
+Otherwise, it is EXPENSIVE TO COPY object.
+
+Most of the standard class types do have setup costs.

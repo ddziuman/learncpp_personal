@@ -1,0 +1,26 @@
+As 2 floating-point numbers cannot be precisely compared,
+simple relative operators should not be applied.
+
+On the other hand, we shall consider 2 numbers that are CLOSE TOGETHER ENOUGH, like equal ones.
+[CLOSE TOGETHER = EQUAL].
+To do this, we need to use epsilon-comparison -- a way to compare 2 numbers by
+actually comparing their absolute difference (distance) with some arbitrary low 'epsilon' value.
+
+a = b  if |a - b| <= ε.
+a != b if |a - b| >  ε.
+
+Epsilon 'ε' is chosen as small enough positive number (10^-6, 10^-8, etc.)
+The PROBLEM is that this approach is not scalable with numbers magnitude, meaning it won't work with
+    * very small numbers, for which 10^-6,10^-8 would be too large
+                              --> returning always equal, even for a little difference in magnitude
+                              [everything beyond 10^-6 or 10^-8 would be considered as the same]
+
+    * very big numbers, for which 10^-6, 10^-8 would be too small
+                              --> returning always not equal, even for large magnitudes, but little differences
+                              [100000 and 100000.0001 would be different, despite the large scale magnitude]
+
+Therefore, we'd have to change epsilon in proportion to the magnitude of the numbers, because
+given the same difference, but the larger/smaller magnitudes -- the result of equality check might not be as expected.
+
+
+

@@ -1,0 +1,20 @@
+An object has "move semantics", if it defines the rules, by which this object can
+transfer its ownership of data (and copy those data that cannot be moved), to another object
+of the same type, avoiding fallback to copy semantics.
+
+Move semantics is generally much more efficient, than copy semantics
+("copy" means we define a full-on copy of the object, while "move" means we just re-assign some pointers to data)
+("copy" makes the copy and, for rvalues, just destroys temporaries, 
+ while "move" doesn't make copy, nor does it need to destroy rvalues/temporary)
+
+[my current understanding is]
+"move semantics" is usually only applied for rvalue objects, that don't yet have long-term ownership,
+so they can be moved without consequences. 
+Lvalue objects aren't eligible for "move semantics", afaik.
+
+SUMMARY:
+When object is initialized/assigned with object of same type
+then move semantics will be invoked instead, when:
+- type of the object SUPPORTS move semantics (e.g., std::vector, std::string) [more in chapter 22. Move semantics]
+- object being initialized with RVALUE (temporary) object of same type
+- move isn't elided

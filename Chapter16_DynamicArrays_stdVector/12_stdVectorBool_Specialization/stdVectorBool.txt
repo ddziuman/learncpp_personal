@@ -1,0 +1,9 @@
+std::vector<bool> has a specialization for std::vector template, it differs a lot from any other T:
+Internally,
+- it isn't really an array (not contiguous)
+- its size is usually much bigger than it should be
+- performance of operations is very much implementation-dependent (might be faster even than std::bitset, or really slow)
+- doesn't actually hold 'bool' elements -- it works with bits
+
+Therefore, there are cases when using 'std::vector<T>' with T = bool might lead to compilation errors
+or UB, due to its unique specialization.

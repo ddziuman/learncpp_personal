@@ -1,0 +1,33 @@
+1. Don't make errors:
+- rest well,
+- undestand language pitfalls
+- don't make too long functions
+- use standard library when can
+- comment code when needed
+- write code step-by-step, incrementally, don't over-abstract from beginning
+- avoid using super-clever non-obvious solutions
+- optimize for maintainability, not performance
+
+2. Refactor code:
+- make program less complex
+- do positive structural changes
+- do positive behavioral changes
+- DON'T do structural and behavioral changes at the same time
+- try keeping function's body length <= 5-10 lines
+
+3. Defensive programming:
+- anticipate all possible user errors and handle them
+- mitigate them by any means (e.g., ask to "try again")
+
+4. Test your code
+- (especialy in large projects) periodically test changes to the code
+- write unit tests using a framework or at least by primitive testing functions
+('add' and 'testAdd', 'do' and 'testDo' function, etc.)
+- use constraints by adding 'assert' or 'static_assert's to lookup value errors
+immediately. Then compile these constraints out, using a non-debug build.
+
+5. Use a static analyzer for pre-compile / compile-time code analysis. ('linter')
+- a compiler is already such an analyzer, showing some warnings / errors during
+compile-time.
+- a pre-compile analyzer can also be used: cppcheck, clang, clang-tidy, cpplint,
+etc. The static analyzers DO NOT NEED to run the actual program.

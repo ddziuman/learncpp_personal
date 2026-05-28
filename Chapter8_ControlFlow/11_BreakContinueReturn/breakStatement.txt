@@ -1,0 +1,8 @@
+'break' statement -- type of jump control statement, that is used to break out of
+the while/do-while/for loops or switch statements.
+After 'break' execution continues from the next statement after the block being broken out of.
+
+For 'switch' statements, 'break' signifies the end of a case to prevent its fallthrough to the next ones.
+For loop statements, 'break' signifies the early loop exit (or the only way out for infinite loops!).
+
+In case of nested loops, 'break' only breaks out of the innermost one it is used in.

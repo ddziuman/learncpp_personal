@@ -1,0 +1,19 @@
+Value-returning function is a function that 
+    1. has any non-void returning type in its definition
+    2. has a return statement with a specific value being returned to caller
+returning type + missing return statement = undefined behaviour
+
+A return statement is:
+return <return expression>;
+
+    1. <return expression> is evaluated to produce a value
+    2. this value is COPIED back to the caller (the "return value")
+    3. Function ends, control returns to the caller
+
+The process of returning a COPIED value is called "return by value".
+When function returns by value, this value is either:
+    a) stored in the anonymous temporary object, that is destroyed by the end
+    of the statement it was used in
+    b) directly used in the context of the statement (skipping the part of
+    temporary object, for example local variable is returned)
+Return expression will always evaluate to an OBJECT of return type.

@@ -1,0 +1,15 @@
+It is a common need to have CONSTEXPR global variables used in multiple places throught codebase, but it is
+not possible by the definition -- 'constexpr' requires them to be defined "in place".
+
+On of the main sharing methods was introduced  in pre-C++17 
+and is performed by providing CONSTEXPR DEFINITIONS in header files right away.
+This way the variables are shared by creating internal linkage duplicates throughout the including files.
+
+Advantages:
+- compile-time optimize-out is possible due to 'constexpr'
+- works prior to C++17
+
+Trade-offs:
+- each header-including code file now contains their own duplicate definitions (exec.size!)
+- each header-including code file is needed to be recompiled every time the header is updated (compile times!)
+

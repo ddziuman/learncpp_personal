@@ -1,0 +1,14 @@
+Chosen strategy: running the program
+
+The program is run
+|
+|__Reproduction of error
+|   |
+|   |__Find a recurring pattern (circumstances, user inputs)
+|   |  ["If A,B,C and the value provided is 1,2,3, then error occurs"]
+|   |
+|   |__Gather information from a run
+|   |  ["The error is with the way values are calculated / transferred / printed"]
+|   |
+|   |__Narrow down the problematic zone (eventually)
+|   |  ["The problem is definitely between these two points in code"]

@@ -1,0 +1,4 @@
+Scientific notation -- a way to represent large-scale decimal numbers
+(both integers and floats), using the following form:
+
+<significant> * 10^<exponent>, or <significant>e<exponent>

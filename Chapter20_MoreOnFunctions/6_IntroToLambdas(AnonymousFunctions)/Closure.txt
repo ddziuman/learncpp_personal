@@ -1,0 +1,3 @@
+Closure (in CS) -- an unnamed function object, capable of capturing variables in scope.
+
+(In C++) closures are implemented via lambda expressions.

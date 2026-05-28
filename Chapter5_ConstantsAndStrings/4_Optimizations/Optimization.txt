@@ -1,0 +1,17 @@
+Optimization -- a process of modifying software to make it work more efficiently.
+(spend less resources, run faster, etc.).
+
+Optimizations:
+    Manual 'by-hand' optimizations:
+        Using profiler program -- a special software to monitor how much a given
+        part of the running program impacts overall program performance / resources
+
+        Using high-level improvements (paradigms, principles, algorithms, concepts)
+
+    Automatic optimizations:
+
+        Using optimizer programs (including compiler) -- special software to make
+        low-level in-code temporary changes that improve the program performance
+        on a given architecture.
+        Compiler optimizations are very configurable
+    

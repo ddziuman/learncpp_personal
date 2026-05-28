@@ -1,0 +1,6 @@
+A pointer object itself can be made 'non-const' (default) or 'const' (adding 'const' after *)
+
+- non-const pointers CANNOT CHANGE THEIR ADDRESS to point at another object.
+- const pointers CAN CHANGE THEIR ADDRESS to point at another object.
+
+Const pointers to non-const CAN STILL ASSIGN NEW VALUE TO POINTED OBJECT by dereferencing.

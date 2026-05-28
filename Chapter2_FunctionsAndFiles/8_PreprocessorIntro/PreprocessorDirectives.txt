@@ -1,0 +1,15 @@
+Preprocessor Directive -- a type of instruction in C++ source file that
+is getting scanned by the preprocessor in order to modify contents of the file
+in some way, before compiling it.
+
+After the preprocessing phase, all Preprocessor Directives are resolved and are
+stripped away from the source.
+
+Unlike statements, preprocessor directives are separated by '\n' [newline] char
+and always start by '#' symbol: "#<directive> <directiveArgs>\n"
+
+Alike compilation, preprocessor directives are executing file by file, in
+isolated manner, not affecting each other from different files
+
+
+For the list of learned directives see "Learncpp.com/Directives/" folder

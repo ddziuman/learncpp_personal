@@ -1,0 +1,12 @@
+User-defined type -- a custom defined compound type that is built upon
+fundamental types or other compound types to implement more complex types.
+
+User-defined types in C++ are divided in 2 categories: 
+    * ENUMERATED TYPES (unscoped and scoped enumerations);
+    * CLASS TYPES (classes, structs, unions).
+
+Formally (in standard), "user-defined types" include those types shich are
+    - defined in the program / 3rd-party library
+    - defined in standard library (for example, 'std::string')
+    - defined in compiler extensions (for example, for Windows/Unix OS)
+But casually, they are used also called "program-defined types".

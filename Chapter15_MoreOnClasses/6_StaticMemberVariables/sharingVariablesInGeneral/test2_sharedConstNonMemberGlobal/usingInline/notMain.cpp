@@ -1,0 +1,1 @@
+inline const int x {-50};

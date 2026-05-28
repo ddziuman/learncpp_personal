@@ -1,0 +1,8 @@
+Bit is the most atomic data fragment stored in memory that is represented by either 1 or 0.
+
+Byte is the most atomic ADRESSED data fragment that consists of 8 bits.
+Therefore, the minimmum variable object size is 1 byte.
+
+Bit manipulation -- given an accessable object, this is modifying its individual bits.
+Bit manipulation is often used in algorithmic tasks (encryption, compression, graphics, optimization, etc.)
+

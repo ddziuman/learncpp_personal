@@ -1,0 +1,8 @@
+Iterators may get invalidated as a side effect of some other MODIFYING SIDE EFFECT of some operation over
+the container.
+For example, erasing elements, inserting new elements, etc. -- all these operations are INVALIDATING existing iterators.
+(they may become DANGLING: pointing to the wrong memory or the "deleted" (freed) memory)
+
+Good container reference API has explicit marking of whether it invalidates iterators (and which of them) or not.
+
+Iterator invalidation ALSO AFFECTS range-based for loops!

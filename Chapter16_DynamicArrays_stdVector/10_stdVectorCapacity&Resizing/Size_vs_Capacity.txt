@@ -1,0 +1,5 @@
+The length/size of a vector is how many elements are “in use”.
+The capacity of a vector is how many elements have been allocated in memory.
+These 2 definitions are generally applicable only for DYNAMIC containers, such as dynamic array.
+
+When accessing container elements, a subscript is only valid between [0 - (LENGTH - 1)], not CAPACITY!

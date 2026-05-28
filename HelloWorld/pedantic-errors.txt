@@ -1,0 +1,2 @@
+When adding -pedantic-errors flag to GCC, you ALSO disable the compiler extensions!
+(things which are only compiler-dependant and make our C++ non-standard)

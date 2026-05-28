@@ -1,0 +1,19 @@
+Void pointer -- a special typeless pointer (void*) that can point at
+the object of any type at the given point of time.
+
+Void pointer is not dereferencable (a defined ILLEGAL behaviour).
+In order to use the object void pointer pointing at (or 'delete' it), we have to CAST IT to the pointer-to-object type FIRST.
+(static_cast<T*>(<void pointer>))
+
+Void pointers is C-style inherited way of avoiding type checking to allow having the SAME FUNCTIONS work with DIFFERENT TYPES.
+Their usage is prone to errors (for example:) that are not checked in compile-time
+int nValue {5};
+printValue(&nValue, Type::cstyleString);
+
+...Void pointers have been used earlier, instead of
+- function overloading
+- templates
+...long before these were a type-safe compile-time-checking alternative
+
+
+

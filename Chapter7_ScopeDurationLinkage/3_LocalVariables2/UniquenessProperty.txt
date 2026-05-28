@@ -1,0 +1,3 @@
+Each local variable within a block scope is UNIQUE in this scope, meaning there are no naming collisions.
+Otherwise, ODR rule #1 is omitted and we get a compilation error.
+

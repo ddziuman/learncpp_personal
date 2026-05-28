@@ -1,0 +1,14 @@
+Expression is a sequence of literals, variables, operators, function calls,
+which evaluates into a single value.
+
+Expressions can be part of statements. A statement, consisting of purely an
+expression, is called Expression Statement.
+    x = 5  --> an expression
+    x = 5; --> an expression statement
+
+    1 + 2  --> an expression
+    1 + 2; --> an expression statement 
+
+Expressions can include operations and function calls, therefore 
+    * there MAY OR MAY NOT be evaluated value
+    * there MAY OR MAY NOT be side-effects

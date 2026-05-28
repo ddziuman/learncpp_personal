@@ -1,0 +1,7 @@
+RAM (random access memory) -- this is where our OS and running program stored during execution.
+
+On startup, there is a portion of RAM reserved for the program itself, and also
+a portion of RAM is reserved for extra use (file reading, networking, user inputs, etc., which were not present on startup)
+
+RAM can be represented as a long sequence of indexed boxes. [e.g. "membox" in BASIC]
+Direct access to the boxes is sometimes possible, even in high-level language like C++, but not recommended.

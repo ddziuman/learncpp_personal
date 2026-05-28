@@ -1,0 +1,33 @@
+When defining auto-pointer class (smart pointer) that is smart enough to delete after itself going out of scope,
+we may easily FORGET that classes also support auto-generated COPY SEMANTICS in the form of
+- copy constructors (initializing new instance based on existing; also is called when passing by value)
+- copy-assignment operator= (assigning an existing instance with another instance).
+...which, if not handled properly, leads to doing SHALLOW COPYING of pointers -- having multiple auto-pointers owning a single resource.
+--> which finally leads to having dangling pointers and UB.
+
+(this is also a core reason behind the Rule-of-3).
+
+There are multiple ways of handling copy semantics:
+- a) explicitly deleting the copy constructor and copy-assignment operator (= delete;)
+
+- b) explicitly define them, and doing DEEP COPYING instead of SHALLOW copying (might be expensive for smart pointers!)
+
+[Pre-C++11 approach]
+- c) explicitly define them, replacing copy semantics with MOVE SEMANTICS, transferring/"moving" OWNERSHIP of the raw pointer
+from the source to the destination smart pointer object. 
+This avoids copying, but requires losing the ownership for source object and only works if source object is modifiable (non-const).
+This exact way of 'copy semantics replacement' with 'move semantics' was also implemented in now deprecated C++98 'std::auto_ptr'.
+, because at the time -- C++ language couldn't differentiate 'copy' from 'move'.
+
+The other problems of this apporach c) include:
+- unnecessary moving when PASSING BY VALUE (leading to losing ownership altogether and deleting, and having nullptr-pointers
+still in scope of the caller)
+- incompatibility with arrays (C-style array can be used, but it's going to be mismanaged because of the 'delete', and not using
+the 'delete[]' operator, leading to MEMORY LEAKS)
+- incompatibility with most 'std' containers and algorithms. This is because standard library always assumes, that when
+the copy is being made, it actually makes a copy, not a move.
+
+'std::auto_ptr' was completely removed since C++17.
+
+(Moreover, writing 'res1 = res2' and having 'res2' modified is usually UNEXPECTED, and leads to inadvertent bugs, we
+might have no idea there's move semantics instead of copy semantics in the first place).

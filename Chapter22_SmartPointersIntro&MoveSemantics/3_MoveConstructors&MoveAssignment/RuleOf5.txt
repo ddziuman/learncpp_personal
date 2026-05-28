@@ -1,0 +1,12 @@
+Since C++11, the "rule of 3" concept evolved into the "rule of 5" concept.
+If we actually need a user-defined or deleted
+a) destructor
+b) copy constructor
+c) copy-assignment operator=
+d) move constructor
+e) move-assignment operator=
+...then we most likely are dealing with DYNAMIC MEMORY ALLOCATION, and we most likely better handle all 5 of these above,
+creating a fullstack RAII-type, which can then safely be used within "Rule-of-0" class through composition, or some other relation.
+
+
+

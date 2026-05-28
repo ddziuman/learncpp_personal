@@ -1,0 +1,8 @@
+'= delete;' specifier after signature allows to "block" or forbid certain function overloads with
+certain argument type combinations from being called.
+
+Despite these functions are 'deleted' from calling, they are still considered
+a part of FUNCTION MATCH-RESOLVE ALGORITHM (topic 11.3), may cause compiler errors
+when exactly-matched or ambiguous errors when evenly matched with others.
+
+'= delete' specifier is a good use case for templated types.

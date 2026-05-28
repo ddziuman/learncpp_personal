@@ -1,0 +1,8 @@
+Variables which are local are part of the local (more correctly: block) scope.
+
+The relation between a variable and its block is that variable is ACCESSIBLE from within its block, and not outside.
+(block - '{}'-denoted sequence of statements).
+
+Variables are IN SCOPE from the point of definition to the point of block end.
+
+It is recommended to limit scope of variables as much as possible, as close as possible to their first use.

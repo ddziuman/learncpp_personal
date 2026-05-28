@@ -1,0 +1,9 @@
+When:
+1. Global is the single-purpose unique in itself object
+2. Global is going to be used everywhere in the program
+For example, a logger file to make runtime logs all the time
+
+How:
+1. Better put them all in namespaces to avoid any naming collisions
+2. Internal global + external access function is better than direct external global
+3. Try keeping functions "pure" from globals and instead put globals as additional arguments (modularity)

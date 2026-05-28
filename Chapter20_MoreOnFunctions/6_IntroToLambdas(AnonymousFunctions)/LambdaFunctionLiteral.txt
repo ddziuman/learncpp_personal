@@ -1,0 +1,6 @@
+The lambda expression can be defined in various ways, but the most important
+benefit is that it is always FUNCTION-SCOPED and usually is CLOSE TO FIRST USE.
+Regular functions must be defined OUTSIDE OF A FUNCTION, in the outer scope.
+
+Function literal -- a literal definition of lambda expression [usually passed directly to another function as callback].
+(but remember -- lambda itself is not a function (it's a functor)! "function literal" just means "lambda expression literal").

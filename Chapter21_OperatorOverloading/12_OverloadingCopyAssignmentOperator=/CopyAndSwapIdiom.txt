@@ -1,0 +1,5 @@
+Copy-and-swap idiom is just another way of handling self-assignments (not a self-assignment guard, as in 3. example)
+
+https://stackoverflow.com/questions/3279543/what-is-the-copy-and-swap-idiom
+
+In-depth dive is done by myself in 22.3.

@@ -1,0 +1,31 @@
+Non-member functions should generally be PREFERRED over polluting class with a lot of member functions.
+
+1) Non-member functions make public interface SMALLER and EASIER to UNDERSTAND.
+
+2) Non-member functions can only access public interface, so there's NO POSSIBILITY TO ACCESS data DIRECTLY.
+[meaning they have less potential to introduce errors?]
+
+3) Non-member functions do not NEED UPDATE (ideally) as consequence of using public interface,
+ if 'class' implementation changes.
+
+4) Non-member functions are easier to DEBUG.
+
+5) Non-member functions will contain application-specific data and logic, while 'class' will keep
+only the reusable portions of implementation.
+[for example, 'print()' is application-specific function, so it should be made non-member]
+
+Prefer implementing functions as non-members when possible 
+(especially functions that contain application specific data or logic).
+Also generally prefer non-members for functions that do not change object's state.
+
+On the other hand, prefer member functions when:
+a) language restriction (i.e. constructors, destructors, virtual functions, certain operators, etc.)
+b) need to access non-publicly-exposed private/protected members of a class
+Of course, there are exceptions to these "rules of thumb"
+
+If preferring non-member function would require adding access functions, then add them ONLY IF they are used
+in multiple places [access functions EXPOSE inner state of the class, which can be dangerous sometimes,
+allowing user to potentially violate class invariant].
+
+More on the topic of preferring non-member functions:
+https://embeddedartistry.com/fieldatlas/how-non-member-functions-improve-encapsulation/

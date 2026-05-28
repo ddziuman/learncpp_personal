@@ -1,0 +1,7 @@
+Literal -- unnamed constant value with a type.
+Examples: 5, 2.1, 3.12e35, '1', "Hello", true
+
+Literal type is DEDUCTED from the value itself and possible literal suffixes. 
+
+Literals are not objects, because they are not allocated in memory for long and
+are almost always "destroyed" right after their usage.

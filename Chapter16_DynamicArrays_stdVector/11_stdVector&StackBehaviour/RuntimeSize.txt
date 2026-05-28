@@ -1,0 +1,9 @@
+Size (count of elements) of the container is not always known at compile-time, it may
+be known just in runtime: for example, when USER defines the size by the number of elements entered.
+
+1) Size is directly asked from user: not best choice for when user may also be unsure
+2) Size is guessed first, and then increased algorithmically by parsing ALL user input at once: complex and might lead to bugs
+3) Capacity is guessed first, and then size is increased GRADUALLY by user inputting elements, treating container as LIFO-stack.
+
+The third stack-like approach is the most adaptive for runtime-defined sizes of the container.
+Stack gets represented as std::vector (or other container supporting Stack API), and is treated as such.

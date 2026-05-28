@@ -1,0 +1,22 @@
+Signed integer is a type category (short, int, long, long long) which can
+represent negative and positive integer numbers, and 0.
+
+Integer types in C++ are signed BY DEFAULT, if no other modifier is provided:
+(   "int"       is synonym to "signed int", 
+    "short"     is synonym to "signed short int", 
+    "long"      is synonym to "signed long int",
+    "long long" is synonym to "signed long long int"    ).
+
+
+The unique value pool for an N bits object is 2^n.
+Suppose we want to EQUALLY divide both negatives and positives, then we do:
+2^n/2 = 2^(n-1) values for negatives.
+2^n/2 = 2^(n-1) values for positives.
+
+Therefore, including and considering 0 as "positive", we state that:
+- signed integer values range is [-2^(n-1), 2^(n-1) - 1]
+(where "-1" part is the 0 value)
+
+This range was built, taking into account the "two's complement" binary representation.
+(Prior to C++20, there were permitted "sign magnitude and one's complement" representations)
+ 

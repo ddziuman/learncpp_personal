@@ -1,0 +1,24 @@
+
+
+
+<<FUNCTION TEMPLATE SHARING>>
+In order to perform FUNCTION INSTANTIATION, a compiler needs to see full function template.
+    [what to clone from, if there's no template visible?]
+If function template is defined ELSEWHERE from function call, then compiler is not able to generate anything from the call.
+
+- Therefore, function templates are exceptions to ODR-rule and can have IDENTICAL definitions among different source files.
+- function templates most likely AREN'T COMPILED INTO BINARY at all.
+
+<<FUNCTION INSTANCES SHARING>>
+Function instanecs, that get IMPLICITLY INSTANTITED during compile-time the templates,
+- are made implicitly INLINE, to not cuase ODR rule.
+  They are going to be merged during link-time, if all of them are IDENTICAL.
+
+<<HOW TO>>
+As we already know, 'inline' are usually placed in header files, as they can be
+explicitly included and 'inline' functions are allowed to have identical definitions in different files.
+As function templates are treated similarly to 'inline', and need to be fully seen to generate function instances:
+- PUT FUNCTION TEMPLATES IN HEADER FILES
+
+- FUNCTION INSTANCES are going to be implicitly generated, one template parameter set per one source file.
+Then linker will de-duplicate them during link-time.

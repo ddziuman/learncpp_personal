@@ -1,0 +1,10 @@
+Why not just use C-style strings instead of 'std::string' / 'std::string-view'?
+
+Because they have a lot of constraints and little to no API to work with.
+1. C-style string literals occupy memory from the start to the end of runtime.
+2. C-style string variable cannot be directly assigned a new value
+3. Undefined behaviour after narrowing C-style strings (larger to shorter copy)
+4. Null-terminator has to be accounted when counting string length
+
+C-style string literals should mainly be used for initialization of 'std' strings.
+

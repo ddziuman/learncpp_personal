@@ -1,0 +1,13 @@
+Logical operators do not follow the 'distributivity' rule, usual for arithmetic operations.
+That means, that for example, !(x && y) IS NOT EQUAL TO (!x && !y).
+                              !(x || y) IS NOT EQUAL TO (!x || !y).
+
+Instead of the usual distribution, we apply De Morgan laws to distribute such expressions properly:
+
+!(x && y) ==> !x || !y
+
+!(x || y) ==> !x && !y.
+
+These laws can are easily proved using truth tables for values X, Y.
+
+

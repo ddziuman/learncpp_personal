@@ -1,0 +1,8 @@
+Standard C++ types are those types which are provided by C++ standard library
+(mostly from the 'std::' namespace).
+
+They can be either:
+- primitive (e.g. std::nullptr_t)
+    or
+- compound  (e.g. std::cout, strings)
+, and sometimes are separated into their own "category of types"

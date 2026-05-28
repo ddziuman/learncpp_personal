@@ -1,0 +1,14 @@
+Semantic error is a type of error that is syntatically valid, but violates
+the intended logic of the language/program. 
+
+Examples are:
+1. Types mismatch in the value-returning functions
+(or a provided type in a non-value returning function)
+2. Variables with no initializer
+3. "Dead" (unreachable) code immediately after the return statements.
+
+
+
+
+These errors ARE NOT usually caught by the compiler, but they CAN be
+detected using an integrated debugger tool or via any other debugging techniques

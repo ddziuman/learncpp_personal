@@ -1,0 +1,10 @@
+Container class -- a specific implementation of container type, that is part of STL Containers library.
+https://en.cppreference.com/w/cpp/container.html
+
+
+[*apart from C++ STL, can occasionaly be applied to any container class implementing a container]
+For example, there are:
+- C-style arrays (which doesn't fully adhere to C++ "container" requirements)
+- std::vector<bool> (a specially optimized std::vector container template specialization)
+- std::string (which doesn't fully adhere to C++ "container" requirements)
+The requirements are: https://en.cppreference.com/w/cpp/named_req/Container

@@ -1,0 +1,18 @@
+Type qualifier -- a special keyword used before an existing type, that modifies
+the associated object's behaviour. 
+Type qualifiers are considered part of types, but may be absent.
+Since C++23, there are 2 type qualifiers: 'const' and 'volatile'
+
+'const'-qualifier -- makes associated object value constant, and so requires
+its initialization at the point of definition.
+
+'const' type qualifier can be used to define 
+    1) constant variables
+    2) constant parameters
+    3) constant returning values
+
+
+'volatile'-qualifier -- makes compiler disable certain optimizations by telling
+that object value will change very frequently, at any moment.
+
+'volatile' is like the OPPOSITE of 'const'.

@@ -1,0 +1,8 @@
+operator>> with strings:
+
+1. If buffer already contains non-ws chars --> extracts them, stops on first ws char
+2. Waits for user input ("       Hello, world!\n")
+3. Trims leading spaces from input ("Hello, world!\n")
+4. Extracts the value until the first ws char (Value = "Hello, world!")
+
+<after this, "\n" still remains in buffer>

@@ -1,0 +1,37 @@
+Remainder operator '%' performs integer division operation and then returns
+the remainder of this operation.
+Remainder operation only properly works with integer numbers.
+
+So: [a >= 0, b > 0]
+6 / 2 = 3;
+6 % 2 = 0;
+
+7 / 3 = 2;
+7 % 3 = 1;
+
+1 % 3 = 1;
+0 % 3 = 0;
+
+    [a < 0, b > 0]
+
+Mathematically, there's a common confusion between "remainder" and "modulo" operations.
+In C++, '%' remainder operation is often called "modulo", but ACTUALLY ISN'T.
+In mathematics, "modulo" is treating 'a mod b' when a < 0 as 'a mod b' = 'b - (|a| % b)'
+In C++, "remainder" is treating 'a % b' when a < 0 as 'a % b' = c, where c < 0.
+
+So, the difference is, "modulo" mod operation performs integer division and is constrained for non-negative remainder 'r' >= 0.
+C++ "remainder" '%' operation performs integer division and the remainder 'r' is not constrained.
+So:
+-21 mod 4 = 3 (mathematics)
+-21 % 4 = -1 (in C++)
+-30 % 7 = -2
+
+    What if:
+    [b = 0] -- undefined behaviour
+    [a >= 0, b < 0] -- same as [a >= 0, b > 0] (sign of b is ignored)
+    [a < 0, b < 0]  -- same as [a < 0, b < 0]  (sign of b is ignored)
+
+
+POSSIBLE USE-CASES:
+    - is A even or odd?     (a % 2 != 0)
+    - is A divisible by B?  (a % b != 0)

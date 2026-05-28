@@ -1,0 +1,24 @@
+From chapter 1.Expressions we know that expression is a sequence of literals, 
+objects, operators, function calls, which:
+- may evaluate to a value
+- may cause side effects
+
+In general, there are RUNTIME and COMPILE-TIME properties of expressions:
+
+Runtime properties: 
+    - side effects (print, files, object update, etc.)
+    - value (evaluation for expressions in non-'constexpr' context)
+
+Compile-time properties:
+    - value (evaluation for expressions in 'constexpr' context)
+        [compiler error if expression value is not compile-time-computable]
+
+    - type (of value, object or function)
+        [compiler error when type is not suitable in the context expression is in]
+
+    - value category (lvalue/rvalue)
+        [compiler error when using rvalue expression where lvalue expression is needed]
+
+
+
+

@@ -1,0 +1,32 @@
+<REQUIREMENTS / LIMITS>:
+
+1) The following operators cannot be overloaded: "?:", "::", "sizeof", ".", ".*", "typeid", and casting operators.
+
+2) Only EXISTING operators can be overloaded. (there's not possibility to define "our own" custom operators like operator**)
+
+3) At least 1 of the operands MUST BE USER-DEFINED TYPE (see definition in topic 13.1)
+
+4) Operator overloads can even be defined with "standard" user-defined types, such as 'std::string'.
+   The problem is, don't define such an overload with BOTH "standard"-type operands -- it might become defined in future standards of the C++!
+    (unsafe, like for example "operator(std::string, int)")
+
+5) Number of operands CANNOT BE CHANGED for the operator (arity)
+
+6) All operands keep their DEFAULT PRECEDENCE and ASSOCIATIVITY properties, and it cannot be changed.
+   This might cause some unexpected errors of using the overloaded operator, when wrong assumptions are made.
+
+<RECOMMENDATIONS>:
+
+1) Try making such operator overloads, that semantically work as close as possible to the original.
+    [don't make operator+() do the subtraction of operator-(), etc.]
+
+2) If the semantic meaning of operator is unclear -- it's better to define a regular non-operator function instead.
+    [i.e., operator-() doesn't make sense for 'std::string']
+
+3) Custom operator overloads should ADHERE to the return way/value of the original.
+   [for non-modifying operators -- return result by value
+    for leftmost-modifying operators -- return the leftmost operand by reference,
+    etc.]
+
+
+

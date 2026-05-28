@@ -1,0 +1,15 @@
+Sequencing side effects -- another property of a given operator that is strongly
+coupled with the order of operand evaluation.
+
+Sequencing defines whether the side effects within previous operand are going to be
+applied before switching to evaluation of next operand.
+
+In 99.9% cases (except pre-c++17 function call argumnets),
+if an operator DEFINES order of operand evaluation,
+then the sequencing of side effects is ALSO DEFINED in this same order.
+
+The DANGER of UNDEFINED BEHAVIOUR is when for a given operator:
+- order of operand evaluation and therefore - sequencing side effecfts are NOT SPECIFIED
+- side effects from one operand affect the evaluation of another operand of this same operator.
+(for example, x + ++x  is UB,
+ but          x && ++x is okay)

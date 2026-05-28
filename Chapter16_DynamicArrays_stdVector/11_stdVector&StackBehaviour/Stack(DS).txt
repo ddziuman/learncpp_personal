@@ -1,0 +1,29 @@
+Stack -- a container data type that follows the principle of LIFO (last-in - first-out).
+[In C++] stack is not a separate type, but a set of API operations, that implement LIFO and are added
+to other container types, that support EFFICIENT adding/removing elements from the end.
+(such as 'std::vector', 'std::deque', 'std::list').
+
+LI means that elements are only inserted on the top (end) of the stack ["push" operation]
+FO means that elements are only removed from the top (end) of the stack ["pop" operation]
+
+"pop" is also usually RETURNING the element being removed from the stack [optional]
+
+Other [optional] parts of Stack API:
+a) "peek"/"top" -- get the last element in the stack, without removing it
+b) "empty"      -- stack is empty or not?
+c) "size"       -- how many elements are in stack?
+
+
+<<EXAMPLES>>
+Function Call stack is an example of stack containing entries of functions called, in order.
+
+<<VISUALIZATION OF STACK>>
+       (Stack: empty)
+Push 1 (Stack: 1)
+Push 2 (Stack: 1 2)
+Push 3 (Stack: 1 2 3)
+Pop    (Stack: 1 2)
+Push 4 (Stack: 1 2 4)
+Pop    (Stack: 1 2)
+Pop    (Stack: 1)
+Pop    (Stack: empty)

@@ -1,0 +1,21 @@
+Functions can also return 'by reference', meaning they avoid creating COPIES of return values, but rather
+create references to the return values.
+    [the return value becomes a reference, so "formally" this is still a copy, but of the reference, not of an object]
+
+
+Objects returned by reference must OUTLIVE beyond the scope of the function returning the reference,
+    or a DANGLING REFERENCE will result.
+Never return a (non-static) local variable or temporary by reference -- it's just going to be destroyed.
+    [the return value reference is created at the time temporary is still ALIVE
+     the temporary reference in the caller that got copied immediately becomes DANGLING because temporary is already DESTROYED]
+
+
+There are a few ways of 'preserving' the object, when returning by reference:
+    - use 'const static' local variable as referenced object to prevent expensive copy of it
+    [non-const 'static' wouldn't make sense -- as any returned reference would point at the same, modifiable object]
+    - use 'const' global variable as referenced object, to encapsulate global access to it
+    - use reference parameter referant as referenced object
+        [if referant is caller's local variable, then it 100% persists]
+        [if referant is temporary, there's a guarantee that object's lifetime is extended for reference parameters, and when returning
+        this same reference parameter, object is still ALIVE, until the end of expression it was created in the caller]
+    

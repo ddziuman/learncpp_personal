@@ -1,0 +1,20 @@
+Since C++11, there 'move semantics' is now distinguishable from 'copy semantics', due to having RVALUE REFERENCES.
+
+Therefore, there was added a 'move assignment operator=' member operator overload, whose sole puprpose is to MOVE OWNERSHIP
+FROM THE REFERENCED OBJECT of the RVALUE REFERENCE argument to the target existing lvalue object of the class type T.
+Basically, this is a special case assignment operator=, for those assignments, which base on RVALUES.
+
+(example: 
+T resource;
+resource = generateResource(); -- move assignment operator= (T& operator=(T&& temp) noexcept) shall be called) (otherwise - fallback to 'copy-assignment operator=')
+(notice the parameter: RVALUE REFERENCE TO NON-CONST, instead of LVALUE REFERENCE TO CONST as in 'copy-assignment operator=')
+(notice: move-assignment operator= should be noexcept -- further topic 27.9)
+
+This avoids doing:
+- unnecessary deep copying / multiple redundant dynamic memory allocations.
+
+...when we can just move ownership from the short-living temporary object into the target existing 'resource'.
+
+
+
+'Move semantics' is generally faster than 'Copy semantics', because no new memory gets allocated.

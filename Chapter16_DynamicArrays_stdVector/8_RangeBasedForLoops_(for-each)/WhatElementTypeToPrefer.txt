@@ -1,0 +1,8 @@
+For element declaration type in range-based loops, use:
+
+a) auto when you want to modify copies of the elements.
+b) auto& when you want to modify the original elements.
+c) const auto& otherwise (when you just need to view the original elements).
+
+'auto' may be replaced with actual element type, if you DON'T want to use type deduction.
+

@@ -1,0 +1,11 @@
+A literal is a constexpr value that is inserted into the source code. 
+A literal type is a type that can be used as the type of a CONSTEXPR value. 
+A literal always has a literal type. 
+However, a value or object with a literal type (say, a class object) need not be a "literal".
+
+Literal types include:
+- Scalar types (those holding a single value, such as fundamental types and pointers)
+- Reference types
+- Most aggregates
+- Classes that have a CONSTEXPR CONSTRUCTOR
+Others can be seen in cppreference.

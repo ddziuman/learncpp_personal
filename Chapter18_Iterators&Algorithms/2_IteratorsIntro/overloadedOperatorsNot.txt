@@ -1,0 +1,2 @@
+1) For iterators, it is recommended to use operator!= for comparison, instead of relational ones, because
+for some iterator types these </> might not be defined

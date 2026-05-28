@@ -1,0 +1,2 @@
+Services are non-interactive applications that typically run silently in the background 
+to perform some ongoing function. An example of this would be a virus scanner or some OS background services.

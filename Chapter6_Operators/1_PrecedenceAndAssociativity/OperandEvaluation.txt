@@ -1,0 +1,42 @@
+When about to compute an operation, given all precedence/associativity rules are
+in tact (operators are grouped with their operands), what we are left with is just
+an operator and its provided operands, like:
+
+a + b;
+(a*b) + (c*d)
+
+The question is,
+What will evaluate first in (a + b)       -- a or b? 
+                         in (a*b) + (c*d) -- (a*b) or (c*d)? 
+                         in (a*b)         -- a or b? 
+                         in (c*d)         -- c or d?
+
+Operand evaluation order -- order in which given operation's operand expressions
+are going to be evaluated.
+C++ does not specify the rules of operand evaluation order for each operator (mostly implementation-defined behaviour)
+BUT it does specify the order for some operators (all assignments =, logical &&, etc.)
+
+Clang compiler usually performs L->R operand evaluation, but may also choose other variants, even non-sequential.
+GCC compiler usually performs R->L operand evaluation, but may also choose other variants, even non-sequential.
+
+
+
+Does it even matter? 
+    Well, in cases where THERE ARE NO SIDE EFFECTS --> it doesn't. (side effects -- look next topic).
+  
+    But in cases where THERRE ARE SIDE EFFECTS --> it does when other operands depend on these side effects!,
+        (for example, in x + (++x), operand "++x" causes side effect on x, and operand "x" is dependant on these)
+        (for example, in x + (++y), operand "++y" causes side effect on y, but y is not more used in expression, so it doesn't matter)
+        (for example, function call (getInput(), getInput()), both operands of call cause side effects of console inputting,
+        user may expect to input arguments in order, but 'getInput()' #1 or 'getInput()' #2 may be evaluated in any order!)
+     
+    So, it's better to divide such side-effect-prone operations on different subsequent statments:
+        (for example, x + (++x); ==> ++x; x + x;)
+        (for example, func(getInput(), getInput()) ==> int x {getInput()}; int y {getInput()}; func(x, y);)
+
+TO AVOID unexpected behaviour cased by unspecified order of operand evaluation, one should always
+find ways to "unbind" from this order by making operands deterministic.
+For example, user input by itself has side effects, it's NOT DETERMINISTIC, and by evaluating in any order may cause unexpected behaviour.
+On the other hand, user input first put into variable, the variable is DETERMINISTIC, and can safely be evaluated in any order.
+One way of making operands always DETERMINISTIC, is taking out NON-DETERMINISTIC parts into another statement, making them DETERMINISTIC
+and not dependant on operand evaluation order.

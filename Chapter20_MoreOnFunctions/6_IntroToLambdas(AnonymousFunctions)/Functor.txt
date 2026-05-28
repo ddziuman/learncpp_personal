@@ -1,0 +1,2 @@
+Functor (in C++): an object that overloads operator() and therefore becomes CALLABLE, like a function.
+Lambda expressions (in C++) are an example of FUNCTORS.

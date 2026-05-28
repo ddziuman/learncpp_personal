@@ -1,0 +1,15 @@
+#define -- a macro creation directive. Macros are temporary identifiers
+which might be replaced by some substitutions directly in C++ source text.
+
+Some legacy C/C++ code used #define with substitutions to identify literal
+values in code, without actually putting them into variables. 
+    [but this use case can be replaced by modern C++ features]
+
+There are also macros with no substitutions, used in conjunction with conditional
+compilation directives #ifdef or #ifndef
+
+Macros can be #defined in an object-like way: #define IDENTIFIER substitution,
+or in a function-like way: ???
+
+Object-like macro definition with substitution: #define IDENTIFIER substitution
+Object-like macro definition without subsutitution: #define IDENTIFIER

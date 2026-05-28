@@ -1,0 +1,34 @@
+Using ellipsis is dangerous because:
+    - C++ completely SUSPENDS type-checking with ellipsis(...), no type declarations nor checks 
+        -- which may lead to UB if called with wrong types
+    
+    - The ellipsis function has to ENSURE the caller is able to read it and deduce how to pass <param_list> and ellipsis arguments
+    in a correct way, for it to be correctly parsed by the ellipsis function.
+        -- this leaves a lot of room for error, especially when the caller is not the one who wrote the function
+    
+    - C++ completely THROWS AWAY the number of ellipsis(...) parameters, which therefore requires the CALLER to accept
+    the number of the 'expected' ellipsis through <param_list>, in some way, in order to be able to iterate over ellipsis at all.
+        -- if no info is provided, then ellipsis function would have to just GUESS the rigt amount of 'va_arg' calls,
+         which is very dangerous and may be completely incosistent with the caller.
+    
+        There are methods of solving this specific problem of not tracking the number of ellipsis parameters:
+        a) Pass a length parameter in <param_list>
+        b) Use a sentinel value (in one of the ellipsis arguments)
+        c) Use a formatted decoder string to interpret ellipsis arguments
+
+
+
+To work with ellipsis arguments in a safer way:
+    - choose one of the above methods to track the SIZE and TYPES of arguments: decoder string is the most flexible approach
+    - prefer passing ellipsis arguments of the SAME TYPE, instead of any-type
+
+Instead of ellipsis arguments, the better overall solutions would be
+    - to pass dynamically sized array instead
+    
+    - to use pure "parameter packs"                     (C++11 and above) 
+    [ellipsis-like, but with strong type-checking and some USABILITY CHALLENGES]
+
+    - to use "variadic templates"                       (C++11 and above) 
+    [ellipsis-like, but with strong type-checking and some USABILITY CHALLENGES]
+
+    - to use "fold expressions" with "parameter packs"  (C++17 and above)

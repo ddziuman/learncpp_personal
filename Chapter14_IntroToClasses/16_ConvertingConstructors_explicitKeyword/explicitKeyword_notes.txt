@@ -1,0 +1,15 @@
+For constructors not performing "conversion", there's NO NEED TO MAKE THEM EXPLICIT:
+    - copy constructors
+    - move constructors
+
+Constructors, that are typically left NOT EXPLICIT
+    - default constructors [can be made 'explicit' to disallow deducing '{}' as default object of the class]
+    - multiple-parameter constructors [they are not eligible for implicit conversions ANYWAY]
+                                      [can be made 'explicit' to disallow deducing '{a,b,c} as Object{a,b,c}]
+    
+Constructors, that accept / can accept up to 1 argument, are generally made EXPLICIT, to avoid
+any unexpected implicit conversions happening int(5) --> Dollars(5), std::string_view --> std::string, etc.
+
+There are exceptions to this rule, when 1-argument constructors may be left IMPLICIT:
+    - when argument type and object type are semantically equivalent [i.e. C-style string --> std::string_view]
+    and the conversion is performant

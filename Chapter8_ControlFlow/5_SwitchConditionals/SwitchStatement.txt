@@ -1,0 +1,54 @@
+Switch statement -- a kind of conditional statements that specializes on
+testing the one (integral/enumerated) expression value for equality against a set of different possible values.
+
+Switch statements optimize the testing for equality by:
+- evaluating the expression value ONCE (unlike if-statements that may ALWAYS evaluate even similar expressions over and over)
+- indexing branches of execution with labels ('Jump tabels' technique), which also REQUIRES the evaluated value to be
+of integral / enumerated type (or be convertible to these types).
+Jump tables indexing works similarly to how indexing works in arrays.
+
+Syntax:
+switch(expression) {
+    case <value>:
+        <...>
+        return;
+    case <value>:
+        <...>
+        return;
+    default:
+        <...>
+        return;
+}
+
+'switch' inner expresssion represents the condition value being evaluated ONCE
+
+'case <value>' represents a label for test for equality between the evaluated value and given value.
+'case' label values MUST BE UNIQUE.
+'case' label must be FOLLOWED BY CONSTANT EXPRESSION value.
+The given value and conditional value TYPES MUST MATCH or given value type MUST BE CONVERTIBLE to condition value type.
+'case' branch is terminated by putting on of the leaving indicator statements. Otherwise, the execution path will
+continue sequentially, even intersecting any other 'case' or 'default', because they are not really "blocks", they are just
+indexed places for CPU to jump at (look above: 'Jump tables'). Labels 'case'/'default' do not create nested scope regions, as it
+is with if-statements -- therefore labels are conventionally not indented to not cause impression that they are separate blocks.
+
+When given value and conditional value do not match ("false" case), then it is skipped and jumped to the next case.
+When given value and conditional value match ("true" case), all statements under the 'case' label begin to execute, sequentially,
+until:
+    a) one of the indicators is encountered ('return', 'break', 'continue')
+    b) the end of 'switch' statement
+
+'default' represents a label for fallback case, similar to if's 'else' block (optional)
+'default' case follows all rules which are applicable to any other case.
+'default' case is conventionally placed as LAST CASE in a 'switch' statement, because
+it will only be executed if NO OTHER CASES were matching.
+
+'return' is an indicator of the last statement in a case branch, 
+after which control flow leaves the caller function that contains 'switch'
+
+'break' is an indicator of the last statement in a case branch,
+after which control flow leaves the 'switch' statement
+
+'continue' is an indicator of the last statement in a case branch,
+after which control flow jumps to the next case (does DEFAULT case count here ??)
+
+(there are also 'break' and 'continue' indicators)

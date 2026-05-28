@@ -1,0 +1,17 @@
+Any object can be intepreted as a sequence of bit flags.
+(1 byte object --> 8 bit flags, 2 byte --> 16 bit flags).
+
+Bit flags -- object bits, interpreted as BOOLEAN values.
+A bit flag is "set" if bit value is 1.
+A bit flag is "unset" if bit value is 0.
+If value of a bit flag changes, it's said bit flag has been "flipped" or "inverted".
+
+[because 'boolean' and 'bit' are very similiar, but not quite the same thing:
+ 'boolean' represents a logical type that is either TRUE or FALSE and on the bit level are stored in 8-bit object, while
+ 'bit' represents an atomic part of the object which is either 0 or 1, because computers only understand 0 or 1]
+
+
+To rationally interpret objects as sequence of bit flags, we can either use:
+-- an unsigned integer
+-- std::bitset<size> from <bitset>, where 'size' is a type argument of how many bits in a bitset [no the most memory-efficient]
+-- ? some other traditional more 'comfortable to work with' methods ?

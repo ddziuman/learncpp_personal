@@ -1,0 +1,1 @@
+Literal - a read-only value of some type, hardcoded in the source code, without any saving for further use or modification.

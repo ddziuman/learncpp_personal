@@ -1,0 +1,6 @@
+When 'std::cin' extracts a value whose is outside of the target type range, the following is happening:
+-- 'std::cin' extraction state becomes FAILED
+-- target value is assigned to the closest-in-range value
+-- any further extractions do not happen until 'std::cin' state becomes NORMAL
+
+Overflow errors are handled THE SAME WAY as invalid input errors (detect state - clear state - ignore).

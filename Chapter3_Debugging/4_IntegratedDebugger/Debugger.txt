@@ -1,0 +1,14 @@
+Debugger is a program which allows tracking and examining program state in
+real-time, while the program is running.
+
+Debugger ALSO allows controlling the execution flow of a program.
+(line-by-line, step into / skip a function call, move forward to another
+function, like moving frame by frame in movies).
+
+Debuggers are mostly separate CLI programs, like 'gdb' from GNU Project or
+'lldb'.
+Integrated debuggers are GUI shells over IDEs, like Integrated VSCode debugger,
+that internally uses a traditional CLI debugger, like 'gdb'.
+
+Integrated VSCode debugger is configured in 'launch.json' JSON config file.
+(whilst the build and recompilation command is configured in 'tasks.json' config)

@@ -1,0 +1,42 @@
+Function calls to template instances are still calls -- therefore need to be RESOLVED
+to the appropriate function overloads.
+
+With addition of function template instances, there are now 3 ways a function may be called.
+Each of them compiler interprets in a different way, to find the best-matching function overload.
+
+1. max<int>(1, 2)
+    - compiler looks for the exact function template instance of the provided template arguments (<int>)
+    - if function template instance exists: 
+        - call the existing function template instance;
+      otherwise: 
+        - perform function template instantiation (if possible based on function arguments)
+        - call the generated function template instance
+      not possible: 
+        - compilation error (template instance couldn't be instantiated or arguments are invalid)
+
+2. max<>(1, 2)
+    - compiler tries to DEDUCT template arguments, based on the function argument types and matching templates
+    - if matching function template exists:
+        - choose the function template;
+        - if the function template instance of deducted template arguments exists:
+            - call the existing function template instance
+          otherwise:
+            - perform function template instantiation
+            - call the generated function template instance
+        
+      otherwise:
+        - compilation error (because in case of '<>' compiler looks only among the function template matches)
+
+3. max(1, 2) 
+    - performs the usual resolving algorithm (topic 11.3), but also taking into consideration
+      function templates at Step #1 (among "exact matches"), when trying to deduce template arguments.
+      If happens, that a function template instance AND non-template function are ambiguous at some step, then:
+        - non-template function is PREFERRED over the template instance.
+
+
+Usually, the 3rd, "regular" function call syntax is recommended [max(1,2)],
+because non-template functions, if they are provided in conjunction with templates, 
+are usually intended and, therefore, prioritized.
+
+Anyway, the exact passing of template arguments(<int>) or deducing syntax (<>) 
+will always choose only the template instances, if they are needed, despite having non-template functions.

@@ -1,0 +1,10 @@
+Everytime the CAPACITY of the container is changed,
+the process of MEMORY REALLOCATION is happening.
+
+REALLOCATION is an expensive process that consists of:
+1) Acquisition of memory with new capacity
+2) Previous elements are copied/moved (if possible) to new memory location
+3) The capacity and length are set to the new values
+
+Internally, REALLOCATION may finalize in a completely different place in memory, other than the initial allocation.
+

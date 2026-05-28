@@ -1,0 +1,3 @@
+The main problem in this scenario is that we never can know what else
+can be included BEFORE our header gets included -- and this might change the impact
+of which name is chosen by compiler within a function (ours, intended -- or outside, unexpected)

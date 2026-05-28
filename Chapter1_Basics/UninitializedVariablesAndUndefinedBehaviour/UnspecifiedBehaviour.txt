@@ -1,0 +1,6 @@
+Unspecified Behaviour -- result of executing the code whose behaviour definition
+is DELEGATED TO THE COMPILER, but might not be documented.
+
+Again, Unspecified Behaviour is
+    1. Defined by compiler
+    2. Documented by compiler [a requirement!]

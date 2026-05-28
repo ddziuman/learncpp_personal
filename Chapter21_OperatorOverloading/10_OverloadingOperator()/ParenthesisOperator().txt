@@ -1,0 +1,5 @@
+Parenthesis operator() is the operator which:
+- doesn't have a fixed ARITY (allows arbitrary number of parameters and differentiable overloads)
+- for functions, is used to call them
+- for user-defined types, can be defined as a MEMBER overload function, making the object callable.
+(making the object a FUNCTOR, which can be callable wihout a name and store data at the same time)

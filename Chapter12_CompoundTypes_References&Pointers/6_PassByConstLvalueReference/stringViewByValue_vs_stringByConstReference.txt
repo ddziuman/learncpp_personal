@@ -1,0 +1,34 @@
+C++ string argument will be either:
+- an std::string object
+- a C-style literal object
+- an std::string_view object
+
+Strings are usually not modified within a function, and making full string copies
+is an expensive operation. Therefore, we mostly either use
+    a) string parameters as 'const std::string&' [const lvalue string references] to AVOID copying
+    or
+    b) string parameters as 'std::string_view' to make copying easy / do easy conversions
+
+    In case of references, arguments will be passed by CONST REFERENCE.
+    In case of view, arguments will be passed BY VALUE.
+
+    Which one is better? Mostly -- the 'std::string_view' is the lighter and more flexible solution.
+    - accepting 'std::string' argument, INEXPENSIVE CONVERSION is done to create 'std::string_view'
+    - accepting C-style literal, INEXPENSIVE CONVERSION is done to create 'std::string_view'
+    - accepting 'std::string_view', a COPY of this view is done to create 'std::string_view' 
+        [no new actual string data gets allocated, just a copy of the existing view]
+    So, for each string argument case, 'std::string_view' has an inexpensive, flexible conversion/copy.
+    Moreover, accessing viewed string via direct object is faster, then accessing it by reference.
+
+    On the other hand, when using 'const std::string&', it is also flexible, but EXPENSIVE
+    - accepting 'std::string' argument, INEXPENSIVE REFERENCE is bound
+    - accepting 'std::string_view' argument, an EXPLICIT EXPENSIVE CONVERSION is needed 
+        [the temporary string gets created, so the conversion is expensive!]
+    - accepting C-style literal, EXPENSIVE CONVERSION is done
+        [the temporary string gets created, so the conversion is expensive!]
+
+
+    What is happening behind the hood, is very similar:
+        for 'std::string_view'   -- value conversion(if needed) --> temporary, initializing the 'std::string_view' parameter.
+        for 'const std::string&' -- value conversion(if needed) --> temporary 'std::string' object initialization(if needed) --> reference binding
+    It is just that initialization and conversions for 'std::string_view' are much EASIER and INEXPENSIVE in terms of memory.

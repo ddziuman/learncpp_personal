@@ -1,0 +1,23 @@
+Function template -- a function-like template definition, that is used to create
+multiple overloads, but with different sets of actual template arguments, such as types.
+Function type template-params may be used as:
+- return type
+- parameter types
+- types within function body
+
+<<FUNCTION TEMPLATE INSTANTIATION>>
+The main function template definition is also called PRIMARY TEMPLATE.
+The overloaded functions that get generated are called INSTANTIATED FUNCTIONS.
+When the function template is instantiated, all TEMPLATE PARAMETERS are getting
+replaced with actual TEMPLATE ARGUMENTS -- compiling a newly instantiated function.
+
+Whether function template even CAN BE INSTANTIATED, is implicitly defined by how
+objects of the template params are used in function template definition.
+If function body is not compilable with the given set of template arguments, then COMPILATION ERROR follows.
+It is best to provide some kind of a documentation to limit the expected rules 
+for the template parameters.
+
+Function templates solve the problem of having multiple overloaded functions,
+but repeating the same function body every time, for each argument type set.
+[DRY principle, maintenance issues]
+

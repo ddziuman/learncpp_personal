@@ -1,0 +1,33 @@
+<<COMMON>>
+- both pointer and reference provide a way to access an object indirectly
+
+<<DIFF>>
+Self-notes about 'pointer' and 'reference' difference, I found out as for now:
+
+- pointers are not required to be initialized (like regular objects)
+  references are REQUIRED to be initialized, they have to bind immediately
+
+- pointer can point to nothing (nullptr),
+  references HAVE TO be bind to some object
+
+- pointers are complete objects in memory, with their own address.
+  references are dependant on objects, they are "bound" to the object itself, and their "real" address is encapsulated from us.
+
+- pointers are re-assignable, they are not "bound" to the object they are pointing and can point to some another object. This also introduces danger.
+  references are "bound" to the object they are referencing, not reseatable
+
+- pointers WON'T create any temporary objects from rvalues, in order to point at them. They expect established objects.
+  references WILL TRY to create temporary objects to reference them, if are given rvalues for initialization
+
+- when accessing objects with pointers, we need to explicitly dereference pointers. This introduces danger of UB with invalid pointers.
+  when accessing objects with references, they get dereferenced automatically, references are effectively aliases for existing objects.
+
+- pointers support 2 assignments: assigning a new address or assigning a new value for the pointed object
+  reference supports only 1 assignment as it is an alias to the object referenced -- assigning a value to the object
+
+As a conclusion, pointers are much more PERMISSIVE and UNSAFE, but FLEXIBLE,
+        while    references are much more STRICT and SAFE, but BOUND.
+
+One should prefer using REFERENCES over POINTERS whenever REFERENCES are enough.
+One should prefer using POINTERS over REFERENCES, whenever POINTER capabilities are needed 
+(delaying, re-assignment, strict typing).

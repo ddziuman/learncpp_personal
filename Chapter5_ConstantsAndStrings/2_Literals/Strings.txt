@@ -1,0 +1,23 @@
+String -- a contiguous sequence of characters to represent text.
+
+In C++, there are multiple String type implementations:
+
+1. The null-terminating C-style string.
+Literal suffix: none (this is the default "")
+    - each C-style string includes terminating symbol [null-pointer] '\0' at the end,
+      which is used to determine the string's end
+    - each of these literals are actually const objects in memory
+    - these objects are created AT THE START of the program
+    - these objects are PERMANENT and exist until the END of the program
+
+2. std::string
+    - each of these literals are const objects in memory
+    - these objects are created AT THE POINT OF DEFINITION
+    - these objects are temporary and get deleted in the END OF EXPRESSION
+<more on further topics>
+
+3. std::string_view
+    - each of these literals are const objects in memory
+    - these objects are created AT THE POINT OF DEFINITION
+    - these objects are temporary and get deleted in the END OF EXPRESSION
+<more on further topics>

@@ -1,0 +1,6 @@
+<std::chrono> is the modern C++ way of working with time, clocks, calendar, etc.
+Check out more in TCPP discord chat at 10/04/2026 and the cppreference page:
+https://en.cppreference.com/w/cpp/header/chrono.html
+
+Important to remember: std::chrono::duration's ratio in standard clocks IS ALWAYS TIED TO A SECOND. (1/1 is 1 second, 60/1 is 1 minute, etc., but the base is SECOND (which is determined "tick" in each clock))
+

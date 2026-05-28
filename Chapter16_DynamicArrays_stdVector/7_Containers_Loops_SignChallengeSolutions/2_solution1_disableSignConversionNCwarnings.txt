@@ -1,0 +1,4 @@
+Just NOT use '-pedantic-errors' and '-Wsign-conversion' (and similar flags for non-GCC) 
+to enable compiler extensions that allow some NC, and to disable aggresive NC warnings for signed/unsigned.
+
+<clearly, not the best choice, but may be OK for some quick prototyping>

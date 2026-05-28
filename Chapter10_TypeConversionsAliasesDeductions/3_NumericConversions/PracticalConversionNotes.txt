@@ -1,0 +1,21 @@
+Full set of rules and nuances for type conversions are large, they have a lot of exemptions,
+certain circumstances and contexts. So, here are some of the key notes to follow when encountering conversions:
+
+1. Range-narrowing conversions are ALWAYS DANGEROUS and might lead to unexpected results
+(int->char, double->float, ...)
+
+                   (During conversions)
+2. Direct signed and unsigned overflows are DEFINED AS REINTERPRETIVE.
+   But Arithmetic signed overflows -- UNDEFINED BEHAVIOUR
+
+3. Larger-to-smaller type conversions are generally safe, when value FITS IN RANGE of the smaller type
+(int->short, double->float)
+
+4. Reinterpretive conversions are unsafe, but are generally acceptable by compiler,
+    because there are a lot of standard usage cases, when VALUE DOES NOT CHANGE.
+    Reinterpretive conversions are mostly dangerous when a function is accepting a value of a different (converted) sign
+
+
+5. Unsafe lossy conversions are acceptable, when we EXPLICITLY DON'T MIND losing some data (say, int->bool)
+or when CONVERSIONS are CONSTRAINED in a way that doesn't change data.
+

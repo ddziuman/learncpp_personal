@@ -1,0 +1,12 @@
+Function overload -- a function that has a shared name among some other functions,
+but has some differentiating factor in terms of signature (except the return type).
+(usually: params of different type, different number of params, etc. [topic 11.2])
+
+Function overloading is considered GOOD PRACTICE to use in order to
+- have less names to remember
+- have less names that differ by 1-2 symbols, but behave similarly
+- have one semantic name for a common operation, but with different parameter set/types
+
+FUNCTION OVERLOAD REQUIREMENTS for it to compile:
+1) Have a differentiating factor in declaration
+2) Have overload function calls that can be RESOLVED and not ambiguous

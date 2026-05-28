@@ -1,0 +1,14 @@
+Linkage -- identifier property that determines
+whether DECLARATIONS of the same identifier will refer to a different object (no linkage) OR
+will refer to the same object.
+
+Local variables have NO linkage, meaning same identifiers in different overlapping blocks will declare different objects.
+because of the variable shadowing mechanism.
+When talking about 1 single block, despite having no linkage, same identifier declarations but different objects is not possible,
+because block scope region requires uniquely distinguishable identifiers (look 'UniquenessProperty' and ODR rule #1).
+
+Scope and linkage may seem somewhat similar. 
+However, scope determines where declaration of a single identifier can be seen and used in the code, while
+         linkage determines how declaration of multiple same identifiers are going to be seen / interpreted
+(Scope only defines the single identifier ACCESSIBILITY)
+(Linkage defines resolve of multiple same identfiers when they are possible [overlapping blocks, global namespace, etc.])

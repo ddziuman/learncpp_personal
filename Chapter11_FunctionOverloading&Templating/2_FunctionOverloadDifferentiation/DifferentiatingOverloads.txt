@@ -1,0 +1,18 @@
+There parametrs of a function that DIFFERENTIATE it from other functions (or overloads) are:
+* function name
+* number of params (1,2,3,ellipsis '...') [ellipsis - further topic]
+* type of params
+** function-level qualifiers 'const'/'volatile' or ref [in context of member functions - further topic]
+
+In summary, all these parameters together are called FUNCTION SIGNATURE (or function type signature)
+
+Note, that function return type intentionally DOES NOT differentiate the function.
+This is made to make function calls resolvable, based on function params only, even if the
+function call is the ONLY PART OF THE EXPRESSION.
+
+
+***During compile-time, compiler might temporarily change function names, "flattening" all overloaded functions in their
+identical functions with alternate, but unique names. This is needed for the linker to be able to choose
+the right function during link-time. The process is called "mangling".
+"Mangling" looks like this:
+'int calculate(int a, int b)' [our code] ==> compiler reinterprets for linker as identifier '__calculate__i_i'

@@ -1,0 +1,16 @@
+A container type -- a data type that is a storage for multiple related, but unnamed elements of data.
+Due to having unnamed elements -- containers in theory can support ANY (N) number of elements.
+
+The elements count in the container is "container's length". It can also mean container's capacity occasionaly.
+
+Containers are needed for
+- scaling collections of data to N elements
+- maintaining repetetive actions on large scales of data simultaneously 
+- having a variable number of related data
+- managing different operations on variable number of related data, without having to create unique names
+- etc.
+
+Important: elements from container are NOT TEMPORARY, they are just UNNAMED.
+(In c++) elements of most containers are OF ONE TYPE ("homogenous"). 
+Containers are usually implemented as class templates, allowing to SPECIFY element type,
+or have a predefined element type, like "std::string" is a container for chars.

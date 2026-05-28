@@ -1,0 +1,17 @@
+Running the program -- a runtime way of finding errors by examining the
+program behaviour and diagnosing the issue as it runs.
+
+Applicable when:
+1. Large scale applications
+2. Complex logic
+3. Code inspection doesn't effectively / intuitively work
+
+
+The algorithm of problem finding by running the program is something as follows:
+1. Reproduce an error
+Usually an occuring pattern, withing some user circumstances and inputs.
+
+2. Gather information from each run.
+The point is to narrow down the problematic search zone
+
+3. Repeat Step #2 until the problem is found

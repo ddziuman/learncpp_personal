@@ -1,0 +1,19 @@
+'std::unique_ptr' is a standard smart pointer from <memory>, added in C++11 in replacement to the old 'std::auto_ptr'.
+Basically, 'std::unique_ptr' is auto_ptr which DELETES copy semantics and DEFINES move semantics, meaning
+it is movable-but-not-copyable -- that way, only 1 'std::unique_ptr' at a time can own a resource.
+('std::unique_ptr' SHOULD NOT SHARE ownership of the resource in any way -- otherwise each of the instances will assume
+it is owning the resource).
+
+The concept of 'ownership' is: it is an 'imaginary' marker of which exact pointer responsible for managing the resource
+creation / destruction at the moment.
+'Ownership' can be lost, moved, shared, not shared.
+
+In 90% times, 'std::unique_ptr' is allocated in STACK, to gain automatic duration --> automatic destruction of the resource.
+Otherwise, if it was defined in HEAP, then there's no much sense in 'std::unique_ptr' as "smart pointer".
+
+
+'std::unique_ptr' is able to distinguish array and non-array template argument, and by that to call
+'delete T' or 'delete[] T' correspondingly.
+It is almost always better to use 'std::array', 'std::vector' or 'std::string', instead of 'std::unique_ptr' with a c-style
+fixed array / dynamic array / string.
+

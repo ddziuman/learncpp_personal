@@ -1,0 +1,4 @@
+'this' is always implicitly const pointer, it cannot be reseated, and it always point to a valid object.
+
+Then, why can't it be a reference? Because of the legacy code (backwards compatibility for the times when
+there were no references)

@@ -1,0 +1,9 @@
+Implicit type conversion -- done 'automatically' by compiler, when it is
+possible and needed, may be unsafe in case of narrowing conversions.
+Examples:
+- variable initialization 'double a {5}';
+- passing function arguments 'printDouble(5)' (expects double, given an int)
+
+
+Explicit type conversion -- done by the developer manually, using
+special operators, like 'static_cast<type>', 'reinterpret_cast', 'const_cast'

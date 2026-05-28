@@ -1,0 +1,7 @@
+#include <source file>
+
+Directive is getting replaced by the contents of <source file>
+<source file> may contain other directives, so they are getting preprocessered
+consequently.
+
+PRIMARY USE: for contents of header files with declarations

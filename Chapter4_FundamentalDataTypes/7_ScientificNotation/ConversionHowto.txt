@@ -1,0 +1,19 @@
+How to convert a number into scientific notation:
+
+1.  Suppose 'exponent' is 0.
+
+2.  Move decimal point either to the left (<-) or to the right (->) so that
+    there is only 1 non-zero digit to the left of the point.
+    Each digit while moving left (<-) increase 'exponent' by 1.
+    Each digit while moving right (->) decrease 'exponent' by 1.
+
+3. Trim off all leading zeros, if any (those to the left).
+
+4. Have the number had decimal point initially?
+    Yes:
+    DON'T trim off trailing zeros (those to the right), they are part of
+    number's precision, part of 'significant'.
+
+    No:
+    Trim off trailing zeros (those to the right), because the number was
+    a whole integer anyway, UNLESS STATED OTHERWISE to keep them

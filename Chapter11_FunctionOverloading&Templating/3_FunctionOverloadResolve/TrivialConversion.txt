@@ -1,0 +1,7 @@
+Trivial conversion -- a conversion that may be performed by compiler on in order to
+change object type, without any changes to its core type, data, precision, etc.
+
+Trivial conversion includes:
+- rvalue/lvalue conversions
+- un-ref/ref argument (&)
+- const/non-const conversions

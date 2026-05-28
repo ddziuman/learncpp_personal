@@ -1,0 +1,10 @@
+Non-value returning function is a function that does not return any value
+back to the caller. It has
+    1. 'void' returning type in its definition
+    2. does not have a return expression (but can have 'return;' statement) 
+
+Non-value returning function calls cause compiler errors, if put in
+the context when the value is needed (for example, std::cout << <value>)
+
+Even trying to return a value from non-value returning function will cause
+compiler error.

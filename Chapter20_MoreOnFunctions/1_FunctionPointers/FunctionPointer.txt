@@ -1,0 +1,14 @@
+Function pointer -- a pointer that points to the function object of some contract.
+Type of function -- is the contract of the function (return type(<params types>)).
+Type of function pointer -- return type(*)(<param types>)
+
+Function is a callable object, meaning we can use operator() for execution to JUMP INTO THE FUNCTION BLOCK.
+
+Most of the functions are LVALUES (they live at an assigned ADDRESS IN MEMORY) and have identifiers.
+If lvalue functions are used without calling operator(), then they are usually implicitly converted to function pointer.
+
+A standard wrapper around a raw function pointer is "std::function<FunctionT>" from <functional> header. 
+
+Function pointers primary usage:
+- callbacks (one function calls another function passed from the caller --> reusage of code, less params and heavy overloads)
+- storing multiple functions in a container

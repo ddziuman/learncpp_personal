@@ -1,0 +1,15 @@
+<random> header supplies C++ with some standard supported PRNG algorithms.
+
+As of C++20, there are 6 supported PRNG families.
+Among them, only one is sufficient enough, in terms of quality and efficiency, for today -- the Mersenne Twister algorithm.
+Still, even MT is considered a bit 'outdated' for modern day, because it's predictable after 624 generated numbers, therefore --
+not suitable for high-random-quality dependent fields, such as cryptography or statistics simulation.
+
+The most "popular" modern day 3rd-party PRNG are
+- Xoshiro and Wyrand (for non-cryptographic, quality + efficiency)
+- Chacha (for cryptographic, non-predictable)
+
+A benchmark called PracRand is often used to assess the performance and quality of PRNGs 
+(to determine whether they have different kinds of biases).
+The alternatives are SmallCrush, Crush, BigCrush, etc.
+http://pracrand.sourceforge.net/

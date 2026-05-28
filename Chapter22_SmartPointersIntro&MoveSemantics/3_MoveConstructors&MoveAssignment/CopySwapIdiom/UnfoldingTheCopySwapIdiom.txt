@@ -1,0 +1,22 @@
+Source: https://stackoverflow.com/questions/3279543/what-is-the-copy-and-swap-idiom/3279616#3279616
+
+Copy-and-swap idiom is another (supposedely better) way of defining the COPY-ASSIGNMENT OPERATOR= for a class type,
+that has to manage a resource (i.e., a dynamic memory pointer)
+
+[PRE-C++11]:
+There are 3 REQUIRED prerequisites to have fore copy-and-swap idiom implementation:
+1) the destructor
+2) the copy constructor
+3) the (non-throwing) swap function [kinda a "rule of 3.5" for classes managing resources, instead of "rule of 3"]
+
+The issues with naive approach:
+1) The 99%-times-redundant self-assignment check [if (this != &res) {...}]
+2) The massive code duplication [we repeat the code from destructor inside operator= and repeat the code from copy constructor inside operator=]
+3) Not a strong exception safety and data loss [usually non-transactional operator= is defined, modifying the inner
+data members BEFORE BEING SURE that the new resource is ready after 'new' and 'new' didn't throw]
+
+
+        // "by swapping the members of two objects,
+        // the two objects are effectively swapped"
+        // Amen
+

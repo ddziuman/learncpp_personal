@@ -1,0 +1,3 @@
+C-style string literals and objects -- are basically C-style arrays of 'char' or 'const char' of length N,
+where array[N - 1] -- is a null terminator character '\0'.
+

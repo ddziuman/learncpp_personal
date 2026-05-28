@@ -1,0 +1,35 @@
+Fundamental types, as a result of their simplicity, have some structural problems:
+- multiple related fundamentals need to be SEPARATELY INITIALIZED and SEPARATELY USED
+[each time repeating type, opening initializer, passing each value to function, etc.]
+
+- multiple related fundamentals need to be SEPARATELY INPUTTED
+[value by value, char by char, etc.]
+
+- multiple related fundamentals have to to be RETURNED FROM FUNCTION SEPARATELY
+[can't create a function that returns 2+ "related" values]
+
+
+Compound types are STRUCTURAL types defined in terms of other existing data types.
+Compound types are built upon fundamental types.
+Compound types can solve the above issues, because they can be treated as a structure.
+Compound types may have additional unique 'structural' properties or behaviours.
+C++ supports the following compound types:
+* Compound types:
+    * Functions
+    * C-style Arrays
+    * Pointer (to non-member) types:
+        * Pointer to Object
+        * Pointer to Function
+    * Pointer to member types:
+        * Pointer to data member
+        * Pointer to member function
+    * Reference types:
+        * L-value references
+        * R-value references
+    * Enumerated types:
+        * Unscoped enumerations
+        * Scoped enumerations
+    ** Class types:
+        * Structs
+        * Classes
+        * Unions

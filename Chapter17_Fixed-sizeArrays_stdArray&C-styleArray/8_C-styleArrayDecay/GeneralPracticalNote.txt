@@ -1,0 +1,18 @@
+Avoid C-style arrays whenever practical.
+
+* Prefer std::string_view for read-only strings (string literal symbolic constants and string parameters).
+[avoids unnecessary copying through initializing just a view]
+
+* Prefer std::string for modifiable strings.
+[like input from user or something fetched]
+
+* Prefer std::array for non-global constexpr arrays.
+
+* Prefer std::vector for non-constexpr arrays.
+
+* It is okay to use C-style arrays for global constexpr arrays 
+[as they are always accesible at top level, sometimes there's no need of "length" passing overhead and 'std::array' complexity].
+
+* It is okay to use C-style arrays for parameters to handle non-constexpr C-style string argument directly
+[avoiding 'std::string_view' overhead altogether, whenever it is not really needed or may cause a lot of conversions,
+like 'const char[] (main.cpp) --> std::string_view (func.cpp) --> const char[] (another.cpp)']

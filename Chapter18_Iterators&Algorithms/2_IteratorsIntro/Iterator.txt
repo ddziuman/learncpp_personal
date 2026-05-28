@@ -1,0 +1,12 @@
+Iterator -- an object that is defined specifically to iterate over a container in C++,
+to provide a common access method to elements along the way (in some order, e.g. "forwards iterator", "backwards iterator")
+
+All standard container classes have innner-defined standard iterators to have a common, consistent
+method to iterate over each of them.
+
+Iterators take care of the implementation details of how exactly to access elements or how to get first/last/one-past-last
+element. They also at least implement operator++ for getting the next element and operator* for indirect access.
+
+Iterators can be used explicitly, using <iterator> or built-into-containers iterator API (.begin() and .end(), std::begin() and std::end())
+Iterators can be used implicitly, via a RANGE-BASED FOR LOOP (that is supported for types that implement .begin(),.end() or
+can be arguments to std::begin(), std::end()).

@@ -1,0 +1,8 @@
+#pragma is a custom preprocessor directive, in a sense that its arguments
+and behaviour are completely delegated on the developers/distributors of the
+compiler bundle.
+
+'#pragma once' is a #pragma directive used instead of traditional header
+guards. It acts not on the level of macros (#ifndef + #define).
+There also are cases when '#pragma once' doesn't work as intended, so using
+it extensively is NOT RECOMMENDED

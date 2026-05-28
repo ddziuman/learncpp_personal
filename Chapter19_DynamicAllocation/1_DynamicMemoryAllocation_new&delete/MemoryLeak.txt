@@ -1,0 +1,17 @@
+Memory leak -- a situation, when the last pointer value to the NOT YET DEALLOCATED memory is lost, leaving
+this "dead memory" unreachable, but still allocated.
+
+This means, the memory from this point CANNOT BE MANUALLY RETURNED back to OS, and will be cleared only after the program end.
+At the same time, this "dead memory" is still reserved by the running application, but is unreachable, inaccessible.
+
+Memory leaks eat up memory from the whole OS, negatively impacting all running applications, and might even slow down the
+machine or crush it, if "leaking" application is run for long enough.
+
+A memory leak may occur either:
+- because all pointers have gone out of scope (they usually have AUTOMATIC storage duration).
+- all pointers were assigned some other address.
+
+To avoid memory leaks, always explicitly 'delete' the dynamically allocated memory, to not lose the pointers at it.
+Also, the good practice is to then assign 'nullptr' to these pointers after deletion, to avoid having DANGLING pointers in scope.
+
+

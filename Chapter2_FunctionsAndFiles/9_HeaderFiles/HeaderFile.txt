@@ -1,0 +1,82 @@
+Header file -- a type of C/C++ source file specifically created for containing
+multiple related forward declarations.
+In conjunction with preprocessor's "#include", we can create forward declarations
+FOR ONCE, and then #include them all whenever and wherever we want in
+'.cpp' files.
+
+Include header files are implicitly added to compilation, no extra command line
+args needed. The preferred file extension is '.h'.
+
+If there were no header files, we'd have to repeat and repeat these
+declarations every time we need to use the matching identifier definitions
+from other files.
+
+WITHOUT HEADER FILES:
+
+---main1.cpp---                 ---main2.cpp---
+int add(int, int);              int add(int, int);
+int subtract(int, int);         int subtract(int, int);
+int multiply(int, int);         int multiply(int, int);
+int divide(int, int);           int divide(int, int);
+
+int main()                      int main()
+{                               {
+    ...                             ...
+}                               }
+
+---math.cpp---
+int add(int a, int b) { ... }
+int subtract(int, int) { ... }
+int multiply(int, int) { ... }
+int divide(int, int) { ... }
+
+
+
+
+WITH HEADER FILES:
+
+---math.h---
+<header guards>
+
+int add(int, int);
+int subtract(int, int);
+int multiply(int, int);
+int divide(int, int);
+
+---math.cpp---
+#include "add.h"
+
+int add(int a, int b) { ... }
+int subtract(int, int) { ... }
+int multiply(int, int) { ... }
+int divide(int, int) { ... }
+
+
+
+---main1.cpp---                 ---main2.cpp---
+#include "add.h"                #include "add.h"
+
+int main()                      int main()
+{                               {
+    ...                             ...
+}                               }
+
+
+
+We have answered 2 questions:
+1. WHY are header files created?
+-- in order to declare identifiers in ONE PLACE, and then just #include them,
+this is needed for compiler
+
+2. WHY header files contain only forward declarations and definitions are in a
+paired .cpp file?
+-- this is needed for preprocessor, for it NOT TO INCLUDE definitions on every
+use, but only #include the declarations every time identifiers are needed.
+If we defined everything in '.h' header files, then we'd have multiple
+duplicate definitions, because this is how preprocessor works with #include.
+(violation of ODR rule #2, check out the ODR rule section)
+
+3. WHY only header files should be #include-ed by preprocessor and not .cpp files?
+-- '.cpp' files are usually compiled, so if we compile the .cpp file and then
+include this .cpp file somewhere else, it will cause violation of ODR rule #2.
+Also, the same code will be recompiling multiple times.

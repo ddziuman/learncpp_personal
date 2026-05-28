@@ -1,0 +1,11 @@
+Functions are not objects in C++ standard (not have object semantics), but lvalue functions still have address in memory.
+
+Similarly, function pointers & object pointers are two different categories of pointers,
+not castable from each other. (but both are objects as all pointers -- ARE objects).
+void* goes to the category of OBJECT POINTERS.
+
+Rarely any arhitectures support casting object pointer <--> function pointer at all.
+It is occasionally implemented in some architectures in C++ via a "reinterpret_cast" (check TCPP chat, 15/04/2026)
+
+
+

@@ -1,0 +1,24 @@
+With introduction of non-type template parameters, function call RESOLVE with them
+works as follows:
+- try to find any function template with 
+    a) exactly matching non-type parameter
+    b) constexpr-convertable matching non-type parameter
+    [important! - exact matches DO NOT HAVE PRECEDENCE OVER CONVERTED MATCHES for non-type template parameters]
+
+- if there's only ONE matching function template (with one function body),
+    then a) choose it
+    OR   b) make implicit 'constexpr' conversions needed to choose it, if POSSIBLE
+        [unlike template type parameters, non-type params are VALUES, so they are eligible for some conversions:
+            - integral promotions
+            - ingeral conversions
+            - user-defined conversions
+            - lvalue-to-rvalue conversions
+            ...with requirement to have WELL-DEFINED, EXACTLY REPRESENTABLE / EQUAL [for fundamentals] VALUE
+            [so something like f<-5000> --> f<char> WON'T WORK]
+
+- else if there are 2+ matching templates (with different function bodies),
+    then it's ambiguous match error --> compilation error.
+
+
+* It is 'unique' for non-type template params that exact matches do not have precedence over converted ones.
+Therefore non-type template paramers more often cause AMBIGUOUS MATCH errors.

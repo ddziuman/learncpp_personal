@@ -1,0 +1,11 @@
+C-style array decay -- the process of conversion from c-style array type to
+the pointer-to-first-element-of-type (like "int arr[10]" --> "int* firstElem")
+
+Usually, when C-style arrays are used in expressions, they are IMPLICITLY CONVERTED to the pointer (to-const or to-non-const)
+to the first element.
+
+There are exceptions to this - c-style arrays are not converted when:
+    a) used in sizeof() operator
+    b) used in typeid() to get type information, WITH the length
+    c) used with "address-of" oeprator &arr
+    d) when passed by reference (C++ feature?)

@@ -1,0 +1,12 @@
+'const' is considered TOP-LEVEL, if it is applied to the object/reference being initialized
+    - for regular objects, 'const' is TOP-LEVEL
+    - for references, 'const' is always IMPLICIT and TOP-LEVEL [as references are not-reseatable]
+    - for pointer objects, 'const' applied to the pointer itself is TOP-LEVEL   [const pointers]
+
+'const' is considered LOW-LEVEL, if it is applied to the object being referenced or object being pointed to.
+    - for regular objects, there's NO low-level 'const'
+    - for references, 'const' before the referenced type is LOW-LEVEL           [const references]
+    - for pointers, 'const' before the pointed type is LOW-LEVEL                [pointers-to-const]
+
+Pointers can also include both LOW-LEVEL and TOP-LEVEL 'const', such as:
+const int* const ptr {&x};

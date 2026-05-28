@@ -1,0 +1,35 @@
+RAII (Resource Acquisition Is Initialization) is a programming technique where resource use is tied to the lifetime of objects
+with AUTOMATIC duration (e.g. non-dynamically allocated objects). 
+
+In C++, RAII is implemented via classes with constructors and destructors. 
+A resource (such as memory, a file or database handle, etc…) is typically acquired in the object’s constructor 
+(though it can be acquired after the object is created if that makes sense semantically). 
+
+That resource can then be used while the object is alive. 
+The resource is released in the destructor, when the object is destroyed. 
+The primary advantage of RAII is that it helps prevent resource leaks (e.g. memory not being deallocated) as all resource-holding objects are cleaned up automatically.
+    [the developer is GUARANTEED that memory is properly allocated on construction and deallocated after destruction AUTOMATICALLY]
+    [notice: RAII is mostly useful when having DMA-members, and RAII doesn't mean we cannot manage dynamic memory manually -- we still can; it just ensured it]
+             RAII for automatic storage objects is "supposed to be" by design 
+
+The IntArray class (check code files) is an example of a class that implements RAII -- allocation in the constructor, deallocation in the destructor. 
+std::string and std::vector are examples of classes in the standard library that follow RAII -- dynamic memory is acquired on initialization, and cleaned up automatically on destruction.
+
+
+
+RAII is needed to follow the Rule-of-0 principle: if we have a class that only has all members that follow RAII, then
+1) It is by itself is following RAII
+2) It doesn't need to have 
+    - nor a destructor
+    - nor a copy constructor
+    - nor a copy-assignment constructor
+(because all of these would probably be already guaranteed and implemented by inner member R-of-3 / R-of-5 RAII-data-members)
+
+There's an axiom that you can always derive the rule-of-0 classes (best ones) to lower-level rule-of-3 and rule-of-5 classes.
+
+More on this topic, read in TCPP discord chat
+
+
+THE MAIN PURPOSE OF RAII: it allows the developer to not care about allocation/deallocation of dynamic resources when using objects of a type,
+cause it should be dedicated for constructor/destructor.
+

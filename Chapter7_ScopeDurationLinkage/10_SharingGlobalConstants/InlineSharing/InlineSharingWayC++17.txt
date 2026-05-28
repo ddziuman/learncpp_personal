@@ -1,0 +1,19 @@
+It is a common need to have CONSTEXPR global variables used in multiple places throught codebase, but it is
+not possible by the definition -- 'constexpr' requires them to be defined "in place".
+
+The C++17+ optimal workaround is to make these shared global constants INLINE.
+Similar to inline functions, inline variables avoid ODR and allow multiple definitions in different files,
+saving their external linkage at the same time, and by which -- allowing linker to consolidate all these multiple
+duplicate definitions into single one, original, at link-time + also allowing them to still be 'constexpr'.
+
+Yes, definitions are still going to be within a header file, and
+compilation time is still going to be longer, but these variables are both eligible for de-duplication and
+compile-time optimize-out before the final executable is generated.
+
+Advantages:
+- compile-time optimize-out is possible (constant expressions)
+- any duplicate definitions are going to be merged by linker during link-time (linker visibility + ODR exemption)
+
+Trade-offs:
+- only works since C++17 and above
+- each including-file is needed to be compiled/recompiled after each header update

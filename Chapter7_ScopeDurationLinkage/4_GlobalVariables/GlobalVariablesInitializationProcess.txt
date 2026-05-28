@@ -1,0 +1,9 @@
+As we already know, global variables have static duration and so -- they are initialized in the beginning of the program.
+
+This concrete process for global variables consists of 2 phases:
+1) Static initialization:
+-- initialize all globals with constant expression initializers [constant initialization]
+-- zero-initialize all globals without any initializer          [zero-initialization]
+
+2) Dynamic initialization
+-- initialize all globals with non-constexpr initializers (function calls)

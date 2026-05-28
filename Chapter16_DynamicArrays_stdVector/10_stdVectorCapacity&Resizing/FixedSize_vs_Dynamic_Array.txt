@@ -1,0 +1,19 @@
+Fixed-size array is an arraay whose size MUST BE KNOWN at compile-time.
+Fixed-size array is also NOT RESIZABLE: only another Fixed-size array with new SIZE can be created.
+Fixed-size array is when its SIZE/LENGTH and its CAPACITY are the same thing.
+
+std::array and C-style arrays are examples of fixed-size array
+
+
+
+Dynamic array is an array whose size can be changed after instantiation (RESIZABLE)
+Dynamic array size doesn't have to be known at compile-time.
+Dynamic array SIZE/LENGTH and CAPACITY have different meaning, which enables optimal resizing.
+SIZE/LENGTH -- count of actual elements in the dynamic array.
+CAPACITY -- maximum number of elements (in theory), allocated for the dynamic array.
+All operations on container elements are done with respect to the SIZE/LENGTH (for example, indexing operator[]).
+CAPACITY is only needed for optimal resizing which generally avoids (expensive) often reallocations.
+
+std::vector is an example of dynamic array.
+
+

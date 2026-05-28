@@ -1,0 +1,6 @@
+Overflow -- a process, that happens when a limited-size data type encounters
+a value that is outside its range.
+
+In C++, the overflow behaviour for numbers is undefined
+(make be 'wrapping' like unsigned values, or something else on different
+compilers / systems)

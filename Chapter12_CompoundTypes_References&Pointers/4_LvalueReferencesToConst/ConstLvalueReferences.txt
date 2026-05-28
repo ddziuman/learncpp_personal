@@ -1,0 +1,20 @@
+Lvalue references can be either CONST or NON-CONST.
+CONST lvalue references treat referenced objects as if they were/are 'const'.
+    CONST lvalue references can be bound to:
+        - const lvalues
+
+        - non-const lvalues (but treat them like const)
+
+        - rvalues, converting them to reference type (if needed and possible) and wrapping them in temporaries.
+        
+        - lvalues of different type, wrapping them in temporary with value converted to reference type
+            [reference is now actually bound to the temporary, not the lvalue from reference initializer before conversion]
+
+        - additional inheritance bindings (further topic)
+
+CONST lvalue references that get bound to the temporaries, extend these temporaries
+lifetime to their own lifetime. Otherwise, right after binding, references would be DANGLING.
+    [normally, temporary objects get deleted as soon as expression/statement they were created in ends]
+    [* temporaries returned from function as copies, are not extended]
+    [** class type rvalues used to initialize a reference extend lifetime of the entire class object (future topic)]
+

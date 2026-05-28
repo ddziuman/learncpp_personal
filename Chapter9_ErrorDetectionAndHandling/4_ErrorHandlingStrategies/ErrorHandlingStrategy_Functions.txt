@@ -1,0 +1,53 @@
+4 general strategies can be applied to handle assumption errors in functions
+[both argument errors and execution errors]:
+--1) handle the error WITHIN A FUNCTION
+    -- a) retry until successful
+    -- b) cancel (ignore/avoid) the operation being executed
+
+    The first "bastion" where the error ideally should be handled -- where it was produced, in the function.
+    If the function context and the error context is acceptable, RETRY errornous operation, such as:
+        - get input from user until it is VALID
+        - retry Internet connection, until it is RECOVERED
+        - retry the operation if possible, for like 3 more times
+
+    If retry is not suitable, but the error context is cancellable (i.e., function is not returning anything) 
+    avoid the error but inform the caller indirectly about it, such as:
+        - conditionally avoid error from happening ('if-else')
+        - print a message in console
+
+
+--2) pass the error BACK TO THE CALLER (in hopes it'll be dealt with)
+    The second "bastion" when error cannot be handled in-place and has to be directly passed
+    back to the caller in some form.
+    Simple message is not enough when the function is supposed to RETURN A VALUE and cannot avoid it: for example a calculation.
+    If function doesn't return a value and errornous context is unavoidable, then:
+        - use 'boolean' as function's return type to indicate return status (success / failure)
+        - in the caller, handle both 'false' and 'true' cases
+
+    If function is returning a value and errornous context is unavoidable, then:
+        - use SENTINEL returning values to indicate errornous return status. Wrap them in a form of named global constants, that
+          only have special meaning within the function and match the function's return type.
+          [SENTINTEL values are only acceptable when function is not using the FULL RANGE of its returning type.
+           For example, reciprocal() may never return 0, so 0 may be SENTINEL value]
+        
+        - use std::optional as function's return type to indicate errornous return status.
+        (when SENTINEL values are not suitable)
+
+        - in the caller, handle both success and failure cases
+         
+
+
+--3) throw an EXCEPTION
+    The third "bastion", another strategy to pass errors back to the caller, without bloating the return types of the
+    functions. Exception handling is further topic.
+
+--4) HALT the program entirely
+    The last resort "bastion" is when error is so FATAL and UNRECOVERABLE that program execution cannot continue
+    and has to be halted.
+    If error originated in 'main' or close to 'main':
+        - propagate error down to the 'main'
+        - return '1' status code from 'main', indicating faulty program end to the OS
+    
+    If error is far in the call stack from 'main' or propagating the error is cumbersome:
+        - perform any necessary cleanup
+        - use 'std::exit();' halt statement afterwards  

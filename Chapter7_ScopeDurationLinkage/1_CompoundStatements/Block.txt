@@ -1,0 +1,13 @@
+A block statement (compound statement) --  a group of 0+ statements, denoted by '{}'.
+
+A block statement does not need a semicolon ';' for separation, as it is for simple statements.
+
+A block statement can be nested within another block statement.
+The nesting level/depth of a function -- a maximum depth of inner blocks in which execution flow can be inside.
+If a depth of a function > 3 blocks, then it's a good candidate for refactoring.
+
+BLOCK STATEMENTS USE-CASES:
+-- function bodies
+-- conditional bodies (if)
+-- loop bodies
+-- (?)

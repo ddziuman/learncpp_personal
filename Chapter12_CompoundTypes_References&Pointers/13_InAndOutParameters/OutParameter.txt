@@ -1,0 +1,29 @@
+Out parameter -- a function parameter that is ONLY used for impactful update of the argument in the caller.
+Its initial value or value in general IS NOT NEEDED for the function called to operate.
+
+It can be said that Out parameters are SUPPOSED to be changed in the function.
+Out parameters indirectly "return" values from a function, without return statement.
+
+Out parameters are specifically used to cause function call side effects for the caller
+
+Out parameter is usually passed 'by non-const reference' or 'by address to non-const'.
+Caller must specifically pre-initialize lvalue objects as,say, variables to pass them in out parameters as arguments.
+
+<<SOME OUT PARAMETER DRAWBACKS>>
+    - clanky syntax [first initialize separately, then pass]
+    - not obvious that arguments get modified [in comparison to direct assignment/initialization using 'return']
+    - arguments passed 'by address to non-const' to initialize out parameters, would require null checking for 'nullptr'
+
+Out parameters should generally be avoided, because they are not transparent and may cause semantic issues.
+If the only reason why argument is 'passed by reference' is that to avoid copying the value, then pass it 'by CONST reference'.
+
+If they are used still, prefer passing 'by non-const reference' over 'by address to non-const', to avoid handling null pointers.
+[if possible]
+Also, provide a good function name that reduces non-obvious out parameters. ("modifyX")
+<<SOME NON-CONST REFERENCES USE-CASES>>
+    - use non-const references for in-out parameters, to avoid extra copying
+    - use non-const references for generative functions [need to create complex object in the caller], 
+      to avoid extra copying when returning new extremely EXPENSIVE objects from the function 'by value'
+
+      The most common example of the above is when a function needs to fill a large C-style array or std::array with data, 
+      and the array has an expensive-to-copy element type.

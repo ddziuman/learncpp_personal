@@ -1,0 +1,14 @@
+Inline namespace -- a less common type of namespaces that allows unqualified usage of its inner declarations,
+anywhere further within a file they were declared.
+
+Inline namespace behaves the same as unnamed namespace -- it propagates all declarations
+from witin to the parental namespace, but it DOES NOT MAKE them INTERNAL to the one file.
+
+Syntax: inline namespace <name> { ... }
+
+Common USE CASE for inline namespaces is:
+1. Versioning functionality, that exist in parental namespace, by putting the "prioritized" functionality
+version in the inline namespace while keeping the old versions in some other namespace for explicit resolution if needed
+(for example, debugging, migration, maybe even some backwards compatibility?).
+
+This way, it's still treated as if the functionalities were as is, in parental namespace, without a need for scope resolution. 

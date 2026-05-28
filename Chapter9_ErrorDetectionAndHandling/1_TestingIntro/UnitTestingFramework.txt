@@ -1,0 +1,4 @@
+Unit testing framework -- a code frmework / separate software, that simplifies
+the process of writing, maintaining and executing unit tests for developers.
+
+Not built-in in C++ and come as self-written or 3rd-party.

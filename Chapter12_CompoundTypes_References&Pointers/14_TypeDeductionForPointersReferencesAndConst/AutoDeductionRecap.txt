@@ -1,0 +1,37 @@
+One of the main 'auto' keyword use-cases is for automatic type deduction of the initialized objects,
+based on the initializer value.
+
+'auto' recursively DROPS the:
+    - top-level const qualifiers [const pointers --> pointers;  const objects --> objects]
+    - references [non-const references --> objects; const references --> const objects --> objects]
+
+'auto' can PRESERVE top-level or low-level 'const', and references:
+    -  'const auto'     [top-level const preserved for objects]
+    -  'auto&'          [reference preserved --> low-level const (if any) preserved (implicitly)]
+    ** 'const auto&'    [reference and low-level const preserved (explicitly, if any) or applied]
+    It can be said that explicit 'const' is redundant for deducing const references, but it is TRANSPARENT and OBVIOUS 
+    for reader.
+
+Additionaly, 'auto' does not implicitly drop/include 'constexpr', as 'constexpr' is not part of the type.
+For regular objects, 'constexpr' before 'auto' will implicitly preserve their top-level 'const' of the object.
+
+For references, 'constexpr' before 'auto' won't preserve anything, it's separate from low-level 'const' of the reference.
+['auto' will still preserve low-level 'const' if it is deducing a const reference] 
+
+<<POINTERS>>
+'auto' also DOES NOT DROP POINTERS, they are treated as regular objects when deducing and are preserved implicitly.
+Of course, they can be 'preserved' explicitly, by adding '*' after 'auto'. ['auto*' almost EQUALS 'auto' for pointers]
+Still, there are a few differences between 'auto' and 'auto*' during deduction:
+    - 'auto' would accept both a pointer or a dereferenced object / reference
+      'auto*' would REQUIRE pointer initializer
+    - 'auto' would treat 'const' as TOP-LEVEL 'const', to whatever it got in initializer
+      'auto*' would treat 'const' depending on whether it is before pointer type (pointer-to-const) or after (const pointer)
+Similar to references, 'auto' or 'auto*' will preserve the low-level 'const' if any (pointer-to-const), as it is
+a full-rightful part of the pointer type, not just a top-level 'const'.
+
+If you want a const pointer, pointer to const, or const pointer to const, 
+reapply the const qualifier(s) and explicitly put *
+even when it’s not strictly necessary, as it makes your intent clear and helps prevent mistakes. [READABILITY]
+Moreover, explicit '*' hint for compiler ENSURES that initializer will evaluate to the pointer type.
+
+When using 'auto', always try to be the most explicit, as possible (with &, *, and consts).

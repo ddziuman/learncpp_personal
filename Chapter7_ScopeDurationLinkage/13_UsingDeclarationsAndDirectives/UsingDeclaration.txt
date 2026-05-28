@@ -1,0 +1,19 @@
+Using-declaration statement -- a statement that creates an unqualified name alias for
+the qualified name from a given scope. Basically, creates a local "synonym".
+
+In block scope, Using-declaration is active from the point of declaration to the end of the block.
+In namespace scope, Using-declaration is active from the point of declaration to the end of the namespace, wherever it is extended.
+
+Using-declaration WILL PERFORM SHADOWING of any outside names that may conflict with the qualified name being used.
+
+The more sophisticated conflicts can still be arised with using-declarations, check 'whyAvoidingUsingStatements' folder
+
+Syntax:
+using <qualified name>;
+
+Example:
+using std::cout;
+
+Generally considered a SAFER VERSION of using-directives when applied ONLY in functions of the actual source files (after all
+headers got included), but is STILL VULNERABLE to all issues that arise from using statements.
+[the chance to get an error/conflict is just lower]

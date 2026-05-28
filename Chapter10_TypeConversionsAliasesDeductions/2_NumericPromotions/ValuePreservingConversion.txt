@@ -1,0 +1,6 @@
+Value-preserving conversion (or Safe conversion) -- a conversion that supports full conversion range for
+all values from one type to target type.
+
+Basically, if all values of a type can be safely converted to the equal value in target type,
+then such type conversion is considered VALUE-PRESERVING.
+

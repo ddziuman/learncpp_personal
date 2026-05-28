@@ -1,0 +1,5 @@
+There are a few common problems with 'for' loops that can arise:
+- infinite loops (condition/modification is problematic)
+- seemingly identical effect operators, used in condition (operator= vs operator<, etc.)
+- off-by-one errors (1 iteration too few or 1 iteration too many)
+- loop-scope variables are made outer-scope (why?)

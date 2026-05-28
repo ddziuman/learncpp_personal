@@ -1,0 +1,13 @@
+Type inference/deduction -- a compile-time process of deducting the initialized object
+type, based on provided initializer value.
+Type inference REQUIRES A NON-EMPTY NON-VOID INITIALIZER to deduct from.
+
+In contrary to explicitly-defined types, infered types are deducted AUTOMTICALLY by compiler.
+
+C++ keyword 'auto' is used in place of the type being deduced. It should mostly be used
+for more complex types, in order to avoid typos and save time.
+'auto' keyword usually drops other type qualifiers, such as 'const'.
+
+If developer wants to save qualifiers, they must be explicitly added:
+const int a {5}; => const int             const int a {5};  => const int
+auto b {a};      => int                   const auto b {a}; => const int

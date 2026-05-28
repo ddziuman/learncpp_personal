@@ -1,0 +1,6 @@
+Function parameter is a variable defined in the header of a function,
+and that is uniquely initialized by the caller each time the function is called
+
+The key difference between PARAMETER and LOCAL VARIABLE of a function is:
+- a parameter is initilized by caller
+- a local variable is initiliazed by the function itself

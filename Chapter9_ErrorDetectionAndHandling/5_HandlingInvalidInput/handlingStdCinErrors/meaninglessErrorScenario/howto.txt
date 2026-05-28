@@ -1,0 +1,4 @@
+If 'std::cin' considers input VALID, but it is meaningless for the program, then
+we should:
+- define an explicit VALIDATION FUNCTION to validate the extracted value
+- continuously re-ask user for input until both 'std::cin' and validation function are passed

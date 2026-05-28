@@ -1,0 +1,3 @@
+'std' is an example of a namespace.
+This namespace contains all standard C++ library identifiers, and  by containing
+them within itself, distincts them from other non-'std' namespace identifiers.

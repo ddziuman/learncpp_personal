@@ -1,0 +1,9 @@
+A pointer can be made either 'pointer to non-const' (default) or 'pointer to const' (adding 'const' before pointed type).
+
+- pointers to non-const CAN be dereferenced for ASSIGNING NEW VALUE to the pointed object
+- pointer to const CANNOT be dereferenced for ASSIGNING NEW VALUE to the pointed object.
+
+[mechanism is similar to const/non-const lvalue references. Pointers to const dont actually require
+pointed object to be defined as const. They will 'treat' pointed object as const]
+
+Non-const pointers to const CAN STILL UPDATE their address value to const-point at another object.

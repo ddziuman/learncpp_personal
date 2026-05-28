@@ -1,0 +1,31 @@
+Seed -- a randomly generated initialization value for stateful algorithms, such as PRNG.
+When the same seed value is provided, the same algorithm output sequence is created.
+When a different seed value is provided, a different output sequence is created.
+
+'Seeding an algorithm' means setting its initial state using a pre-generated seed (away from the algorithm itself).
+
+Seed is provided BEFORE ALGORITHM is ever run, therefore it's ideally generated.
+Seed is given only ONCE, reseeding an algorithm during program might lose some/all PRNG quality.
+There's a separate algorithm family designed specifically for seed generation.
+
+Seed sizing is what determines how many UNIQUE SEQUENCES can the algorithm possibly generate. (NOT how many values IN a sequence).
+HOW MANY UNIQUE VALUES can possibly be in a sequence is determined by PRNG state size (state/seed size should ideally match). 
+
+---WHAT IS UNDERSEEDING---
+Underseeding -- a situation of having a poorly generated seed which compromises the randomness of the generative algorithm.
+For example:
+    - small seed size (== not many unique sequences to be generated, repetitiveness across runs)
+                      (for 8-byte values 64-bit seed is enough for non-sensitive uses, BUT NOT FOR CRYPTOGRAPHY and such)
+    - high correlation of generated values between runs (== seed is also highly correlated)
+    - particular seeds generate values in a certain order (i.e. 7 and 13 as always-first 2 numbers, etc.)
+    - seed is predictable by first few generated values (== every subsequent generation becomes predictable)
+    - "stuck bits" in seed (== higher-order bits never get changed, while only lower-order bits actually form a seed)
+                            (this happens, for example, when seed is derived from system clock or timestamp)
+    
+---GOOD SEED CRITERIA (for seed-generating algorithms)---
+    - seed size is the same as the target generative algorithm state
+    - bits of seed do not directly relate, are generated independently
+    - 0s and 1s have NORMAL DISTRIBUTION among the seed bits
+    - no "stuck bits" in the seed (no always-1s or always-0s)
+    - multiple seeds should have low correlation
+Of course, there's no "ideal" seed generation algorithm, each one has its pros and cons.

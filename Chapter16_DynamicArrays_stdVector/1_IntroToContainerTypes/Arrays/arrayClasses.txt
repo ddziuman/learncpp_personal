@@ -1,0 +1,4 @@
+There are 3 primary types of arrays in C++:
+1) C-style arrays [inherited from C, not even classes, just old-fashioned fixed-size arrays as pointers with operator[] overload]
+2) std::vector<T> array class for dynamic-size arrays
+3) std::array<T> array class for fixed-size arrays 

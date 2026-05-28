@@ -1,0 +1,28 @@
+"Usual arithmetic conversion" algorithm (simplified):
+[performed for non-overloaded operators that require a COMMON TYPE for their operands]
+COMMON TYPE has to be one of the following, ordered by RANK: (notice that 'short' is absent! so it gets promoted)
+* long double (highest)
+* double
+* float
+* long long
+* long
+* int (lowest)
+
+1) If the core of the operands is different (integral/floating), then COMMON TYPE is the floating-point one.
+    [for instance: 'int' and 'float' ==> 'float']
+
+   Else: promote any integral types (short->int, unsigned short->int, bool->int, etc.)
+
+2) If operands now differ in SIGNEDNESS (signed/unsigned), then:
+    2.1) If unsigned operand type rank >= signed operand type rank, then COMMON TYPE is the unsigned type
+        [for instance, 'unsigned int' and 'int' ==> 'unsigned int'];
+
+    2.2) Else if signed operand type CAN CONTAIN FULL RANGE of unsigned operand type values, then COMMON TYPE is the signed type
+        [for instance, 'unsigned int' and 'long long' ==> 'long long'];
+
+    2.3) Else: COMMON TYPE is the unsigned counterpart of the signed operand type.
+        [for instance, 'unsigned int' and 'long' ==> 'unsigned long'].
+
+
+    Else: COMMON TYPE is the type which has bigger rank
+    [for instance, 'int' and 'long' ==> 'long']

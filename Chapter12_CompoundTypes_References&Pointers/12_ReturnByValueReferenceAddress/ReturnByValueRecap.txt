@@ -1,0 +1,11 @@
+Functions are either non-value returning ('void') or value-returning ('T' is some return type).
+Functions return 'by-value', if 'T' is a regular object type, not a reference.
+
+The process of 'returning from function by value' generally consists of 2 stages.
+    1) Evaluate the return expression to the object of the return type.
+        - if return value is not of the return type, convert it to the return type [if possible]
+        - if return value is not an object, create a temporary with it. [may be optimized, look further]
+
+    2) Create a copy object BACK in the caller, using the return object for initialization.
+        - usually, "the copy constructor" or "copy initialization" is performed
+        - this is the place for language and compiler OPTIMIZATION: "copy elision" to avoid creating this copy.

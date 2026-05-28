@@ -1,0 +1,14 @@
+A compile-time constant -- a constant whose value is known at compilation.
+A runtime constant -- a constant whose value is known at runtime context.
+
+Compile-time constants
+    Literals
+    Constant objects whose initializers are compile-time constants
+
+Runtime constants
+    Constant function parameters
+    Constant objects whose initializers are non-constant or runtime constants
+
+
+
+Both constants may be optimized, but runtime constants are generally harder.

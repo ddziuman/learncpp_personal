@@ -1,0 +1,19 @@
+(FROM CHAPTER 1:)
+Data type (type) -- what kind of value the object will store after creation
+The data type of an object must be known at compile-time 
+(so the compiler knows how much memory that object requires).
+------
+
+Data type gives semantic meaning of the sequence of bytes from RAM
+to the compiler and processor. This meaning includes:
+1. in what form is the object stored and in how many bytes
+2. how the object will be outputted
+3. how the object will be operated on (besides outputting)
+4. how the object will be interpreted in different circumstances
+
+When an object is given a value in code, a compiler ENCODES this value into
+the appropriate data type [a byte seqeunce].
+When the object is evaluated to produce a value, a compiler DECODES the byte seq
+back into the original human-readable value.
+
+Data types are divided into 2 major sections: fundamental and compound.

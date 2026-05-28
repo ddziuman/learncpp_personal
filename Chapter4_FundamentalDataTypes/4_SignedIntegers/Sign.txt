@@ -1,0 +1,6 @@
+A sign is part of a signed integer value which determines whether the integer is
+positive (+) or negative (-).
+Signs are stored in the first 1 bit of a signed integer object. Positives are
+starting with 0, negatives are starting with 1.
+
+Zero (0) is considered "positive", because the first bit is 0.

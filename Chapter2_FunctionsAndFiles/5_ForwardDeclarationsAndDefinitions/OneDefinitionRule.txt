@@ -1,0 +1,30 @@
+ODR ("One Definition Rule") - a rule for resolving the potential identifier
+overlapping problems in C++. Consists of 3 parts:
+    1. Within 1 file, within 1 scope, each function/variable/type/template
+    must have only 1 definition. Though, this rule is not violated for
+    functions in different namespaces, for variables in different scopes.
+    Also, functions with same identifier, but different parameters will have
+    different definitions
+
+    If the first rule is violated, there's a COMPILATION ERROR
+
+    Example: inclusion of same header file multiple times in one .cpp file
+    [explit #include and transitive #include from other #includes], without
+    a header guard and header contains definitions
+
+    2. Within program (potentially >1 file), within 1 scope, 
+    each function/variable must have only 1 definition. Functions/variables that
+    are not visible to linker are excluded from this rule.
+    [scope can not only be local!]
+
+    If the second rule is violated, there's a LINKING ERROR
+
+    Example: inclusion of same header file in multiple .cpp files, when the
+    header contains definitions
+
+    3. Types, templates, inline functions, and inline variables are allowed to 
+    have duplicate definitions in different files, so long as each definition 
+    is identical.
+
+    if the third rule is violated, there's undefined behaviour 
+    (potential RUNTIME ERROR)

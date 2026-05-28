@@ -1,0 +1,17 @@
+'switch' statement fallthrough -- a mechanic of 'switch' statements that happens
+when statements under one label end, and execution continues for the next statements
+that are under subsequent labels.
+Labels themselves are not even considered statements, they are just markings for the CPU to jump.
+
+The main cause of fallthrough is that 'case'/'default' labels DO NOT CREATE SEPARATE SCOPE REGIONS / BLOCKS,
+they are just jumping labels for CPU after it got the first matching one.
+
+Fallthrough is rarely intended, so to PREVENT FALLTHROUGH always end 'case'/'default' regions with
+control flow statements, such as 'break'/'return'/'continue'.
+
+Fallthrough can be used to mimic the logical OR operator from if-statements, if cases are put adjacent to each other. 
+
+(C++17)
+When fallthrough IS INTENDED, the attirbute '[[fallthrough]];' is placed to mark this place as intended
+fallthrough (needed for other developers, and some linters that may produce warnings regarding fallthrough)
+

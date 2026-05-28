@@ -1,0 +1,27 @@
+Pointer -- an object that holds a MEMORY ADDRESS (typically of another object), as
+its value.
+"Raw" pointers are simple pointers, without any additional data/behaviour.
+"Raw" pointers are usually stored as 4- or 8-byte objects, matching the memory address
+for the compiled architecture. [sizeof(void*)]
+
+<<INITIALIZATION>>
+Definition syntax: <pointed type>* <identifier> {<address>};
+- <address>-ed object type has to MATCH the <pointed type>;
+    [no liberties or conversions or temporaries, like with references]
+
+- <address> has to be taken from an established object direct <address> literals are not expressable in C++.
+  To take <address>, 'address-of' operator '&' is used. 'Address-of' operator also, implicitly returns a temporary pointer, which gets optimizied out due to initialization
+  Existing pointers can also be used for copy-initialization, instead of 'address-of' operator.
+
+<<DEREFERNCING>>
+Pointers "point" to the object, so they require DEREFERENCING their address value,
+using '*' operator, in order to get the object being pointed at.
+
+When saying "X pointer", what is actually meant is "pointer to an X object".
+
+<<ASSIGNMENT>
+When we use a pointer without a dereference (ptr), we are accessing the address held by the pointer. 
+Modifying this (ptr = &y) changes what the pointer is pointing at.
+
+When we dereference a pointer (*ptr), we are accessing the object being pointed at. 
+Modifying this (*ptr = 6;) changes the value of the object being pointed at.

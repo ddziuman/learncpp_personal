@@ -1,0 +1,5 @@
+<mdspan> is not yet supported as of libstdc++ 15.2.0 which is implemented in mingw-w64-ucrt64 toolchain from msys2.
+
+Here's proof about libstdc++ not implementing <mdspan> yet:
+https://cppstat.dev/?search=<mdspan>
+

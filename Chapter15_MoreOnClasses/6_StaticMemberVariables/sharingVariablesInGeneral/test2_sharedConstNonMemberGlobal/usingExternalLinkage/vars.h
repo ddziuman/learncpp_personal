@@ -1,0 +1,1 @@
+extern const int x; // const, non-member global declaration

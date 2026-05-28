@@ -1,0 +1,16 @@
+Forward declaration -- (usually a statement) declaration telling a compiler that some
+identifier and its type information exists before its actual definition.
+
+The compilers of C++ CANNOT forward-track the definitions
+of identifiers they encounter, they are strictly parsing top-bottom, left-right,
+so all they can do is validation of proper identifier use.
+
+There are forward declarations for functions, for variables, for types, etc.
+
+A mostly used example of forward declaration is
+'function declaration statement', which stands before the function definition.
+It's a statement holding the header of a function, but no function body:
+<returnType> <identifier>(<params>);
+
+Forward declarations allow to place definitions in source-agnostic and
+order-agnostic manner.

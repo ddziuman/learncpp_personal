@@ -1,0 +1,25 @@
+When functin call is passing arguments to a function, the function parameters are
+getting initialized.
+Depending on the parameter types [value param / reference param], they are either
+    a) initialized by-value (then it is said arguments are 'passed by value')
+    b) initialized by-reference (then it is said arguments are 'passed by reference')
+
+Instead of creating copies of argument values ('passing by value') to initialize value parameters,
+we can PASS arguments BY REFERENCE, for the const/non-const lvalue reference parameters to BIND to these arguments.
+
+Arguments being bound to, have to EXIST before references can be initialized with them.
+
+BINDING process of reference parameters is MUCH MORE EFFECTIVE AND CHEAP, then creating full-on copies, when
+applied to compound types, such as class types.
+
+Passing by non-const lvalue reference RESTRICTS arguments to match the referant type.
+No type or rvalue->lvalue conversions are allowed.
+
+
+---VERY IMPORTANT:---
+For arguments passed by value, temporaries (as result of conversion of args) ARE parameters initialized. [params identify them directly, because of optimization].
+In such way, compiler tries to minimize the amount of extra temporaries needed to be created during parameter initialization.
+Since C++17, most of the initializations DO NOT CREATE ANY UNNECESSARY COPIES / TEMPORARIES that instead can be elided/moved. (future topic)
+
+For arguments passed by reference, temporaries (as result of conversion) are midmen to BE REFERENCED by PARAMETERS.
+They either already exist, or are created and their lifetime gets extended until the reference initialized exists.

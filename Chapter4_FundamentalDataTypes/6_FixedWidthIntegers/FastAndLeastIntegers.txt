@@ -1,0 +1,11 @@
+** Fixed width integers have a few downsides:
+1. the 'char' downside when using std::int8_t / std::uint8_t
+(solved by explicit static type casting)
+
+2. they are not always present, especialy on some exotic mainframes or
+embedded systems. 
+(solved by using std::int_least#_t set of type aliases with at least # bits)
+
+3. smaller fixed-type integer might be SLOWER than the wider variant on some
+systems. 
+(solved by using std::int_fast#_t "fast" set of type aliases with minimum # bits)

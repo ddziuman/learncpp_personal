@@ -1,0 +1,7 @@
+Variable - is an object (see: Object) with an identifier (name).
+So, each variable has:
+-- a value
+-- an identifier
+-- a type
+
+The purpose of variables is to give access to the objects to the developer and to refer them again in the program.

@@ -1,0 +1,6 @@
+Ref qualifiers are only solving one problem, in order of guaranteed safety.
+
+* They are not actually needed, when adhering to best practicing of NOT
+storing references from rvalue objects for any further use, and just use them immediately.
+
+* They are not really needed also because of possible inefficient copying.

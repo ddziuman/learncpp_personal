@@ -1,0 +1,13 @@
+The object size in RAM is determined by the sub-sequence of bytes that is
+provided to store the object's value.
+
+Each object may be 1,2,4,8,... bytes of memory.
+
+The more memory --> the more information can be held.
+The more actual information is held --> the more significant it is to optimize
+memory usage.
+
+The less memory != more performance (not always,because CPUs may have inner
+optimizations, for example, with 32-bit integers)
+
+An object consisting of N bits, can store up to 2^N unique values.

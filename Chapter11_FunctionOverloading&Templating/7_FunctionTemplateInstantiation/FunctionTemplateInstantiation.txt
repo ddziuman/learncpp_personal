@@ -1,0 +1,22 @@
+Function template instantiation -- the process of creating functions with SPECIFIC types (template arguments)
+from the function template with template parameters.
+The functions, created via instantiation are called SPECIALIZATIONS (or simply FUNCTION INSTANCES).
+FUNCTION INSTANCES follow all the rules and properties as usual functions.
+
+Function template itself IS NOT COMPILED OR EXECUTED: it is used by compiler for INSTANTIATING ACTUAL functions.
+
+Suppose 'function<T>(int, int)' is the function template, then
+function template instantiation is done:
+1) implicitly based on function template (cloning)
+2) once per translation unit
+4) when making the first function call with the given/infered template argument set
+Syntax: function<template_arg>(arg1, arg2) // 'template_arg' is actual type
+
+Instantiation from template can be IMPLICIT or EXPLICIT.
+IMPLICIT is when it happens because of the function call.                                  ===> implicit function instance
+    * Compiler performs IMPLICIT instantiation by cloning function template and replacing template params
+
+EXPLICIT is when developer manually provided definition beforehand, based on the template. ===> explicit function instance
+     * [doesn't have to be cloned (?? topic 26.3 ??)]
+     * mostly, only explicit function instances also called "function specializations"
+     * can be used to BLOCK certain template arguments from instantiation ('=delete')

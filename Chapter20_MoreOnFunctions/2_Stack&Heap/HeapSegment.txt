@@ -1,0 +1,12 @@
+Heap ("free store") -- a RAM segment dedicated for dynamically allocated objects.
+C++ provides "new" and "delete" operators that use standard heap allocator.
+
+"new" requests OS for some and returns a pointer to dynamically allocated memory.
+"delete" frees the dynamically allocated memory and returns it to the OS.
+
+The heap has the following properties:
+- the allocation is relatively SLOW
+- accessing heap via pointer dereference is SLOWER than accessing objects in stack directly.
+Heap memory HAS TO BE ACCESSED only via a pointer (by design)
+- heap allows allocating for RUNTIME-SIZED (size we don't know for sure in compile-time) containers and and SIZE-HEAVY structures.
+

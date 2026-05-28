@@ -1,0 +1,2 @@
+Unsafe conversion -- a not-full-range conversion between types
+(when there's at least ONE value in the value range of type that CANNOT BE equally represented in target type)

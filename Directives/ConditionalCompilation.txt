@@ -1,0 +1,29 @@
+Conditional compilation directives -- a set of logical preprocessor directives
+of #if, #elif, #else, #ifdef, #ifndf, #endif, used to regulate which parts of
+the C++ source code to compile.
+They are either just getting removed (if condition is TRUE) or getting removed
+with all the source code contents between them (if condition is FALSE).
+
+#ifdef IDENTIFIER -- start a conditional compilation block, will compile content
+if the macro IDENTIFIER was previously defined
+C++-style synonym is: #if defined(IDENTIFIER)
+
+#ifndef IDENTIFIER -- start a conditional compilation block, will compile content
+if the macro IDENTIFIER was not previously defined
+C++-style synonym is: #if !defined(IDENTIFIER)
+
+#if <value> -- start a conditional compilation block, will compile if <value>
+is integer and != 0, otherwise - won't compile
+
+#elif <value> -- start a conditional compilation block if the previous one
+failed, will compile if <value> is integer and != 0, otherwise - won't compile
+
+#else -- start a conditional compilation block if all previous ones failed
+
+#endif -- end a conditional compilation block, required for each start of
+conditional compilation block (except #elif and #else branches, which are both
+concluded by one #endif)
+
+
+PRIMARY USE: to enable/disable compilation of large source code parts;
+             to divide compilation on modes, based on defined macros 

@@ -1,0 +1,19 @@
+Internal or external linkage are applied only to GLOBAL identifiers. (но это не точно)
+No matter what linkage does identifier have, wihin a singlular scope region it's required to have 1 definition.
+
+External linkage means that same global identifier redeclarations will refer to the same object across all files.
+
+All global identifiers, given the way they are declared, have some default linkage settings.
+Non-const variables and functions have external linkage by default.
+Any other const (but not constexpr!) variables can be made external using 'extern' keyword before initialization.
+To actually use the external identifiers in other files, they are forward-declared using 'extern' keyboard before declaration.
+['extern' is required even for non-const forward declarations, in order to distinguish implicit zero-initializations from forward declaring]
+
+Identifiers with external linkage are often shortly called 'external'.
+
+
+There are multiple consequences of external linkage:
+-- identifier's scope is truly global, not limited to a file with definition
+-- identifier's definition is accessible anywhere
+-- identifier is visible for the linker which can then match forward declarations with definition
+-- cannot be applied to constexpr variable forward declarations (because compiler needs value right away, not from some external definition)

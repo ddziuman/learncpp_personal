@@ -1,0 +1,6 @@
+Overloading -- a concept of having multiple instances of something that share
+the same name, but are DIFFERENTIATIVE and RESOLVABLE as separate, not identical instances.
+
+In C++,
+- function overloading
+- operator overloading
